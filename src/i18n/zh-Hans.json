@@ -1,0 +1,1970 @@
+{
+  "nav": {
+    "recipes": "食谱",
+    "pantry": "食材库",
+    "diary": "日记",
+    "shopping": "购物清单",
+    "manage": "管理",
+    "settings": "设置"
+  },
+  "sync": {
+    "synced": "已同步",
+    "syncing": "正在同步…",
+    "pending_web": "{count, plural, =0 {离线。你的厨房在这里照常可用。} one {离线。# 项更改等待上传。} other {离线。# 项更改等待上传。}}",
+    "refused": "服务器未接受 {what}：{reason}",
+    "sign_out_waiting_title": "有未同步的更改",
+    "sign_out_waiting": "{count, plural, one {# 项更改尚未同步到你的服务器。现在退出登录将丢弃它。请连接并重试以保留它。} other {# 项更改尚未同步到你的服务器。现在退出登录将丢弃它们。请连接并重试以保留它们。}}",
+    "sign_out_anyway": "仍然退出",
+    "switch_account_waiting_title": "另一个账号有更改待同步",
+    "switch_account_waiting": "{count, plural, one {# 项更改由之前登录的账号在此设备上产生，尚未同步到服务器。现在登录将丢弃它。若要保留它，请先以该账号登录。} other {# 项更改由之前登录的账号在此设备上产生，尚未同步到服务器。现在登录将丢弃它们。若要保留它们，请先以该账号登录。}}",
+    "switch_account_anyway": "仍然登录",
+    "same_server_title": "这是同一台服务器吗？",
+    "same_server": "此服务器的地址与此设备之前使用的不同，因此无法判断它是否是同一台服务器。如果是，这里的数据会保留并与之同步；如果不是，这些数据将被视为属于另一个账户。",
+    "same_server_yes": "是，继续",
+    "same_server_no": "否，更换服务器",
+    "account_check_failed_title": "数据打开失败",
+    "account_check_failed": "本机无法确认当前数据属于哪个账号，因此暂未显示任何内容。请重试，或退出登录。",
+    "sync_offline": "离线",
+    "sync_failing": "无法连接服务器",
+    "not_synced": "尚未同步",
+    "retry": "重试",
+    "retrying": "正在重试…",
+    "dismiss_message": "取消同步消息",
+    "error_title": "同步失败",
+    "connection": {
+      "server_fallback": "服务器",
+      "no_network_title": "没有网络连接",
+      "cant_reach_title": "无法连接到 {host}",
+      "reconnect": "重新连接到互联网。",
+      "server_error": "服务器返回了 HTTP {status}。请稍后再试。",
+      "mobile_data": "您通过移动数据连接。此服务器可能需要您的家庭 Wi-Fi 或 VPN。",
+      "check_connection": "请检查你的 Wi-Fi、VPN 或服务器。",
+      "saved_locally": "您的更改已保存在本地，并将自动同步。"
+    }
+  },
+  "routes": {
+    "recipes": {
+      "title": "食谱",
+      "search_placeholder": "搜索食谱…",
+      "new_recipe": "新建食谱",
+      "empty_title": "还没有食谱",
+      "empty_desc": "添加你的第一份食谱，开始使用。",
+      "create_cta": "创建食谱",
+      "no_match": "没有与“{q}”匹配的食谱。"
+    },
+    "pantry": {
+      "title": "食材库",
+      "search_placeholder": "搜索食材库…",
+      "empty_title": "食材库是空的",
+      "empty_desc": "在此添加食材，或保存一份食谱。你用到的每种食材都会自动加入食材库。",
+      "add_item": "添加条目",
+      "no_match": "没有与“{q}”匹配的结果。"
+    },
+    "diary": {
+      "title": "日记",
+      "empty_title": "还没有记录",
+      "empty_desc": "可在食谱页面将食谱标记为做过，或将其计划到以后的某一天。",
+      "plan_cook": "计划一次烹饪",
+      "no_matches_title": "没有匹配结果",
+      "no_matches_desc": "当前时间范围内没有与{name}相关的日记条目。",
+      "this_recipe": "此食谱",
+      "clear_filter": "清除筛选"
+    },
+    "shopping": {
+      "title": "购物清单",
+      "empty_title": "清单是空的",
+      "empty_desc": "在上方添加条目，或从食谱中提取缺少的食材。",
+      "add_from_recipe": "从食谱添加",
+      "add_placeholder": "添加条目…",
+      "group_by_label": "分组方式",
+      "group_by_aisle": "按货架分区",
+      "group_by_recipe": "按食谱",
+      "group_by_flat": "平铺",
+      "uncategorized": "未分类",
+      "other": "其他",
+      "change_aisle": "更改货架分区",
+      "delete": "删除",
+      "aisle_help": "选择已有的货架分区，或输入新的名称。之后从同一食材库分类添加的条目会自动使用其默认货架分区。",
+      "aisle_placeholder": "例如：果蔬、乳品、烘焙…",
+      "aisle_set": "设置",
+      "aisle_none": "无货架分区",
+      "hide_checked": "隐藏已勾选项",
+      "show_checked_n": "显示 {n} 个已勾选项"
+    },
+    "settings": {
+      "title": "设置"
+    }
+  },
+  "common": {
+    "sign_out": "退出登录",
+    "log_out": "退出登录",
+    "signing_out": "退出登录中…",
+    "experimental": "实验性",
+    "hide": "隐藏",
+    "save": "保存",
+    "saving": "保存中…",
+    "cancel": "取消",
+    "delete": "删除",
+    "back": "返回",
+    "edit": "编辑",
+    "done": "完成",
+    "close": "关闭",
+    "clear": "清除",
+    "loading": "加载中…",
+    "signed_in": "已登录",
+    "signed_out": "已退出登录",
+    "linked": "已关联",
+    "unlinked": "已取消关联",
+    "admin": "管理员",
+    "errors": {
+      "cant_reach_server": "无法连接服务器",
+      "failed": "失败",
+      "unlink_failed": "无法取消关联"
+    }
+  },
+  "pantry_sheet": {
+    "name": "名称",
+    "brand": "品牌",
+    "barcode": "条形码",
+    "on_hand": "现有",
+    "variants": "规格变体",
+    "expires_on": "到期日",
+    "expires_on_hint": "（可选，有助于及时发现即将变质的食材）"
+  },
+  "trace": {
+    "panel_label": "AI 教练聊天",
+    "panel_sub": "你的 AI 烹饪与食谱助手",
+    "welcome_name": "你好，我是 {name}！",
+    "welcome_desc": "可以问我任何关于食谱、食材库、菜单计划或购物的问题。我可以访问你的厨房数据，能查找食谱、调整份量、记录你做过的菜，还能告诉你用手头现有的食材能做什么。",
+    "chip_pantry": "用我的食材库做菜",
+    "chip_pantry_ask": "用我食材库里现有的东西能做什么？",
+    "chip_suggestion": "食谱推荐",
+    "chip_suggestion_ask": "推荐一份今晚的食谱。",
+    "chip_recent": "最近做过",
+    "chip_recent_ask": "我最近做过哪些食谱？",
+    "chip_shopping": "购物清单",
+    "chip_shopping_ask": "生成本周的购物清单。",
+    "ask_placeholder": "问 {name}…",
+    "listening": "正在聆听…",
+    "clear_conversation": "清空对话",
+    "clear_confirm_title": "清空此对话？",
+    "clear_confirm_message": "此对话中的消息将被删除。此操作无法撤销。",
+    "clear_confirm_ok": "清除",
+    "attach_image": "附加图片"
+  },
+  "editor": {
+    "name_required": "名称 *",
+    "description": "描述",
+    "rating": "评分",
+    "prep_min": "准备（分钟）",
+    "cook_min": "烹饪（分钟）",
+    "rest_min": "静置（分钟）",
+    "total_min": "总计（分钟）",
+    "yield": "份量",
+    "category": "分类",
+    "source_url": "来源 URL",
+    "video_url": "视频 URL",
+    "add_ingredient": "添加食材",
+    "add_step": "添加步骤",
+    "add_group": "添加分组"
+  },
+  "cooking_now": {
+    "label": "烹饪",
+    "untitled": "一个食谱",
+    "label_many": "正在烹饪 {n} 道",
+    "just_started": "刚刚开始",
+    "minutes": "{n, plural, one {# 分钟} other {# 分钟}}",
+    "hours": "{n} 小时 {m} 分钟",
+    "more": "{n, plural, one {# 道在做} other {# 道在做}}"
+  },
+  "recipe": {
+    "prep_time": "准备时间",
+    "cook_time": "烹饪时间",
+    "rest_time": "静置时间",
+    "total_time": "总时间",
+    "servings": "份数",
+    "serving_singular": "份",
+    "ingredients": "食材",
+    "instructions": "说明",
+    "kitchen_gear": "厨具",
+    "video_instructions": "视频步骤",
+    "notes": "备注",
+    "nutrition": "营养",
+    "cook_history": "烹饪记录",
+    "cook_mode": "烹饪模式",
+    "tags": "标签"
+  },
+  "settings": {
+    "appearance": {
+      "section": "外观",
+      "theme": "主题",
+      "accent_color": "强调色",
+      "navigation_style": "导航样式"
+    },
+    "regional": {
+      "section": "地区与单位",
+      "language": "语言"
+    },
+    "cooking": {
+      "section": "烹饪"
+    },
+    "nutrition": {
+      "section": "营养"
+    },
+    "server_connection": {
+      "section": "服务器连接"
+    },
+    "email": {
+      "section": "电子邮件（SMTP）"
+    },
+    "backup": {
+      "section": "备份与恢复"
+    },
+    "import": {
+      "section": "从其他应用导入"
+    },
+    "kitchens": {
+      "section": "厨房"
+    },
+    "diagnostics": {
+      "section": "诊断"
+    },
+    "updates": {
+      "section": "更新"
+    },
+    "support": {
+      "section": "支持"
+    },
+    "about": {
+      "section": "关于"
+    },
+    "diary": {
+      "section": "日记"
+    },
+    "water": {
+      "section": "饮水"
+    },
+    "foods": {
+      "section": "食物"
+    },
+    "categories": {
+      "section": "分类"
+    },
+    "nutrients": {
+      "section": "营养素"
+    },
+    "goals": {
+      "section": "目标"
+    },
+    "body_stats": {
+      "section": "身体数据"
+    },
+    "statistics": {
+      "section": "统计"
+    },
+    "connected_services": {
+      "section": "食物来源"
+    },
+    "ai": {
+      "section": "AI 助手"
+    },
+    "notifications": {
+      "section": "通知"
+    },
+    "wellness": {
+      "section": "健康"
+    },
+    "sharing": {
+      "section": "食物共享"
+    },
+    "profile_hero": {
+      "label_fallback": "我的资料",
+      "subtitle_empty": "点击添加你的姓名和照片"
+    },
+    "authentication": {
+      "section": "身份验证"
+    },
+    "apitokens": {
+      "section": "API 令牌"
+    },
+    "webhooks": {
+      "section": "Webhook"
+    },
+    "users": {
+      "section": "用户",
+      "users_heading": "用户",
+      "add_user": "+ 添加用户",
+      "username": "用户名",
+      "username_required": "用户名 *",
+      "full_name": "全名（可选）",
+      "password_required": "密码 *",
+      "confirm_required": "确认 *",
+      "role": "角色",
+      "role_admin": "管理员",
+      "role_user": "用户",
+      "role_self_suffix": "（你）",
+      "create": "创建",
+      "creating": "正在创建…",
+      "delete_user_title": "删除 {name}？",
+      "delete_user_message": "该用户的所有数据 — 食物、餐食、日记条目、设置 — 都将被删除。此操作无法撤销。",
+      "delete": "删除",
+      "promote_title": "将 {name} 提升为管理员？",
+      "promote_message": "对方将能够管理用户、共享、邮件配置和 OIDC 提供商。",
+      "promote_confirm": "提升",
+      "demote_title": "将 {name} 降级？",
+      "demote_message": "对方将失去管理员权限。之后你可以再将其提升为管理员。",
+      "demote_confirm": "降级",
+      "reset_password": "重置密码",
+      "reset_password_prompt": "为 {name} 设置新密码\n\n（必须为 8+ 字符，包含大写、小写、数字和特殊字符。）",
+      "invite_user": "邀请用户",
+      "invite_user_explainer": "发送注册链接，让用户自行设置密码。推荐。",
+      "email_optional": "电子邮箱（可选）",
+      "send_invite": "发送邀请",
+      "generate_link": "生成邀请链接",
+      "invite_sent": "邀请已发送",
+      "invite_sent_to": "邀请已发送至 {email}",
+      "user_fallback": "用户",
+      "share_link_intro": "分享此链接：",
+      "copy": "复制",
+      "copy_link": "复制链接",
+      "add_user_show": "手动添加用户",
+      "add_user_hide": "隐藏手动添加",
+      "add_user_explainer": "你自己设置用户名和密码，然后分享给用户。适用于未配置 SMTP 或离线环境。",
+      "create_directly": "创建用户",
+      "session_duration": "会话时长",
+      "session_never": "永不过期",
+      "session_8h": "8 小时",
+      "session_1d": "1 天",
+      "session_7d": "7 天",
+      "session_30d": "30 天",
+      "session_90d": "90 天",
+      "session_1y": "1 年",
+      "save": "保存",
+      "disable_um": "禁用用户管理",
+      "disable_um_subtitle": "移除所有用户账户并回到单用户模式",
+      "disable_um_title": "禁用用户管理？",
+      "disable_um_message": "这将移除所有用户账户，其数据将无法恢复。应用将回到单用户模式。",
+      "disable_um_confirm": "禁用并全部删除",
+      "enable_um": "启用用户管理",
+      "enable_um_subtitle": "添加多个用户账户，各自拥有独立的数据和设置",
+      "create_admin_account": "创建管理员账户",
+      "create_admin_explainer": "第一个账户始终为管理员。此服务器上所有现有的食物、餐食和日记数据都将归属该账户。",
+      "enable_create": "启用并创建管理员",
+      "enabling": "正在启用…",
+      "toast_user_created": "用户已添加",
+      "toast_user_deleted": "用户已删除",
+      "toast_password_reset": "密码已重置",
+      "toast_role_changed": "{name} 现在是 {role}",
+      "toast_um_enabled": "用户管理已启用",
+      "toast_um_disabled": "用户管理已禁用",
+      "toast_invite_sent": "邀请已发送",
+      "toast_link_copied": "已复制！",
+      "err_username_required": "用户名为必填项",
+      "err_passwords_mismatch": "两次输入的密码不一致",
+      "err_username_password_required": "用户名和密码为必填项",
+      "err_registration_failed": "注册失败",
+      "err_failed_to_add": "添加用户失败",
+      "err_could_not_change_role": "无法更改角色",
+      "err_could_not_reset_password": "无法重置密码",
+      "err_could_not_reach_server": "无法连接服务器"
+    },
+    "server": {
+      "section": "服务器连接"
+    }
+  },
+  "attach_image": {
+    "button": "附加图片",
+    "camera": "相机",
+    "gallery": "相册"
+  },
+  "login": {
+    "subtitle": "登录你的账户",
+    "username": "用户名",
+    "username_placeholder": "输入用户名",
+    "password": "密码",
+    "password_placeholder": "输入密码",
+    "sign_in": "登录",
+    "signing_in": "登录中…",
+    "forgot_password": "忘记密码？",
+    "locked_out": "被锁定了？",
+    "sso_sign_in_with": "使用 {provider} 登录",
+    "sso_or": "或",
+    "no_signin_methods": "没有可用的登录方式。请联系你的管理员。",
+    "errors": {
+      "failed": "登录失败"
+    },
+    "cookie_warning": {
+      "http_title": "在此地址上无法登录",
+      "http_body": "此页面使用普通 HTTP，而服务器只通过 HTTPS 发送登录 Cookie，因此浏览器会丢弃该 Cookie，登录后又会跳回登录页。请通过 HTTPS 打开 CookTrace；如果在可信的家庭网络中，也可以在服务器上设置 INSECURE_COOKIES=1 并重启。",
+      "dropped_title": "你的浏览器未能保持登录状态",
+      "dropped_body": "密码正确，但浏览器没有保留登录 Cookie。请确认此站点允许使用 Cookie；如果 CookTrace 位于反向代理之后，请确认代理会转发 Cookie。",
+      "fix_link": "如何修复"
+    },
+    "recovery": {
+      "confirm": "这将删除所有用户账户。你的食物和日记数据会保留。继续吗？",
+      "explainer": "如果你原本就没有打算设置用户账户，可以禁用用户管理。<strong>这将删除所有用户账户。</strong>你的食物和日记数据会保留。",
+      "token_prompt": "从你的服务器环境变量中输入 <code>RECOVERY_TOKEN</code>：",
+      "token_placeholder": "恢复令牌",
+      "action": "禁用用户管理并重置",
+      "disabling": "正在禁用…",
+      "failed": "恢复失败",
+      "success": "用户管理已禁用 — 你现在处于单用户模式",
+      "done": "用户管理已被禁用。<br>正在重定向…"
+    }
+  },
+  "forgot_password": {
+    "title": "重置密码",
+    "intro": "输入你的电子邮箱地址，我们将向你发送重置密码的链接。",
+    "email_label": "电子邮箱地址",
+    "send_link": "发送重置链接",
+    "sending": "发送中…",
+    "back_to_signin": "返回登录",
+    "sent": "如果 <strong>{email}</strong> 对应的账户存在，重置链接已发送。请检查你的收件箱。"
+  },
+  "reset_password": {
+    "title": "新密码",
+    "verifying": "正在验证链接…",
+    "invalid_link": "此重置链接无效或已过期。",
+    "request_new": "请求新链接",
+    "success": "密码已更新。正在重定向…",
+    "set_for": "为 <strong>{username}</strong> 设置新密码",
+    "new_password": "新密码",
+    "confirm_password": "确认密码",
+    "password_placeholder": "8+ 字符，包含大写、小写、数字、符号",
+    "submit": "设置新密码",
+    "saving": "保存中…",
+    "errors": {
+      "required": "密码为必填项",
+      "mismatch": "两次输入的密码不一致",
+      "failed": "重置失败"
+    }
+  },
+  "profile": {
+    "title": "个人资料",
+    "personal_info": "个人信息",
+    "security": "安全",
+    "change_photo": "更换照片",
+    "full_name": "全名",
+    "full_name_placeholder": "你的全名",
+    "email_placeholder": "用于重置密码",
+    "nickname": "昵称 / 显示名称",
+    "nickname_placeholder": "我们该怎么称呼你？",
+    "birthday": "生日",
+    "gender": "性别",
+    "gender_unset": "不愿透露",
+    "change_password": "修改密码",
+    "set_password": "设置密码",
+    "current_password": "当前密码",
+    "confirm_new_password": "确认新密码",
+    "saved": "个人资料已保存",
+    "password_changed": "密码已修改",
+    "linked_accounts": "已关联账户",
+    "no_linked_accounts": "尚未关联任何身份提供商。",
+    "link_with": "关联方式",
+    "unlink": "取消关联",
+    "danger_zone": "危险区域",
+    "delete_account": "删除我的账户",
+    "delete_account_explainer": "永久删除你的账户及所有相关数据 — 食物、餐食、日记、健康数据和设置。",
+    "delete_account_title": "删除你的账户？",
+    "delete_account_message": "你的食物、餐食、日记、设置和健康数据将被永久删除。此操作无法撤销。",
+    "delete_account_confirm": "删除账户",
+    "deleting": "正在删除…",
+    "account_deleted": "账户已删除",
+    "errors": {
+      "save_failed": "无法保存个人资料",
+      "upload_failed": "上传失败",
+      "password_change_failed": "无法修改密码",
+      "delete_account_failed": "无法删除账户"
+    }
+  },
+  "wizard": {
+    "nav": {
+      "skip": "跳过",
+      "get_started": "开始使用",
+      "next": "下一步",
+      "finish": "完成"
+    },
+    "welcome": {
+      "title": "欢迎使用 CookTrace",
+      "desc": "您的个人营养追踪器。我们大约一分钟后为您进行设置。"
+    },
+    "name": {
+      "title": "我们该怎么称呼你？",
+      "desc": "用于问候语、侧边菜单和你的 AI 助手。你可以稍后在设置中更改。",
+      "placeholder": "你的姓名（可选）"
+    },
+    "usermgmt": {
+      "create_account_title": "创建你的账户",
+      "create_account_desc": "设置你的管理员账户以保护你的 CookTrace 实例。之后可以在设置中邀请其他用户。",
+      "multi_user_title": "多用户支持",
+      "multi_user_desc": "CookTrace 可以在单用户模式（默认）下运行，也可以在多用户模式下运行，后者提供独立的登录和密码重置。你随时可以在设置中启用。"
+    },
+    "units": {
+      "title": "测量系统",
+      "desc": "你如何测量？"
+    },
+    "gender": {
+      "title": "你的性别是？",
+      "desc": "用于计算你所需的卡路里。"
+    },
+    "dob": {
+      "title": "你是哪一年出生的？",
+      "desc": "年龄会影响你的代谢率。"
+    },
+    "height": {
+      "title": "你的身高是多少？",
+      "desc": "用于估算你所需的卡路里。"
+    },
+    "weight": {
+      "title": "你的体重是多少？"
+    },
+    "target": {
+      "title": "你的目标体重是多少？"
+    },
+    "activity": {
+      "title": "你的活动量有多大？",
+      "desc": "影响你每日所需的卡路里。"
+    },
+    "integrations": {
+      "title": "集成",
+      "desc": "连接可选的服务。不需要的可以跳过 — 之后可以在设置中配置。"
+    },
+    "notifications": {
+      "title": "保持节奏",
+      "desc": "获取实用的提醒，庆祝你的成果。之后可以在设置中自定义所有这些内容。"
+    },
+    "summary": {
+      "title": "你的每日目标",
+      "desc": "根据你的身体数据，使用 Mifflin-St Jeor 公式计算。"
+    },
+    "skip_modal": {
+      "title": "跳过设置？",
+      "desc": "你可以随时在“<strong>设置</strong>”中配置目标、单位和集成。在此之前，卡路里目标不会自动计算。",
+      "continue": "继续设置",
+      "skip_now": "暂时跳过"
+    }
+  },
+  "diary": {
+    "add_food": "添加食物",
+    "notes_placeholder": "今天感觉如何？睡眠、精力、饥饿感、食欲…",
+    "nav": {
+      "previous_day": "前一天",
+      "next_day": "后一天",
+      "jump_to_date": "跳转到日期"
+    },
+    "actions": {
+      "cancel_selection": "取消选择",
+      "delete_selected": "删除所选",
+      "log_water": "记录饮水",
+      "log_water_long": "饮水 — 记录你的饮水量",
+      "nutrition_summary": "营养摘要",
+      "nutrition_summary_long": "营养摘要 — 今日营养素完整明细",
+      "body_stats": "身体数据",
+      "body_stats_long": "身体数据 — 记录体重、体脂和围度"
+    },
+    "toast": {
+      "body_stats_saved": "身体数据已保存",
+      "updated": "已更新",
+      "item_removed": "条目已移除",
+      "activity_removed": "活动已移除"
+    },
+    "errors": {
+      "note_save_failed": "备注保存失败",
+      "name_required": "请输入名称",
+      "nothing_to_save": "没有可保存的内容",
+      "activity_save_failed": "无法保存活动",
+      "activity_delete_failed": "无法删除活动"
+    },
+    "activity": {
+      "section": "活动",
+      "tap_to_add": "点击添加活动",
+      "add": "添加活动",
+      "add_to_diary": "添加到日记",
+      "save_changes": "保存更改",
+      "title_add": "添加活动",
+      "title_edit": "编辑活动",
+      "field_name": "活动",
+      "field_name_placeholder": "例如晨间徒步",
+      "field_kcal": "消耗卡路里",
+      "field_kcal_placeholder": "千卡",
+      "field_duration": "时长",
+      "field_duration_placeholder": "分钟",
+      "field_distance": "距离",
+      "field_distance_placeholder": "例如 10 英里",
+      "field_optional": "（可选）",
+      "saving": "正在添加…",
+      "estimated_short": "估算",
+      "wellness_hint": "从设备同步的训练显示在“健康”中",
+      "not_counted": "未计入 — 以可穿戴设备数据为准",
+      "policy_chip": "规则：以可穿戴设备为准。可在“设置 → 日记”中切换。",
+      "actions": {
+        "edit": "编辑",
+        "delete": "删除"
+      },
+      "errors": {
+        "name_required": "请填写名称",
+        "kcal_required": "请填写卡路里"
+      }
+    }
+  },
+  "foods": {
+    "search_placeholder": "搜索食物或扫描条形码...",
+    "scan_barcode": "扫描条形码",
+    "add_new": "新增",
+    "n_selected": "已选 {n} 项",
+    "add_n": "添加 {n} 项",
+    "adding": "正在添加…",
+    "add_selected_to_diary": "将所选添加到日记",
+    "search_in": "搜索{source}",
+    "searching_in": "正在搜索{source}…",
+    "no_results_in": "{source} 中没有结果",
+    "sources": {
+      "local": "本地",
+      "from_others": "来自他人"
+    },
+    "toast": {
+      "deleted": "已删除",
+      "cloned": "已复制"
+    }
+  },
+  "smart_log": {
+    "placeholder": "早餐我吃了 2 个鸡蛋和吐司"
+  },
+  "goals": {
+    "save_goal": "保存目标",
+    "toast": {
+      "goal_saved": "目标已保存",
+      "water_goal_saved": "饮水目标已保存",
+      "template_saved": "模板已保存",
+      "template_applied": "已应用“{name}”"
+    }
+  },
+  "food_editor": {
+    "name_placeholder": "食物名称",
+    "brand_placeholder": "品牌（可选）",
+    "saved": "已保存",
+    "added_to_diary": "已添加到日记",
+    "errors": {
+      "name_required": "请输入名称"
+    }
+  },
+  "meal_editor": {
+    "meal_name_placeholder": "餐食名称",
+    "recipe_name_placeholder": "食谱名称",
+    "errors": {
+      "no_ingredients": "请至少添加一种食材"
+    }
+  },
+  "pantry": {
+    "title": "食材库",
+    "add_item": "添加条目",
+    "search_placeholder": "搜索食材库…",
+    "scan_barcode": "扫描条形码",
+    "filters": {
+      "all": "全部",
+      "in_stock": "有存货",
+      "out": "用完",
+      "all_categories": "所有分类",
+      "uncategorized": "未分类",
+      "select_multiple": "选择",
+      "cancel_select": "取消"
+    },
+    "external": {
+      "searching_in": "正在搜索{source}…",
+      "no_results_in": "{source} 中没有结果",
+      "sources": {
+        "local": "食材库",
+        "off": "OFF",
+        "usda": "USDA"
+      }
+    },
+    "actions": {
+      "edit": "编辑",
+      "select_multiple": "多选",
+      "delete": "删除",
+      "mark_in_stock": "标记为有存货",
+      "mark_out_stock": "标记为用完"
+    },
+    "bulk": {
+      "selected": "已选 {n} 项",
+      "select_all": "全选",
+      "clear": "清除",
+      "delete": "删除",
+      "confirm_title": "删除 {n} 个食材库条目？",
+      "confirm_message": "引用它们的食谱会保留；此操作只是将其从食材库中移除。"
+    }
+  },
+  "pantry_editor": {
+    "title_add": "添加食材库条目",
+    "title_edit": "编辑食材库条目",
+    "cards": {
+      "photo": "照片",
+      "basic_info": "基本信息",
+      "inventory": "库存",
+      "category": "分类",
+      "notes": "备注",
+      "nutrition": "营养",
+      "danger": "危险区域"
+    },
+    "fields": {
+      "name": "名称",
+      "name_placeholder": "中筋面粉",
+      "brand": "品牌",
+      "brand_placeholder": "例如 King Arthur",
+      "barcode": "条形码",
+      "serving_size": "份量大小",
+      "serving_unit": "单位",
+      "on_hand": "现有",
+      "in_stock": "有存货",
+      "in_stock_desc": "决定每个食谱卡片上“食材库中有 X / Y”标签的显示。",
+      "category_none": "无",
+      "notes_placeholder": "存放位置、保质期、其他任何信息…"
+    },
+    "actions": {
+      "share_to_off": "分享到 OFF",
+      "refresh_off": "从 OFF 刷新",
+      "uploading": "上传中…",
+      "loading": "加载中…",
+      "submitted": "已提交！",
+      "updated": "已更新！",
+      "show_all_nutrients": "显示所有营养素",
+      "show_less": "收起",
+      "remove": "从食材库移除"
+    },
+    "linked": {
+      "linked": "已关联：更改份量时，各营养素数值按比例变化",
+      "unlinked": "未关联：更改份量时，营养素数值保持不变"
+    },
+    "errors": {
+      "name_required": "名称为必填项",
+      "save_failed": "保存失败",
+      "off_lookup_failed": "OFF 查询失败",
+      "off_not_found": "在 Open Food Facts 中未找到",
+      "share_no_barcode": "添加条形码后方可分享",
+      "refresh_no_barcode": "请先添加或扫描条形码"
+    }
+  },
+  "diary_entry": {
+    "title_add": "添加到日记",
+    "title_edit": "编辑日记条目",
+    "save_changes": "保存更改",
+    "submit": "添加到日记",
+    "fields": {
+      "date": "日期",
+      "notes": "备注",
+      "notes_hint": "（做得怎么样？）",
+      "photos": "照片",
+      "photos_hint": "（可选 — 想加多少张都行）"
+    },
+    "actions": {
+      "open_recipe": "打开食谱",
+      "mark_cooked": "标记为做过",
+      "delete": "删除"
+    }
+  },
+  "settings_added": {
+    "food_sources": {
+      "section": "食物来源"
+    },
+    "off": {
+      "section": "Open Food Facts",
+      "enable": "启用 Open Food Facts",
+      "enable_desc": "在全球众包食物数据库中查询条形码。查询无需账户；仅通过“分享到 OFF”上传修改时需要。",
+      "search_language": "搜索语言",
+      "search_country": "搜索国家",
+      "upload_country": "上传国家",
+      "username": "账户用户名",
+      "username_hint": "可选 — 仅上传修改时需要。",
+      "password": "账户密码",
+      "create_account": "创建 OFF 账户 →"
+    },
+    "usda": {
+      "section": "USDA FoodData Central",
+      "enable": "启用 USDA FoodData",
+      "enable_desc": "添加食材库条目时搜索 USDA 营养数据库。",
+      "get_key": "获取免费 API 密钥 →",
+      "api_key": "API 密钥"
+    },
+    "barcode_scanner": {
+      "section": "条形码扫描器",
+      "beep": "扫描时发出提示音",
+      "beep_desc": "识别到条形码时播放简短的提示音。",
+      "flashlight": "自动开启手电筒",
+      "flashlight_desc": "打开扫描器时自动开启后置相机闪光灯（仅网页版 — 原生版使用系统相机界面自带的控制）。"
+    },
+    "federation": {
+      "section": "NutriTrace 联合"
+    }
+  },
+  "accept_invite": {
+    "title": "创建账户",
+    "verifying": "正在验证邀请…",
+    "invalid_link": "此邀请链接无效或已过期。请向管理员索取新的链接。",
+    "success": "账户已创建！正在重定向…",
+    "intro": "你受邀使用 CookTrace。请选择用户名和密码以开始使用。",
+    "intro_with_email": "你以 <strong>{email}</strong> 的身份被邀请。请选择用户名和密码以开始使用。",
+    "username_label": "用户名 *",
+    "username_placeholder": "选择用户名",
+    "full_name_label": "全名（可选）",
+    "full_name_placeholder": "你的姓名",
+    "password_label": "密码 *",
+    "confirm_label": "确认密码 *",
+    "submit": "创建账户",
+    "creating": "正在创建账户…",
+    "errors": {
+      "username_required": "用户名为必填项",
+      "failed": "创建账户失败"
+    }
+  },
+  "settings_page": {
+    "toast": {
+      "copy_failed": "复制失败，请手动选择文本",
+      "no_log_file": "还没有日志文件，请先开启诊断模式并复现问题"
+    },
+    "profile_hero": {
+      "admin_badge": "管理员",
+      "tap_to_setup": "点击设置你的个人资料"
+    },
+    "group": {
+      "display": "显示",
+      "integrations": "集成",
+      "admin": "管理员"
+    },
+    "appearance": {
+      "theme": "主题",
+      "accent_color": "强调色",
+      "navigation_style": "导航样式",
+      "persistent_sidebar": "常驻侧边栏",
+      "persistent_sidebar_desc": "侧边栏保持展开，并推移页面内容，而不是覆盖在内容上方。",
+      "start_page": "起始页面",
+      "reduce_motion": "减少动画",
+      "page_banners": "页面横幅",
+      "page_banners_desc": "每个页面顶部的标题栏样式。“动画”是带所选动效的紧凑强调色渐变条；“渐变”是相同的渐变条，但不带动画；“关闭”则是普通的毛玻璃标题栏。",
+      "banner_animated": "动画",
+      "banner_gradient": "渐变",
+      "banner_off": "关闭",
+      "animation_style": "动画样式",
+      "animation_style_desc": "微光是柔和的白光扫过，漂移是缓慢的色相旋转，脉冲是轻柔的呼吸，极光是柔和的强调色光云。全部遵循减少动画设置。",
+      "anim_shimmer": "微光",
+      "anim_drift": "漂移",
+      "anim_pulse": "脉冲",
+      "anim_aurora": "极光"
+    },
+    "regional": {
+      "language": "语言",
+      "language_desc": "界面语言。翻译可能比英文版本滞后一两个发布版；缺失的字符串会回退为英文。",
+      "date_format": "日期格式",
+      "date_natural": "D MMM YYYY",
+      "time_format": "时间格式",
+      "measurement_system": "测量系统",
+      "imperial": "英制",
+      "metric": "公制",
+      "energy": "能量"
+    },
+    "cooking": {
+      "default_servings": "默认份数",
+      "show_shared": "在我的主列表中显示共享食谱",
+      "url_import_engine": "URL 导入引擎",
+      "url_engine_desc_standard_html": "<strong>标准</strong>模式读取页面的 schema.org/Recipe 数据。免费且快速；适用于大多数主流食谱网站。",
+      "url_engine_desc_enhanced_html": "<strong>增强</strong>模式运行 recipe-scrapers，它针对约 300 个热门网站提供了专用提取器，其他网站则回退到 schema.org。",
+      "url_engine_desc_smart_html": "<strong>智能</strong>模式把页面交给你的 Trace AI 处理。速度较慢且会消耗你的 AI 额度，但能从屏蔽爬虫或用非标准标记隐藏内容的网站中提取食谱。",
+      "engine_standard": "标准",
+      "engine_enhanced": "增强",
+      "engine_enhanced_server_suffix": " （需要服务器）",
+      "engine_smart": "智能",
+      "engine_smart_required_suffix": " （需要 Trace AI）",
+      "smart_note": "“智能”会把每次 URL 导入都发送给你的 AI，每次粘贴都会消耗你的服务商额度。“标准”或“增强”免费且能处理大多数网站；建议只在回退时才使用“智能”。",
+      "enhanced_fallback": "增强模式回退",
+      "enhanced_fallback_desc": "当服务器无法访问或未安装 recipe-scrapers 时，回退到此引擎。",
+      "shopping_list": "购物清单",
+      "default_grouping": "默认分组方式",
+      "group_by_aisle": "按货架分区",
+      "group_by_recipe": "按食谱",
+      "group_by_flat": "平铺",
+      "checked_items": "已勾选项",
+      "sink_to_bottom": "已勾选项沉底",
+      "hide": "隐藏"
+    },
+    "pantry_search": {
+      "section": "食材库搜索",
+      "default_source": "默认搜索来源",
+      "default_source_desc": "食材库页面默认打开的来源标签。“全部”会同时查询所有已启用的数据库；“我的食材库”则从你的本地库开始。",
+      "source_all": "全部",
+      "source_local": "我的食材库"
+    },
+    "off": {
+      "section": "Open Food Facts",
+      "enable": "启用 Open Food Facts",
+      "search_language": "搜索语言",
+      "search_country": "搜索国家",
+      "upload_country": "上传国家",
+      "auto": "自动",
+      "account_username": "账户用户名",
+      "off_username_ph": "OFF 用户名",
+      "account_password": "账户密码",
+      "off_password_ph": "OFF 密码"
+    },
+    "usda": {
+      "section": "USDA FoodData Central",
+      "enable": "启用 USDA FoodData",
+      "api_key": "API 密钥",
+      "api_key_ph": "在此粘贴你的 USDA API 密钥"
+    },
+    "nutritrace": {
+      "section": "NutriTrace"
+    },
+    "scanner": {
+      "section": "条形码扫描器",
+      "beep_on_scan": "扫描时发出提示音"
+    },
+    "diag": {
+      "mode": "诊断模式",
+      "view_logs": "查看诊断日志",
+      "logs_desc_prefix": "应用控制台的最近日志行。适合用于错误报告；可复制或分享到 ",
+      "logs_desc_github": "GitHub Issue",
+      "logs_desc_android": " 在 Android 上开启诊断模式后，还可以分享持久化的日志文件或已捕获的崩溃报告。",
+      "logs_desc_suffix": "。不会自动向任何地方发送内容。",
+      "crash_available": "有可用的崩溃报告"
+    },
+    "about": {
+      "app_name": "CookTrace",
+      "federation_prefix": "可选与 ",
+      "federation_suffix": " 联合，用于营养追踪",
+      "family_line_prefix": "属于 ",
+      "family_line_suffix": " 家族"
+    },
+    "support": {
+      "lead": "CookTrace 是免费的，而且永远免费。支持是可选的，不会解锁任何功能。",
+      "other_ways": "其他帮助方式",
+      "star": "在 GitHub 上加星",
+      "star_desc": "加星是自托管项目被发现的方式。",
+      "report_bug": "报告 Bug",
+      "report_bug_desc": "一份清晰的报告能为所有遇到同样问题的人修复它。",
+      "translate": "帮助翻译",
+      "translate_desc": "在 Weblate 上帮助让 CookTrace 支持你的语言。"
+    },
+    "custom_color": {
+      "saturation": "饱和度",
+      "lightness": "亮度",
+      "hex_code": "十六进制代码",
+      "apply": "应用颜色"
+    }
+  },
+  "backup_page": {
+    "toast": {
+      "deleted": "已删除",
+      "restored_reloading": "已恢复，正在重新加载…",
+      "all_data_cleared": "所有数据已清除",
+      "clear_failed": "清除失败：{msg}",
+      "all_settings_cleared": "所有设置已清除",
+      "exported": "已导出",
+      "backup_saved": "备份已保存",
+      "imported_reloading": "已导入，正在重新加载",
+      "imported": "已导入"
+    },
+    "full_backup": "完整备份",
+    "auto_backup": "自动备份",
+    "env_lock_pill": "由环境变量锁定",
+    "env_lock_title": "由 BACKUP_SCHEDULE / BACKUP_TIME / BACKUP_RETENTION 环境变量锁定",
+    "schedule": "计划",
+    "daily": "每天",
+    "weekly": "每周",
+    "monthly": "每月",
+    "time": "时间",
+    "keep_last": "保留最近",
+    "col_name": "名称",
+    "col_created": "创建时间",
+    "col_size": "大小",
+    "restore_from_zip": "从 ZIP 恢复",
+    "portable_json": "便携式 JSON 导出",
+    "export_json": "导出 JSON",
+    "import_json": "导入 JSON",
+    "danger_zone": "危险区域",
+    "clear_all_data": "清除所有数据",
+    "clear_all_settings": "清除所有设置"
+  },
+  "settings_import_nt": {
+    "toast": {
+      "pick_pantry_first": "请选择一个食材库条目，将这些条目作为其规格变体。",
+      "name_generic_first": "请先为新通用条目命名。"
+    },
+    "federation_disabled": "NutriTrace 联合已禁用",
+    "import_from_nt": "从 NutriTrace 导入",
+    "select_all": "全选",
+    "select_none": "全不选",
+    "import_as": "导入为",
+    "mode_flat": "新的独立条目",
+    "mode_variants_existing": "现有食材库条目的规格变体",
+    "mode_variants_new": "新建通用条目的规格变体",
+    "mark_in_stock": "将导入的条目标记为有存货",
+    "cancel": "取消",
+    "import_more": "导入更多"
+  },
+  "settings_email_ct": {
+    "toast": {
+      "smtp_host_required": "SMTP 测试失败：需要主机",
+      "invalid_email": "请输入有效的电子邮箱地址"
+    },
+    "hint": "用于密码重置和用户邀请",
+    "smtp_host": "SMTP 主机",
+    "port": "端口",
+    "username": "电子邮箱或用户名",
+    "username_ph": "SMTP 用户名或电子邮箱",
+    "password": "密码",
+    "password_ph": "SMTP 密码或应用密码",
+    "from_address": "发件地址",
+    "send_test_email": "发送测试邮件",
+    "cancel": "取消",
+    "send": "发送"
+  },
+  "settings_trace_ct": {
+    "toast": {
+      "fill_fields": "请先填写提供商、API 密钥和模型",
+      "connected": "Trace AI 已连接，助手已就绪"
+    },
+    "enable_assistant": "启用 Trace 助手",
+    "provider": "提供商",
+    "base_url": "基础 URL",
+    "base_url_desc": "/v1/chat/completions 端点",
+    "model": "模型",
+    "custom_model_id": "自定义模型 ID",
+    "assistant_name": "助手名称",
+    "assistant_name_ph": "Trace",
+    "chef_hat": "厨师帽",
+    "env_lock_banner": "已通过环境变量配置，更改已禁用。",
+    "enable_desc": "每个页面上都有悬浮的聊天按钮。使用你自己的 AI 服务商密钥，绝不会共享。",
+    "enable_desc_locked": "每个页面上都有悬浮的聊天按钮。AI 由服务器提供。",
+    "server_default": "服务器默认",
+    "smart_log": "智能记录",
+    "voice_lang": "语音输入语言",
+    "voice_lang_desc": "麦克风识别的语言。默认为你的设备语言，如果你的口语与设备设置的语言不同，请在此覆盖。",
+    "voice_langs": {
+      "auto": "自动（使用设备语言）",
+      "en_US": "英语（美国）",
+      "en_GB": "英语（英国）",
+      "it_IT": "意大利语",
+      "es_ES": "西班牙语（西班牙）",
+      "es_MX": "西班牙语（墨西哥）",
+      "fr_FR": "法语",
+      "de_DE": "德语",
+      "pt_BR": "葡萄牙语（巴西）",
+      "pt_PT": "葡萄牙语（葡萄牙）",
+      "nl_NL": "荷兰语",
+      "pl_PL": "波兰语",
+      "ru_RU": "俄语",
+      "sv_SE": "瑞典语",
+      "da_DK": "丹麦语",
+      "nb_NO": "挪威语",
+      "fi_FI": "芬兰语",
+      "cs_CZ": "捷克语",
+      "tr_TR": "土耳其语",
+      "ja_JP": "日语",
+      "ko_KR": "韩语",
+      "zh_CN": "中文（简体）",
+      "zh_TW": "中文（繁体）",
+      "hi_IN": "印地语",
+      "ar_SA": "阿拉伯语"
+    }
+  },
+  "settings_users_ct": {
+    "toast": {
+      "invite_revoked": "邀请已撤销",
+      "invite_email_or_blank": "输入有效的电子邮箱，或留空以生成可分享的链接",
+      "cant_create_invite": "无法创建邀请"
+    },
+    "pending_invites": "待处理的邀请",
+    "require_strong_passwords": "要求强密码",
+    "session_duration": "会话时长",
+    "session_never": "永不过期",
+    "disable_um": "禁用用户管理",
+    "enable_um": "启用用户管理",
+    "create_admin_account": "创建管理员账户"
+  },
+  "settings_kitchens_ct": {
+    "toast": {
+      "kitchen_deleted": "厨房已删除",
+      "can_edit_now": "{name} 现在可以编辑共享食谱",
+      "read_only_now": "{name} 现在只能查看共享食谱",
+      "all_can_edit": "所有人都可以编辑共享食谱",
+      "all_read_only": "共享食谱恢复为只读"
+    },
+    "um_required": "需要先启用用户管理",
+    "create_new_kitchen": "创建新厨房",
+    "new_name_ph": "史密斯家的厨房",
+    "owner_badge": "主厨",
+    "role_cook": "帮厨",
+    "role_sous": "副主厨",
+    "role_owner": "主厨",
+    "role_for": "{name} 的角色",
+    "invite_role": "新成员的角色",
+    "hand_over": "设为主厨",
+    "roles_help": "在此厨房中谁可以做什么：",
+    "role_help_owner": "邀请和移除成员、设置角色，并且可以删除厨房",
+    "role_help_sous": "可以编辑共享到其中的食谱和食谱书",
+    "role_help_cook": "只能照着其中的食谱做菜，只读；这是所有人的初始角色",
+    "everyone_edits": "允许所有人编辑",
+    "nobody_edits": "全部设为只读",
+    "remove": "移除",
+    "remove_member": "将 {name} 从此厨房移除",
+    "leave": "离开",
+    "invite_username_ph": "要邀请的用户名",
+    "delete_kitchen": "删除厨房"
+  },
+  "settings_import_ct": {
+    "import_section": "从其他应用导入",
+    "import_desc_html": "拖入 <strong>Mealie</strong> 备份 zip、<strong>Tandoor</strong> 导出文件或 <strong>Paprika</strong> <code>.paprikarecipes</code> 归档。我们会扫描其中的内容，展示里面的所有食谱，并让你勾选要导入的食谱。",
+    "select_all": "全选",
+    "select_none": "全不选",
+    "transfer_images": "从归档中传输图片",
+    "keep_tags": "保留来源中的标签",
+    "opt_replace": "替换为导入的版本",
+    "opt_force": "允许重复",
+    "cancel": "取消",
+    "import_another": "导入另一个",
+    "dup_label": "如果食谱已存在",
+    "opt_skip": "跳过",
+    "summary_all": "已导入 {count, plural, one {# 份食谱} other {# 份食谱}}",
+    "summary_partial": "已导入 {imported}/{total} 份食谱",
+    "summary_find": "可在“食谱”标签页中查看。",
+    "summary_dupes": "{count, plural, one {跳过 # 个重复项} other {跳过 # 个重复项}}",
+    "summary_failed": "{count, plural, one {# 份食谱无法导入} other {# 份食谱无法导入}}",
+    "dupes_heading": "已跳过的重复项",
+    "dupes_hint": "已存在同名或相同来源链接的食谱。如果仍要导入，请将“如果食谱已存在”设为“允许重复”后重新导入。",
+    "failed_heading": "未导入",
+    "toast_imported": "已导入 {count, plural, one {# 份食谱} other {# 份食谱}}"
+  },
+  "settings_federation_ct": {
+    "toast": {
+      "url_token_required": "请先输入 URL 和访问令牌"
+    },
+    "connect_to_nt": "连接到 NutriTrace",
+    "instance_url": "实例 URL",
+    "access_token": "访问令牌",
+    "access_token_ph": "来自 NutriTrace 的 Bearer 令牌"
+  },
+  "settings_nutrition_ct": {
+    "visibility": "营养成分表显示项",
+    "defaults": "默认值",
+    "show_all": "显示全部"
+  },
+  "settings_auth_extra": {
+    "toast": {
+      "issuer_client_required": "Issuer URL 和 Client ID 为必填项",
+      "redirect_required": "至少需要一个重定向 URI",
+      "cant_reach_server": "无法连接服务器",
+      "provider_deleted": "提供商已删除",
+      "need_active_provider": "在禁用密码登录之前，请至少添加一个活跃的 OIDC 提供商。"
+    },
+    "user_mgmt_required": "需要用户管理",
+    "admin_only": "仅管理员",
+    "discovery_ok": "发现成功",
+    "discovery_failed": "发现失败",
+    "provider_type": "提供商类型",
+    "display_name": "显示名称",
+    "scope": "作用域",
+    "token_endpoint_auth_method": "令牌端点认证方式",
+    "auto_link_desc_html": "当 IdP 返回 <code>email_verified=true</code> 且电子邮箱与现有 CookTrace 用户匹配时，在首次 SSO 登录时静默完成关联。对于你信任其邮箱验证能力的 IdP，建议开启。",
+    "provider_active": "提供商已启用",
+    "admin_group_value_ph": "CookTraceAdmins",
+    "cancel": "取消",
+    "allow_password_login": "允许密码登录",
+    "env_locked_html": "<br /><em>由环境变量 <code>OIDC_ENABLE_EMAIL_PASSWORD_LOGIN</code> 锁定。</em>"
+  },
+  "settings_api_tokens_ct": {
+    "intro_before": "用于外部智能体的个人访问令牌 (Claude Desktop、Cursor、Codex",
+    "intro_dev": "以及其他模型上下文协议客户端",
+    "intro_middle": ")，它们连接到",
+    "intro_see": "请参阅",
+    "just_created": {
+      "title": "令牌已创建：",
+      "warn": "请立即复制，之后不会再次显示。",
+      "copy": "复制",
+      "saved": "我已保存"
+    },
+    "empty": {
+      "title": "暂无令牌",
+      "desc": "创建一个令牌，可让 NutriTrace 拉取你的食谱（read:recipes），或让 MCP 客户端（Claude Desktop、Cursor、Codex）读取或更新你的食谱、食材库、购物清单和烹饪日记。"
+    },
+    "row": {
+      "scopes_label": "作用域：",
+      "scopes_none": "无",
+      "never": "从不",
+      "just_now": "刚刚",
+      "min_ago": "{n} 分钟前",
+      "hr_ago": "{n} 小时前",
+      "day_ago": "{n} 天前",
+      "last_used": "上次使用 {when}",
+      "expires": "过期时间 {when}",
+      "revoke_title": "撤销令牌"
+    },
+    "form": {
+      "new_token": "新建令牌",
+      "name": "名称",
+      "name_ph": "例如 claude-desktop",
+      "scopes": "作用域",
+      "expires_label": "有效期（天）",
+      "expires_ph": "从不",
+      "cancel": "取消",
+      "create": "创建",
+      "creating": "正在创建…"
+    },
+    "confirm": {
+      "revoke_title": "撤销“{name}”？",
+      "revoke_msg": "任何使用此令牌的客户端都将立即失去访问权限。",
+      "revoke_confirm": "撤销"
+    },
+    "toast": {
+      "load_failed": "无法加载令牌",
+      "scope_required": "请至少选择一个作用域",
+      "name_required": "名称为必填项",
+      "create_failed": "无法创建令牌",
+      "revoke_failed": "无法撤销令牌",
+      "revoked": "令牌已撤销",
+      "copied": "已复制到剪贴板",
+      "copy_failed": "无法复制"
+    }
+  },
+  "settings_webhooks": {
+    "intro": "传出 Webhook 会在 CookTrace 中发生某件事的那一刻通知另一个服务：做了一道食谱、购物清单全部勾选完毕，或某个食材库条目用完。每个 Webhook 都会向你提供的 URL 发送一个带签名的 HTTP POST 请求。",
+    "disabled_notice": "此服务器未启用 Webhook。仍可创建 Webhook，但在设置 WEBHOOKS_ENABLED=1 之前它不会触发。",
+    "just_created": {
+      "title": "Webhook 已创建：",
+      "warn": "请立即复制此密钥。它不会再次显示，你需要用它来验证投递的签名。",
+      "copy": "复制",
+      "saved": "我已保存"
+    },
+    "empty": {
+      "title": "暂无 Webhook",
+      "desc": "创建一个以在事件发生时通知另一个服务。"
+    },
+    "row": {
+      "last_delivery": "上次投递 {when}",
+      "never": "从不",
+      "just_now": "刚刚",
+      "min_ago": "{n} 分钟前",
+      "hr_ago": "{n} 小时前",
+      "day_ago": "{n} 天前",
+      "status_success": "已投递",
+      "status_failed": "失败",
+      "test_title": "发送测试事件",
+      "enabled_title": "已启用",
+      "delete_title": "删除 Webhook"
+    },
+    "form": {
+      "new_webhook": "新建 Webhook",
+      "url": "目标 URL *",
+      "url_ph": "https://example.com/webhook",
+      "events": "事件 *",
+      "secret_label": "密钥（可选）",
+      "secret_ph": "留空以自动生成一个",
+      "cancel": "取消",
+      "create": "创建 Webhook",
+      "creating": "正在创建…"
+    },
+    "confirm": {
+      "delete_title": "删除此 Webhook？",
+      "delete_msg": "此操作无法撤销。目标将立即停止接收事件。",
+      "delete_confirm": "删除"
+    },
+    "toast": {
+      "load_failed": "无法加载 Webhook",
+      "url_required": "请输入目标 URL",
+      "event_required": "请至少选择一个事件",
+      "create_failed": "无法创建 Webhook",
+      "update_failed": "无法更新 Webhook",
+      "delete_failed": "无法删除 Webhook",
+      "deleted": "Webhook 已删除",
+      "test_failed": "测试投递失败",
+      "test_delivered": "测试事件已投递",
+      "copied": "已复制到剪贴板",
+      "copy_failed": "无法复制，请手动选择文本"
+    }
+  },
+  "settings_server_conn": {
+    "toast": {
+      "enter_url": "输入你的服务器 URL",
+      "enter_credentials": "输入你的凭据",
+      "sync_failed": "同步失败：{reason}",
+      "sync_unknown": "未知错误",
+      "connected_reloading": "已连接，正在重新加载",
+      "synced": "已同步",
+      "pushed_all": "已推送全部数据",
+      "logged_out_reloading": "已退出登录，正在重新加载",
+      "disconnected_reloading": "已断开连接，正在重新加载"
+    },
+    "state_connected": "已连接",
+    "last_synced": "上次同步时间",
+    "state_local": "本地模式",
+    "server_url": "服务器 URL",
+    "username": "用户名",
+    "username_ph": "你的用户名",
+    "password": "密码",
+    "password_ph": "你的密码",
+    "sync_options": "同步选项",
+    "upload_phone_to_server": "上传手机数据到服务器",
+    "download_server_to_phone": "下载服务器数据到手机",
+    "merge_both": "合并两者",
+    "cancel": "取消",
+    "continue": "继续"
+  },
+  "settings_notifications": {
+    "toast": {
+      "test_sent": "测试已发送，请查看你的推送服务。",
+      "not_supported": "此浏览器不支持通知。",
+      "permission_granted": "已获得通知权限。",
+      "permission_denied": "权限被拒绝。请在浏览器设置中启用。"
+    },
+    "device_notifications": "设备通知",
+    "enable_on_device": "在此设备上启用",
+    "browser_permission": "浏览器权限",
+    "push_service": "推送服务",
+    "service": "服务",
+    "svc_none": "无",
+    "svc_apprise": "Apprise",
+    "svc_gotify": "Gotify",
+    "apprise_url": "Apprise URL",
+    "gotify_url": "Gotify URL",
+    "app_token": "应用令牌",
+    "topic": "主题",
+    "send_test": "发送测试",
+    "reminders": "提醒",
+    "thaw_alert": "解冻提醒",
+    "shopping_nudge": "购物清单提醒",
+    "comment_replies": "评论回复",
+    "expiration_digest": "保质期到期摘要",
+    "warn_days_ahead": "提前提醒天数",
+    "delivery_time": "投递时间",
+    "weekly_summary_email": "每周摘要邮件",
+    "note": "备注"
+  },
+  "import_url_dialog": {
+    "toast": {
+      "recipe_imported": "食谱已导入",
+      "url_batch_limit": "每批最多 100 个 URL。请拆分成更小的批次。",
+      "pick_one_url": "请至少选择一个要保存的 URL。",
+      "already_exists": "该食谱已存在。正在打开。",
+      "already_exists_short": "该食谱已存在。",
+      "imported_no_steps": "食谱已导入，但来源中没有烹饪步骤。请在编辑器中补充。"
+    },
+    "title": "从 URL 导入",
+    "link_to_pantry": "将食材关联到食材库",
+    "apply_tags": "应用来源标签",
+    "import_source_category": "导入来源分类",
+    "cancel": "取消",
+    "select_all": "全选",
+    "clear": "清除",
+    "failed": "失败",
+    "try_again": "重试"
+  },
+  "bulk_import_dialog": {
+    "toast": {
+      "no_ai_saved": "AI 未保存此行对应的食谱。",
+      "pick_one_recipe": "请至少选择一个要保存的食谱。"
+    },
+    "title": "批量导入",
+    "dz_title": "将文件拖到此处，或点击选择",
+    "cancel": "取消",
+    "select_all": "全选",
+    "select_clean": "仅选择解析正常的",
+    "clear": "清除",
+    "saved_via_ai": "已通过 AI 保存",
+    "skipped": "已跳过",
+    "no_text": "无文本",
+    "try_again": "重试"
+  },
+  "file_import_dialog": {
+    "toast": {
+      "unsupported_file": "请选择图片、PDF、RTF、TXT 或 MD 文件。"
+    },
+    "title": "从文件导入",
+    "pick_a_file": "选择文件",
+    "use_camera": "使用相机",
+    "camera_sub": "拍摄食谱书页面",
+    "cancel": "取消",
+    "done": "完成",
+    "try_again": "重试"
+  },
+  "cookbook_import_dialog": {
+    "toast": {
+      "pick_pdf": "请选择一个 PDF 文件。"
+    },
+    "title": "导入食谱书",
+    "close": "关闭",
+    "pick_cookbook_pdf": "选择一本食谱书 PDF",
+    "cancel": "取消",
+    "try_again": "重试"
+  },
+  "recipe_comments": {
+    "toast": {
+      "comment_updated": "评论已更新"
+    },
+    "title": "评论",
+    "cancel": "取消",
+    "save": "保存"
+  },
+  "cook_log_dialog": {
+    "date": "日期",
+    "meal": "餐次",
+    "optional": "（可选）",
+    "notes": "备注",
+    "notes_hint": "（做得怎么样？）",
+    "cancel": "取消"
+  },
+  "import_from_file": {
+    "toast": {
+      "unsupported": "请选择图片、PDF、RTF、TXT、MD 或 ZIP 文件。"
+    },
+    "title": "从文件导入",
+    "dz_title": "将文件拖到此处，或点击选择",
+    "cancel": "取消"
+  },
+  "nutrition_facts": {
+    "title": "营养成分表",
+    "serving_size": "份量大小",
+    "amount_per_serving": "每份含量"
+  },
+  "recipes_page": {
+    "toast": {
+      "paste_or_pick": "请先粘贴食谱内容或选择文件",
+      "recipe_imported": "食谱已导入",
+      "already_exists": "该食谱已存在。正在打开。",
+      "already_exists_short": "该食谱已存在。",
+      "imported_no_steps": "食谱已导入，但来源中没有烹饪步骤。请在编辑器中补充。",
+      "archive_imported": "已导入 {count, plural, one {# 份食谱} other {# 份食谱}}",
+      "archive_imported_skipped": "已导入 {count, plural, one {# 个食谱} other {# 个食谱}}；{skipped, plural, one {跳过 # 个重复项} other {跳过 # 个重复项}}",
+      "archive_all_duplicates": "没有可导入的新食谱：{skipped, plural, one {# 个食谱已存在} other {全部 # 个食谱均已存在}}",
+      "new_link_generated": "已生成新链接",
+      "link_revoked": "链接已撤销",
+      "copied": "已复制到剪贴板",
+      "copy_failed": "复制失败",
+      "clipboard_unavailable": "剪贴板不可用",
+      "recipe_duplicated": "食谱已复制",
+      "preparing_share": "正在准备分享…",
+      "deleted": "已删除"
+    },
+    "share_recipe": "分享食谱",
+    "share_cookbook": "分享食谱书",
+    "share": "分享",
+    "add_to_cookbook": "添加到食谱书",
+    "cancel": "取消",
+    "save": "保存",
+    "opt_link_pantry": "将食材关联到你的食材库",
+    "opt_apply_tags": "应用来源中的标签",
+    "sort_recent": "最近做过",
+    "sort_most": "做得最多",
+    "sort_newest": "最新",
+    "retry": "重试",
+    "nothing_shared_yet": "还没有人与你分享",
+    "no_cookbooks_yet": "还没有食谱书",
+    "create_cookbook": "创建食谱书"
+  },
+  "recipe_editor_ct": {
+    "toast": {
+      "pick_video": "请选择一个视频文件。",
+      "video_uploaded": "视频已上传",
+      "draft_restored": "草稿已恢复",
+      "cant_restore_draft": "无法恢复草稿",
+      "name_required": "名称为必填项"
+    },
+    "discard": "放弃",
+    "restore": "恢复",
+    "name_ph": "香蕉面包",
+    "yield": "份量",
+    "yield_hint": "（例如“12 块饼干”、“1 个面包”）",
+    "ingredients": "食材",
+    "steps": "步数",
+    "category_hint_html": "每个食谱一个分类。可在“<a href=\"#/manage\">管理</a>”中维护完整列表。",
+    "nutrition": "营养",
+    "nutrition_hint": "（每份，可选）",
+    "video_instructions": "视频步骤",
+    "optional_hint": "（可选）",
+    "record": "录制",
+    "upload": "上传",
+    "local_upload": "本地上传",
+    "external_url": "外部 URL",
+    "cancel": "取消",
+    "cat_modal_title": "新建分类",
+    "name": "名称",
+    "color": "颜色",
+    "create": "创建",
+    "add_step_photo_ph": "添加步骤照片",
+    "done": "完成"
+  },
+  "recipe_view_ct": {
+    "last_edited_by": "最后由 {name} 编辑",
+    "toast": {
+      "recipe_deleted": "食谱已删除",
+      "preparing_share": "正在准备分享…",
+      "link_copied": "链接已复制",
+      "share_unsupported": "此浏览器不支持分享",
+      "diary_updated": "日记条目已更新",
+      "logged_cooked": "已记录，做过了！"
+    },
+    "shared_chip": "共享",
+    "retry": "重试",
+    "serves": "份数",
+    "yield": "份量",
+    "tags": "标签",
+    "step": "步骤",
+    "notes": "备注",
+    "cancel": "取消",
+    "versions": {
+      "title": "历史版本",
+      "notice": "两台设备编辑了此食谱。较旧的编辑会保留为一个较早的版本。",
+      "view": "查看",
+      "dismiss": "关闭",
+      "intro": "当两台设备同时编辑此食谱时，较新的编辑会保留，另一份则保存在这里。恢复其中一份即可将其重新设为当前食谱。",
+      "reason_conflict": "同步时保留",
+      "reason_restore": "在恢复前保留",
+      "reason_replaced": "在之后的保存前保留",
+      "reason_conflict_by": "{name} 的编辑，同步时保留",
+      "reason_restore_by": "{name} 的编辑，在恢复前保留",
+      "reason_replaced_by": "{name} 的编辑，在之后的保存前保留",
+      "differs": "差异项",
+      "part_title": "标题",
+      "part_ingredients": "食材",
+      "part_steps": "步数",
+      "part_notes": "备注",
+      "part_category": "分类",
+      "part_photo": "照片",
+      "part_nutrition": "营养",
+      "part_details": "详情",
+      "preview": "预览",
+      "hide_preview": "隐藏预览",
+      "restore": "恢复",
+      "confirm_title": "恢复此版本？",
+      "confirm_message": "食谱将变更为此版本。当前食谱会保留为一个较早的版本，因此你可以撤销此操作。",
+      "restored": "食谱已恢复",
+      "restore_failed": "无法恢复食谱",
+      "ingredients": "食材",
+      "steps": "步数",
+      "no_ingredients": "没有食材",
+      "no_steps": "没有步骤"
+    }
+  },
+  "cookbook_view_ct": {
+    "toast": {
+      "cookbook_deleted": "食谱书已删除"
+    },
+    "shared_chip": "共享",
+    "retry": "重试",
+    "smart_badge": "智能",
+    "favorites_filter": "收藏",
+    "add_recipes": "添加食谱",
+    "move_or_copy": "移动或复制",
+    "copy_label_html": "复制",
+    "move_label_html": "移动",
+    "cancel": "取消"
+  },
+  "public_recipe_ct": {
+    "shared_by_prefix": "分享者： ",
+    "from_prefix": "来自 ",
+    "prep": "准备",
+    "cook": "烹饪",
+    "rest": "静置",
+    "total": "总计",
+    "servings": "份数",
+    "ingredients": "食材",
+    "scale": "调整份量",
+    "no_ingredients": "未列出食材。",
+    "steps": "步数",
+    "no_steps": "还没有步骤。",
+    "notes": "备注",
+    "powered_by_html": "由 <strong>CookTrace</strong> 提供支持。",
+    "gone": "此分享链接已失效。",
+    "gone_hint": "请向分享者索取新的链接。",
+    "load_failed": "无法加载食谱。请检查网络连接后重试。",
+    "retry": "重试"
+  },
+  "barcode_scanner": {
+    "toast": {
+      "camera_denied": "相机权限被拒绝",
+      "scan_failed": "条形码扫描失败：{reason}",
+      "scan_unknown": "未知错误"
+    },
+    "title": "扫描条形码",
+    "library": "食物库",
+    "camera": "相机",
+    "look_up": "查询"
+  },
+  "time_picker_ct": {
+    "hour": "小时",
+    "minute": "分钟",
+    "cancel": "取消",
+    "set_time": "设置时间"
+  },
+  "cook_heatmap": {
+    "title": "烹饪动态",
+    "less": "较少",
+    "more": "较多"
+  },
+  "image_picker_ct": {
+    "toast": {
+      "camera_denied": "相机权限被拒绝或相机不可用。"
+    },
+    "title": "拍照"
+  },
+  "icon_picker_ct": {
+    "summary": "使用其他 Material Symbols 图标",
+    "clear": "清除"
+  },
+  "top_timer_pill": {
+    "done": "完成"
+  },
+  "cook_timer_rail": {
+    "snooze": "稍后提醒"
+  },
+  "sidebar_ct": {
+    "brand": "CookTrace"
+  },
+  "trace_ai_ct": {
+    "toast": {
+      "voice_unsupported": "此浏览器不支持语音输入",
+      "configure_ai": "请先在设置中配置 Trace AI，才能使用长按说话",
+      "enable_smart_log": "请先在“设置 → Trace AI”中启用智能记录，才能使用长按说话",
+      "voice_needs_https": "语音功能需要 HTTPS。普通 HTTP 下麦克风会被禁用，请配置 TLS 或使用公网域名。",
+      "voice_cancelled": "已取消语音",
+      "trace_disabled": "Trace 已禁用。请在“设置 → Trace”中启用。",
+      "voice_unsupported_full": "此浏览器不支持语音输入。请尝试桌面版 Chrome 或手机版 Safari/Chrome。",
+      "voice_needs_https_smart": "语音功能需要 HTTPS。智能记录在普通 HTTP 下无法使用，请配置 TLS 或使用公网域名。",
+      "mic_denied": "麦克风权限被拒绝",
+      "pick_image": "请选择一个图片文件。"
+    }
+  },
+  "manage_cookbooks": {
+    "toast": {
+      "cookbook_created": "食谱书已创建",
+      "saved": "已保存",
+      "cover_updated": "封面已更新"
+    },
+    "title": "食谱书",
+    "name_ph": "名称",
+    "cancel": "取消",
+    "smart_badge": "智能",
+    "smart": "智能",
+    "category": "分类",
+    "favorites_only": "仅显示收藏"
+  },
+  "manage_units": {
+    "toast": {
+      "unit_added": "自定义单位已添加",
+      "saved": "已保存",
+      "builtins_restored": "所有内置单位已恢复"
+    },
+    "title": "单位",
+    "restore_all": "全部恢复",
+    "custom_group": "自定义",
+    "cancel": "取消",
+    "save": "保存",
+    "custom_badge": "自定义"
+  },
+  "manage_pantry_cats": {
+    "toast": {
+      "saved": "已保存",
+      "category_added": "分类已添加"
+    },
+    "title": "食材库分类",
+    "name_ph": "名称",
+    "icon_ph": "图标",
+    "cancel": "取消",
+    "save": "保存"
+  },
+  "manage_recipe_cats": {
+    "toast": {
+      "saved": "已保存",
+      "category_added": "分类已添加"
+    },
+    "title": "食谱分类",
+    "name_ph": "名称",
+    "cancel": "取消",
+    "save": "保存"
+  },
+  "manage_taxonomy": {
+    "cancel": "取消",
+    "save": "保存"
+  },
+  "profile_ct": {
+    "toast": {
+      "biometric_cancelled": "生物识别验证已取消或失败。"
+    },
+    "biometric_signin": "使用生物识别登录"
+  },
+  "manage_ct": {
+    "title": "管理"
+  },
+  "cookdiary_page": {
+    "toast": {
+      "pick_recipe": "请选择一个食谱",
+      "planned": "已计划",
+      "marked_cooked": "已标记为做过",
+      "removed": "已移除"
+    },
+    "this_week": "本周",
+    "current_streak": "当前连续天数",
+    "longest_streak": "最长连续天数",
+    "this_month": "本月",
+    "view_list": "列表",
+    "view_month": "月",
+    "view_photos": "照片",
+    "retry": "重试",
+    "planned_tag": "已计划",
+    "no_photos": "还没有照片",
+    "plan_a_cook": "计划一次烹饪",
+    "date": "日期",
+    "meal": "餐次",
+    "optional": "（可选）",
+    "recipe": "食谱",
+    "cancel": "取消",
+    "filter_by_recipe": "按食谱筛选",
+    "clear": "清除",
+    "done": "完成"
+  },
+  "wizard_ct": {
+    "updates": {
+      "title": "检查更新",
+      "desc": "有新版本 CookTrace 时，服务器可以通知你。",
+      "toggle": "自动检查更新",
+      "toggle_sub": "这是你了解新功能、修复和安全更新的方式",
+      "note": "你的服务器每隔几小时会询问 GitHub 是否有更新版本的 CookTrace。不会发送任何关于你或你的数据的信息。你可以随时在“设置 → 更新”中更改。"
+    },
+    "welcome": "欢迎使用 CookTrace",
+    "get_started": "开始使用",
+    "name_ph": "你的姓名",
+    "back": "返回",
+    "next": "下一步",
+    "create_admin": "创建你的管理员账户",
+    "enable_user_accounts": "启用用户账户",
+    "admin_account": "管理员账户",
+    "nickname": "昵称",
+    "optional_ph": "可选",
+    "full_name": "全名",
+    "email": "电子邮箱",
+    "continue": "继续",
+    "cooking_preferences": "烹饪偏好",
+    "measurement_system": "测量系统",
+    "default_servings": "默认份数",
+    "dietary_preferences": "饮食偏好",
+    "open_cooktrace": "打开 CookTrace"
+  },
+  "shopping_page": {
+    "toast": {
+      "cleared": "已清除",
+      "add_items": "请先添加一些条目",
+      "preparing_share": "正在准备分享…",
+      "saved_image": "图片已保存",
+      "copied": "已复制到剪贴板",
+      "nothing_planned": "该时间范围内没有计划",
+      "already_in_pantry": "所有东西都已在你的食材库中",
+      "cleared_restocked": "清单已清除。{n} 项已标记为有存货",
+      "restock_failed": "部分食材库条目无法补货（{n}）",
+      "restock_undone": "食材库更改已撤销"
+    },
+    "undo": "撤销",
+    "clear": "清除",
+    "clearing": "清除中…",
+    "clear_title": "清除已勾选项（{n}）",
+    "clear_desc": "已勾选的条目将从你的清单中移除。",
+    "restock_label": "标记为有存货",
+    "restock_hint": "请取消勾选你实际没有购买的商品。",
+    "restock_variant": "{name} 的规格变体",
+    "retry": "重试",
+    "edit_item": "编辑条目",
+    "name": "名称",
+    "quantity": "数量",
+    "unit": "单位",
+    "cancel": "取消",
+    "save": "保存",
+    "add_from_recipe": "从食谱添加",
+    "add_from_planned": "从已计划的烹饪添加",
+    "from": "从"
+  },
+  "native_setup_ct": {
+    "toast": {
+      "enter_url": "输入你的服务器 URL",
+      "enter_credentials": "输入你的凭据",
+      "connected_to_server": "已连接到服务器",
+      "cant_open_signin": "无法打开登录浏览器"
+    },
+    "app_name": "CookTrace",
+    "tagline": "记录每一口",
+    "use_locally": "本地使用",
+    "connect_to_server": "连接到服务器",
+    "server_url": "服务器 URL",
+    "username": "用户名",
+    "username_ph": "你的用户名",
+    "password": "密码",
+    "password_ph": "你的密码"
+  },
+  "login_ct": {
+    "toast": {
+      "no_saved": "没有保存的登录信息。请先使用一次密码登录。",
+      "saved_expired": "你保存的登录信息已过期。请使用密码登录。",
+      "biometric_failed": "生物识别登录失败。请改用密码。"
+    },
+    "app_name": "CookTrace",
+    "biometric_signin": "使用生物识别登录"
+  },
+  "pantry_editor_ct": {
+    "toast": {
+      "enter_barcode": "请先输入条形码",
+      "not_found_off": "在 Open Food Facts 中未找到",
+      "add_barcode": "请先添加条形码",
+      "add_name": "请先添加名称",
+      "name_required": "名称为必填项",
+      "saved": "已保存",
+      "added_to_pantry": "已添加到食材库",
+      "removed": "已移除"
+    },
+    "photo": "照片",
+    "basic_info": "基本信息",
+    "brand": "品牌",
+    "serving_size": "份量大小",
+    "unit": "单位",
+    "barcode": "条形码",
+    "optional_ph": "可选",
+    "inventory": "库存",
+    "on_hand": "现有",
+    "category": "分类",
+    "notes": "备注",
+    "nutrition": "营养",
+    "danger_zone": "危险区域",
+    "cat_modal_title": "新建食材库分类",
+    "name": "名称",
+    "icon_name": "图标名称",
+    "icon_hint": "（Material Symbols）",
+    "cancel": "取消",
+    "create": "创建"
+  },
+  "pantry_page": {
+    "toast": {
+      "removed": "已移除"
+    },
+    "variant_banner_title": "食材库现已支持产品规格变体",
+    "sort_updated": "最近更新",
+    "sort_usage": "最常用",
+    "retry": "重试",
+    "no_results_all": "所有来源中均无结果",
+    "reset_filter": "重置筛选",
+    "off_quality": "OFF 质量",
+    "usda_data_type": "USDA 数据类型",
+    "reset": "重置"
+  },
+  "pantry_view_ct": {
+    "toast": {
+      "removed": "已移除"
+    },
+    "retry": "重试",
+    "in_stock": "有存货",
+    "serving_size": "份量大小",
+    "not_set": "未设置",
+    "on_hand": "现有",
+    "notes": "备注"
+  },
+  "pantry_sheet_extra": {
+    "toast": {
+      "cant_read_label": "无法识别标签。请换一张更清晰的照片。",
+      "nutrition_extracted": "已从标签提取营养信息",
+      "scan_failed": "扫描失败：{reason}",
+      "scan_unknown": "未知错误",
+      "brand_or_name_required": "请添加品牌或覆盖名称，以便区分此规格变体。",
+      "added_variant": "已添加规格变体 {name}",
+      "linked_as_variant": "已关联为规格变体",
+      "enter_barcode": "请先输入条形码",
+      "not_found_off": "在 Open Food Facts 中未找到",
+      "add_barcode": "请先添加条形码",
+      "add_name": "请先添加名称",
+      "name_required": "名称为必填项",
+      "added_to_pantry": "已添加到食材库",
+      "saved": "已保存"
+    },
+    "retry": "重试",
+    "add_a_photo": "添加照片",
+    "name_ph": "加碘盐",
+    "brand_ph": "Morton",
+    "serving_size": "份量大小",
+    "not_set": "未设置",
+    "nutrition": "营养",
+    "per_serving": "每份",
+    "recipe_nutrition_source": "食谱营养来源",
+    "add_a_variant": "添加规格变体",
+    "attach_as_variant": "作为规格变体关联",
+    "cancel": "取消",
+    "done": "完成",
+    "name": "名称",
+    "cat_new_name_ph": "烘焙",
+    "cat_field_hint_html": "可在 <a href=\"https://fonts.google.com/icons\" target=\"_blank\" rel=\"noopener\">Material Symbols</a> 浏览图标名称。图标选择页（管理 → 食材库分类）提供图标搜索。",
+    "create": "创建",
+    "keep_standalone": "保留为独立条目",
+    "remove_variants_too": "同时移除规格变体"
+  },
+  "updates": {
+    "current_version": "当前版本",
+    "channel": {
+      "label": "更新通道",
+      "stable": "稳定版",
+      "dev": "开发版",
+      "help": "稳定版跟踪已标记的发布版本。开发版是滚动开发构建；可能会遇到 Bug。"
+    },
+    "auto_check": "自动检查更新",
+    "auto_check_desc": "在后台检查新版本。",
+    "off_resting": "已关闭。你的服务器将不会联系 GitHub。开启后可了解新功能、修复和安全更新。",
+    "off_notice_title": "更新检查已关闭",
+    "off_notice": "不会有任何方式告诉你新功能、修复或安全更新。开启检查后，会每隔几小时向 GitHub 查询最新版本，不会发送任何关于你的信息。",
+    "turn_on": "开启",
+    "not_now": "暂不",
+    "interval": {
+      "label": "检查频率",
+      "desc": "应用打开时检查新版本的频率。仅手动会关闭所有自动检查。",
+      "hourly": "每小时",
+      "every_4h": "每 4 小时",
+      "every_12h": "每 12 小时",
+      "daily": "每天一次",
+      "manual": "仅手动"
+    },
+    "available_generic": "有新版本可用",
+    "ready_headline": "更新就绪",
+    "ready_cta": "重新加载以获取最新版本。",
+    "banner_reload": "重新加载",
+    "last_checked": "上次检查",
+    "last_checked_never": "从未",
+    "check_now": "立即检查",
+    "checking": "检查中…",
+    "check_failed": "更新检查失败。请稍后重试。",
+    "up_to_date": "你已是最新版本",
+    "available_headline": "{version} 可用",
+    "released": "发布于 {when}",
+    "release_notes_heading": "新功能",
+    "no_release_notes": "此构建未发布版本说明。",
+    "view_on_github": "在 GitHub 上查看",
+    "download_install": "下载并安装",
+    "install_downloaded": "安装",
+    "downloading": "下载中… {percent}%",
+    "install_starting": "正在打开安装程序…",
+    "install_failed": "安装失败。请重试。",
+    "skip_this_version": "跳过这个版本",
+    "no_apk_asset": "此版本没有附带 APK 资源。",
+    "banner_cta": "点击查看新功能并安装。",
+    "banner_view": "查看",
+    "storage": {
+      "heading": "已缓存的更新 APK",
+      "empty": "没有缓存的 APK。清理已成功运行。",
+      "clear_now": "立即清除",
+      "clearing": "清除中…",
+      "cleared": "缓存已清除。"
+    },
+    "server": {
+      "heading": "服务器",
+      "headline": "服务器更新 {latest} 可用",
+      "behind_desc": "有可用更新：{latest}",
+      "current_desc": "你已是最新版本",
+      "versions": "服务器当前为 {current}。最新版本：{latest}。",
+      "available_chip": "有可用更新",
+      "instructions": "要更新服务器，请在主机上运行：",
+      "copy_command": "复制命令",
+      "copied": "已复制到剪贴板。",
+      "copy_failed": "复制失败。请手动复制命令。",
+      "view_notes": "查看版本说明",
+      "channel_note": "要切换服务器通道，请更改 docker-compose.yml 中的镜像标签（:latest、:dev），然后重新运行 docker-compose pull && docker-compose up -d。"
+    }
+  }
+}

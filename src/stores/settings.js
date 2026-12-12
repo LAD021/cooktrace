@@ -1,6 +1,7 @@
 import { writable, get, derived } from 'svelte/store';
 import { DB } from '../lib/db.js';
 import { settingPrefix } from '../lib/setting-key.js';
+import { pickInitialLocale } from '../i18n/index.js';
 // Whose settings: the account (and server) they're kept for.
 const _userKey = () => settingPrefix();
 
@@ -357,7 +358,7 @@ export const biometricLoginEnabled = createSettingStore('biometricLoginEnabled',
 export const forceMobileLayout = createSettingStore('forceMobileLayout', false);
 
 // ── User prefs (server-synced) ─────────────────────────────────────────────
-export const language    = createSettingStore('language',    'en');
+export const language    = createSettingStore('language',    pickInitialLocale());
 export const accentColor = createSettingStore('accentColor', 'mint');
 // Page banners — three styles:
 //   'animated' = tall header with the page's illustrated SVG
