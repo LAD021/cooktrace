@@ -1,4 +1,5 @@
-import { register, init, getLocaleFromNavigator } from 'svelte-i18n';
+import { get } from 'svelte/store';
+import { register, init, getLocaleFromNavigator, locale } from 'svelte-i18n';
 
 // Languages with a dedicated locale file. As contributors add translations,
 // register them here and add an entry to AVAILABLE_LOCALES so the language
@@ -36,6 +37,12 @@ export function localeForNavigator(nav) {
   }
   const short = tag.split('-')[0];
   return AVAILABLE_LOCALES.some(l => l.code === short) ? short : 'en';
+}
+
+/** Weekday names in the interface language, Sunday first: style 'long' is "Sunday", 'short' is "Sun". */
+export function weekdayNames(style) {
+  const format = new Intl.DateTimeFormat(get(locale) || 'en', { weekday: style });
+  return Array.from({ length: 7 }, (_, i) => format.format(new Date(2024, 0, 7 + i)));  // 2024-01-07 is a Sunday
 }
 
 export function initI18n(initialLocale) {

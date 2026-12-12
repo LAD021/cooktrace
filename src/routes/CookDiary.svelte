@@ -5,6 +5,7 @@
   import { push } from 'svelte-spa-router';
   import { fade, slide } from 'svelte/transition';
   import { _ } from 'svelte-i18n';
+  import { weekdayNames } from '../i18n/index.js';
   import { pageBanners, bannerStyle } from '../stores/settings.js';
   import { NtApi } from '../lib/api.js';
   import { showError, showSuccess } from '../stores/toast.js';
@@ -269,6 +270,8 @@
   })();
 
   // Month grid cells (6 weeks × 7 days)
+  const WEEKDAYS = weekdayNames('short');
+
   $: monthCells = (() => {
     const first = new Date(monthAnchor.getFullYear(), monthAnchor.getMonth(), 1);
     const startOffset = first.getDay(); // 0 = Sun
@@ -635,7 +638,7 @@
     {:else if view === 'month'}
       <!-- Month grid -->
       <div class="month-grid">
-        {#each ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] as wd}
+        {#each WEEKDAYS as wd}
           <div class="weekday">{wd}</div>
         {/each}
         {#each monthCells as cell}
