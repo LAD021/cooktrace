@@ -55,7 +55,7 @@
       const [ks] = await Promise.all([NtApi.getKitchens(), loadPeers()]);
       kitchens = ks;
     }
-    catch (e) { showError(e.message || 'Could not load Kitchens'); kitchens = []; }
+    catch (e) { showError(e.message || $_('settings_kitchens_ext.could_not_load_kitchens')); kitchens = []; }
     finally { loading = false; }
   }
   onMount(load);
@@ -68,14 +68,14 @@
       const k = await NtApi.createKitchen(name);
       kitchens = [...kitchens, k];
       newName = '';
-      showSuccess(`Created Kitchen "${k.name}"`);
-    } catch (e) { showError(e.message || 'Could not create'); }
+      showSuccess($_('settings_kitchens_ext.created_kitchen', { values: { v0: k.name } }));
+    } catch (e) { showError(e.message || $_('manage_cookbooks_ext.could_not_create')); }
     finally { creating = false; }
   }
 
   async function loadMembers(id) {
     try { members[id] = await NtApi.getKitchenMembers(id); members = members; }
-    catch (e) { showError(e.message || 'Could not load members'); }
+    catch (e) { showError(e.message || $_('settings_kitchens_ext.could_not_load_members')); }
   }
   async function toggleOpen(id) {
     if (openId === id) { openId = null; return; }
@@ -108,21 +108,21 @@
     inviteBusy = true;
     try {
       await NtApi.addKitchenMember(kitchenId, username, inviteRole);
-      showSuccess(`Added ${username}`);
+      showSuccess($_('settings_kitchens_ext.added', { values: { v0: username } }));
       inviteName = '';
       inviteTyped = '';
       await loadMembers(kitchenId);
       // Update member_count cached on the row.
       kitchens = kitchens.map(k => k.id === kitchenId ? { ...k, member_count: (members[kitchenId] || []).length } : k);
-    } catch (e) { showError(e.message || 'Could not add member'); }
+    } catch (e) { showError(e.message || $_('settings_kitchens_ext.could_not_add_member')); }
     finally { inviteBusy = false; }
   }
 
   async function handOver(kitchenId, member) {
     const name = member.full_name || member.username;
     const ok = await confirmDialog({
-      title: `Make ${name} the Head Chef?`,
-      message: `${name} will own this Kitchen: inviting, removing and setting roles, and deleting it. You stay in the Kitchen as a Sous Chef, so you can still edit the recipes shared into it. Only ${name} can hand it back.`,
+      title: $_('settings_kitchens_ext.make_head_chef', { values: { v0: name } }),
+      message: $_('settings_kitchens_ext.own_kitchen_inviting_removing_setting', { values: { v0: name, v1: name } }),
       confirmText: 'Hand Over',
       dangerous: true,
     });
@@ -131,8 +131,8 @@
       await NtApi.transferKitchen(kitchenId, member.user_id);
       await load();
       await loadMembers(kitchenId);
-      showSuccess(`${name} owns this Kitchen now`);
-    } catch (e) { showError(e.message || 'Could not hand over the Kitchen'); }
+      showSuccess($_('settings_kitchens_ext.owns_kitchen_now', { values: { v0: name } }));
+    } catch (e) { showError(e.message || $_('settings_kitchens_ext.could_not_hand_over_kitchen')); }
   }
 
   // The roles, named once. A native select opens the operating system's own
@@ -175,11 +175,11 @@
   async function removeMember(kitchenId, member) {
     const isSelf = member.user_id === $currentUser?.id;
     const ok = await confirmDialog({
-      title: isSelf ? 'Leave this Kitchen?' : `Remove ${member.username}?`,
+      title: isSelf ? $_('settings_kitchens_ext.leave_kitchen') : $_('settings_kitchens_ext.remove', { values: { v0: member.username } }),
       message: isSelf
         ? `You'll lose access to every recipe others shared with the Kitchen. Recipes you contributed to the Kitchen stay accessible to the remaining members.`
         : `${member.username} will lose access to every recipe others shared with the Kitchen. Recipes they contributed stay accessible to the rest of the Kitchen.`,
-      confirmText: isSelf ? 'Leave' : 'Remove',
+      confirmText: isSelf ? $_('settings_kitchens_ext.leave') : $_('shopping_ext.remove'),
       dangerous: true,
     });
     if (!ok) return;
@@ -192,7 +192,7 @@
         await loadMembers(kitchenId);
         kitchens = kitchens.map(k => k.id === kitchenId ? { ...k, member_count: (members[kitchenId] || []).length } : k);
       }
-    } catch (e) { showError(e.message || 'Could not remove member'); }
+    } catch (e) { showError(e.message || $_('settings_kitchens_ext.could_not_remove_member')); }
   }
 
   // Per-user auto-share toggle. On enable, backfill every existing
@@ -207,7 +207,7 @@
     if (enabling) {
       const otherMembers = Math.max(0, (k.member_count || 1) - 1);
       const ok = await confirmDialog({
-        title: `Auto-Share Your Recipes with ${k.name}?`,
+        title: $_('settings_kitchens_ext.auto_share_recipes', { values: { v0: k.name } }),
         message: otherMembers === 0
           ? `You're the only member so far. Once you add others, every recipe you own now (or create later) will be shared with them automatically.`
           : `Every recipe you own now, and every recipe you create later, will be shared with the ${otherMembers} other ${otherMembers === 1 ? 'member' : 'members'} of this Kitchen. They'll see your full library.`,
@@ -223,19 +223,19 @@
         : x);
       if (enabling) {
         showSuccess(res.recipes > 0
-          ? `Sharing ${res.recipes} ${res.recipes === 1 ? 'recipe' : 'recipes'} with this Kitchen`
-          : `Auto-share is on — new recipes will be shared`);
+          ? $_('settings_kitchens_ext.sharing_other_kitchen', { values: { v0: res.recipes } })
+          : $_('settings_kitchens_ext.auto_share_new_recipes_shared'));
       } else {
-        showSuccess(`Auto-share turned off. Previously shared recipes stay visible; remove members to revoke access.`);
+        showSuccess($_('settings_kitchens_ext.auto_share_turned_off_previously'));
       }
-    } catch (e) { showError(e.message || 'Could not update auto-share'); }
+    } catch (e) { showError(e.message || $_('settings_kitchens_ext.could_not_update_auto_share')); }
     finally { autoShareBusyId = null; }
   }
 
   async function deleteKitchen(k) {
     const ok = await confirmDialog({
-      title: `Delete Kitchen "${k.name}"?`,
-      message: `The Kitchen goes away. Recipes shared through it stay accessible to the people they were shared with — this just ends the Kitchen structure.`,
+      title: $_('settings_kitchens_ext.delete_kitchen', { values: { v0: k.name } }),
+      message: $_('settings_kitchens_ext.kitchen_goes_away_recipes_shared'),
       confirmText: 'Delete',
       dangerous: true,
     });
@@ -245,7 +245,7 @@
       kitchens = kitchens.filter(x => x.id !== k.id);
       openId = null;
       showSuccess($_('settings_kitchens_ct.toast.kitchen_deleted'));
-    } catch (e) { showError(e.message || 'Could not delete'); }
+    } catch (e) { showError(e.message || $_('recipe_view_ext.could_not_delete')); }
   }
 
   function isOwner(k) { return k.role === 'owner'; }
@@ -268,7 +268,7 @@
         : $_('settings_kitchens_ct.toast.read_only_now', { values: { name: member.full_name || member.username } }));
     } catch (e) {
       members[kitchenId] = (members[kitchenId] || []).map(m => m.user_id === member.user_id ? { ...m, role: prev } : m);
-      showError(e.message || 'Could not change the role');
+      showError(e.message || $_('settings_kitchens_ext.could_not_change_role'));
     }
   }
 
@@ -285,7 +285,7 @@
         : $_('settings_kitchens_ct.toast.all_read_only'));
     } catch (e) {
       members[kitchenId] = prev;
-      showError(e.message || 'Could not change the roles');
+      showError(e.message || $_('settings_kitchens_ext.could_not_change_roles'));
     }
   }
 </script>
@@ -295,30 +295,30 @@
     <div class="setting-row">
       <div>
         <span class="setting-label">{$_('settings_kitchens_ct.um_required')}</span>
-        <span class="setting-desc">Kitchens are a multi-user feature. Enable User Management in Settings → Users to create one.</span>
+        <span class="setting-desc">{$_('settings_kitchens_ext.kitchens_multi_user_feature_enable')}</span>
       </div>
     </div>
   {:else}
     <!-- Create -->
     <div class="setting-row stack">
       <span class="setting-label">{$_('settings_kitchens_ct.create_new_kitchen')}</span>
-      <span class="setting-desc">A Kitchen is a household or shared group of users. Sharing a recipe with the Kitchen sends it to every member at once.</span>
+      <span class="setting-desc">{$_('settings_kitchens_ext.kitchen_household_shared_group_users')}</span>
       <div class="create-row">
         <input class="input" type="text" placeholder={$_('settings_kitchens_ct.new_name_ph')} bind:value={newName}
           on:keydown={(e) => { if (e.key === 'Enter') createKitchen(); }} />
         <button class="btn btn-primary" on:click={createKitchen} disabled={creating || !newName.trim()}>
-          {creating ? 'Creating…' : 'Create'}
+          {creating ? $_('recipes_ext.creating') : $_('settings_kitchens_ext.create')}
         </button>
       </div>
     </div>
 
     <!-- List -->
     {#if loading}
-      <div class="setting-row"><Spinner label="Loading…" /></div>
+      <div class="setting-row"><Spinner label={$_('pantry_editor_ext.loading')} /></div>
     {:else if kitchens.length === 0}
       <div class="setting-divider"></div>
       <div class="setting-row">
-        <span class="setting-desc">No Kitchens yet. Create one above to start sharing recipes with a group.</span>
+        <span class="setting-desc">{$_('settings_kitchens_ext.no_kitchens_yet_create_one')}</span>
       </div>
     {:else}
       {#each kitchens as k (k.id)}
@@ -329,7 +329,7 @@
             <span class="kitchen-info">
               <span class="kitchen-name">{k.name}</span>
               <span class="kitchen-meta">
-                {k.member_count} {k.member_count === 1 ? 'member' : 'members'}
+                {k.member_count} {k.member_count === 1 ? $_('recipes_ext.member') : $_('recipes_ext.members')}
                 {#if isOwner(k)}<span class="badge">{$_('settings_kitchens_ct.owner_badge')}</span>{/if}
               </span>
             </span>
@@ -343,12 +343,12 @@
                    leaves prior grants in place. -->
               <div class="auto-share-row" class:on={k.auto_share}>
                 <div class="auto-share-copy">
-                  <span class="auto-share-title">Auto-Share My Recipes</span>
+                  <span class="auto-share-title">{$_('settings_kitchens_ext.auto_share_my_recipes')}</span>
                   <span class="auto-share-hint">
                     {#if k.auto_share}
-                      Every recipe you create is shared with this Kitchen. {k.auto_shared_count || 0} recipe{(k.auto_shared_count || 0) === 1 ? '' : 's'} shared so far.
+                      {$_('settings_kitchens_ext.every_recipe_you_create_shared', { values: { v0: k.auto_shared_count || 0 } })}
                     {:else}
-                      Turn on to share your full recipe library with everyone in this Kitchen, now and going forward.
+                      {$_('settings_kitchens_ext.turn_share_full_recipe_library')}
                     {/if}
                   </span>
                 </div>
@@ -356,7 +356,7 @@
                   disabled={autoShareBusyId === k.id}
                   on:click={() => toggleAutoShare(k)}
                   aria-pressed={k.auto_share}
-                  aria-label="Toggle auto-share">
+                  aria-label={$_('settings_kitchens_ext.toggle_auto_share')}>
                   <span class="switch-knob"></span>
                 </button>
               </div>
@@ -429,10 +429,10 @@
                       bind:typed={inviteTyped}
                       options={peers}
                       placeholder={peers.length > 0
-                        ? 'Type a name or username…'
+                        ? $_('settings_kitchens_ext.type_name_username')
                         : $_('settings_kitchens_ct.invite_username_ph')}
                       creatable={true}
-                      createLabel="Add"
+                      createLabel={$_('shopping_ext.add')}
                       maxResults={20}
                       on:create={() => invite(k.id)}
                     />
@@ -446,7 +446,7 @@
                   </button>
                   <button class="btn btn-secondary" on:click={() => invite(k.id)}
                     disabled={inviteBusy || (!inviteName.trim() && !inviteTyped.trim())}>
-                    {inviteBusy ? 'Adding…' : 'Add'}
+                    {inviteBusy ? $_('recipes_ext.adding') : $_('recipes_ext.add')}
                   </button>
                 </div>
                 <div class="kitchen-actions">

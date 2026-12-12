@@ -172,8 +172,7 @@
           <span class="material-symbols-rounded setup-card-icon">smartphone</span>
           <div class="setup-card-title">{$_('native_setup_ct.use_locally')}</div>
           <p class="setup-card-desc">
-            All data stays on this device. Works offline, no server needed.
-            You can connect to a server later in Settings.
+            {$_('native_setup_ext.all_data_stays_device_works')}
           </p>
         </button>
 
@@ -181,8 +180,7 @@
           <span class="material-symbols-rounded setup-card-icon">cloud_sync</span>
           <div class="setup-card-title">{$_('native_setup_ct.connect_to_server')}</div>
           <p class="setup-card-desc">
-            Sync with your CookTrace server. Your data is available on all
-            devices and the web app.
+            {$_('native_setup_ext.sync_cooktrace_server_data_available')}
           </p>
         </button>
       </div>
@@ -200,17 +198,16 @@
             autocorrect="off"
           />
           <p class="form-hint">
-            After you enter your server, sign-in options (password or SSO)
-            will be shown based on what your server supports.
+            {$_('native_setup_ext.after_you_enter_server_sign')}
           </p>
         </div>
 
         <div class="setup-form-actions">
           <button class="btn btn-ghost" on:click={backToChoose} disabled={connecting}>
-            Back
+            {$_('pantry_editor_ext.back')}
           </button>
           <button class="btn btn-primary" on:click={validateAndNext} disabled={connecting}>
-            {connecting ? 'Checking…' : 'Next'}
+            {connecting ? $_('native_setup_ext.checking') : $_('recipe_view_ext.next')}
           </button>
         </div>
       </div>
@@ -240,7 +237,7 @@
                 {:else}
                   <span class="material-symbols-rounded" style="font-size:20px">login</span>
                 {/if}
-                Sign in with {p.display_name || p.name || p.id}
+                {$_('native_setup_ext.sign', { values: { v0: p.display_name || p.name || p.id } })}
               </button>
             {/each}
           </div>
@@ -285,19 +282,18 @@
           <div class="no-auth-warning">
             <span class="material-symbols-rounded">warning</span>
             <div>
-              This server has no sign-in methods configured. Ask your admin
-              to enable password login or configure an OIDC provider.
+              {$_('native_setup_ext.server_has_no_sign_methods')}
             </div>
           </div>
         {/if}
 
         <div class="setup-form-actions">
           <button class="btn btn-ghost" on:click={backToServerUrl} disabled={connecting}>
-            Back
+            {$_('pantry_editor_ext.back')}
           </button>
           {#if passwordLoginEnabled}
             <button class="btn btn-primary" on:click={loginWithPassword} disabled={connecting}>
-              {connecting ? 'Signing in…' : 'Sign In'}
+              {connecting ? $_('login.signing_in') : $_('login.sign_in')}
             </button>
           {/if}
         </div>

@@ -10,10 +10,11 @@
   import { portal } from '../../lib/portal.js';
 
   import { foldText } from '../../lib/search-text.js';
+  import { _ } from 'svelte-i18n';
 
   /** Stored abbreviation (e.g. "tsp"). Free text is also allowed. */
   export let value = '';
-  export let placeholder = 'unit';
+  export let placeholder = $_('unit_picker_ext.unit');
 
   const dispatch = createEventDispatcher();
 
@@ -169,7 +170,7 @@
   <div use:portal class="popover" bind:this={popoverEl} role="listbox"
     style={popStyle} transition:fade={{ duration: 80 }}>
     {#if filteredGroups.length === 0}
-      <p class="empty-line">No matches — your text will be saved as-is</p>
+      <p class="empty-line">{$_('unit_picker_ext.no_matches_text_saved')}</p>
     {:else}
       {#each filteredGroups as group}
         <p class="group-label">{group.label}</p>

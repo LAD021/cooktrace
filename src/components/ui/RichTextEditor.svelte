@@ -14,10 +14,11 @@
    * but defense-in-depth still cheap.
    */
   import { onMount, createEventDispatcher } from 'svelte';
+  import { _ } from 'svelte-i18n';
 
   /** Two-way bindable HTML string. */
   export let value = '';
-  export let placeholder = 'Tweaks, observations, who liked it…';
+  export let placeholder = $_('recipe_editor_ext.tweaks_observations_who_liked');
   /** Visible row count target — controls min-height. */
   export let rows = 4;
 
@@ -52,14 +53,14 @@
   // not on graphic design.
   let colorOpen = false;
   const COLORS = [
-    { name: 'Default', value: '' },
-    { name: 'Red',     value: '#EF4444' },
-    { name: 'Orange',  value: '#F59E0B' },
-    { name: 'Yellow',  value: '#EAB308' },
-    { name: 'Green',   value: '#10B981' },
-    { name: 'Blue',    value: '#3B82F6' },
-    { name: 'Purple',  value: '#A855F7' },
-    { name: 'Pink',    value: '#EC4899' },
+    { name: $_('rich_text_editor_ext.default'), value: '' },
+    { name: $_('rich_text_editor_ext.red'),     value: '#EF4444' },
+    { name: $_('rich_text_editor_ext.orange'),  value: '#F59E0B' },
+    { name: $_('rich_text_editor_ext.yellow'),  value: '#EAB308' },
+    { name: $_('rich_text_editor_ext.green'),   value: '#10B981' },
+    { name: $_('rich_text_editor_ext.blue'),    value: '#3B82F6' },
+    { name: $_('rich_text_editor_ext.purple'),  value: '#A855F7' },
+    { name: $_('rich_text_editor_ext.pink'),    value: '#EC4899' },
   ];
   function applyColor(c) {
     if (!c.value) {
@@ -91,23 +92,23 @@
 </script>
 
 <div class="rte">
-  <div class="rte-toolbar" role="toolbar" aria-label="Formatting">
-    <button type="button" class="rte-btn" on:click={() => exec('bold')} title="Bold (Ctrl+B)" aria-label="Bold">
+  <div class="rte-toolbar" role="toolbar" aria-label={$_('markdown_toolbar_ext.formatting')}>
+    <button type="button" class="rte-btn" on:click={() => exec('bold')} title={$_('rich_text_editor_ext.bold_ctrl_b')} aria-label={$_('markdown_toolbar_ext.bold')}>
       <strong>B</strong>
     </button>
-    <button type="button" class="rte-btn" on:click={() => exec('italic')} title="Italic (Ctrl+I)" aria-label="Italic">
+    <button type="button" class="rte-btn" on:click={() => exec('italic')} title={$_('rich_text_editor_ext.italic_ctrl_i')} aria-label={$_('markdown_toolbar_ext.italic')}>
       <em>I</em>
     </button>
-    <button type="button" class="rte-btn" on:click={() => exec('underline')} title="Underline (Ctrl+U)" aria-label="Underline">
+    <button type="button" class="rte-btn" on:click={() => exec('underline')} title={$_('rich_text_editor_ext.underline_ctrl_u')} aria-label={$_('markdown_toolbar_ext.underline')}>
       <span style="text-decoration: underline">U</span>
     </button>
-    <button type="button" class="rte-btn" on:click={() => exec('strikeThrough')} title="Strikethrough" aria-label="Strikethrough">
+    <button type="button" class="rte-btn" on:click={() => exec('strikeThrough')} title={$_('rich_text_editor_ext.strikethrough')} aria-label={$_('rich_text_editor_ext.strikethrough')}>
       <span style="text-decoration: line-through">S</span>
     </button>
     <span class="rte-sep" aria-hidden="true"></span>
     <div class="rte-color-wrap">
       <button type="button" class="rte-btn" on:click={() => colorOpen = !colorOpen}
-        title="Text Color" aria-label="Text color" aria-haspopup="true" aria-expanded={colorOpen}>
+        title={$_('rich_text_editor_ext.text_color')} aria-label={$_('rich_text_editor_ext.text_color_2')} aria-haspopup="true" aria-expanded={colorOpen}>
         <span class="material-symbols-rounded">format_color_text</span>
       </button>
       {#if colorOpen}
@@ -126,10 +127,10 @@
       {/if}
     </div>
     <span class="rte-sep" aria-hidden="true"></span>
-    <button type="button" class="rte-btn" on:click={() => exec('insertUnorderedList')} title="Bullet List" aria-label="Bullet list">
+    <button type="button" class="rte-btn" on:click={() => exec('insertUnorderedList')} title={$_('markdown_toolbar_ext.bullet_list')} aria-label={$_('markdown_toolbar_ext.bullet_list_2')}>
       <span class="material-symbols-rounded">format_list_bulleted</span>
     </button>
-    <button type="button" class="rte-btn" on:click={() => exec('insertOrderedList')} title="Numbered List" aria-label="Numbered list">
+    <button type="button" class="rte-btn" on:click={() => exec('insertOrderedList')} title={$_('markdown_toolbar_ext.numbered_list')} aria-label={$_('markdown_toolbar_ext.numbered_list_2')}>
       <span class="material-symbols-rounded">format_list_numbered</span>
     </button>
   </div>

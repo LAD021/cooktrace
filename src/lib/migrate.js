@@ -30,6 +30,7 @@
 import { CapacitorHttp } from '@capacitor/core';
 import { NtApi } from './api.js';
 import { isNative } from './platform.js';
+import { i18nText } from './i18n-text.js';
 
 /**
  * Count local rows that would be uploaded. Fast — pulls from the local
@@ -256,7 +257,7 @@ export async function uploadLocalToServer({ serverUrl, authToken, onProgress } =
       const { id, user_id, sync_status, server_id, created_at, updated_at, deleted_at, ...rest } = d;
       const remappedRecipeId = d.recipe_id != null ? (recipeIdMap.get(d.recipe_id) ?? null) : null;
       if (d.recipe_id != null && remappedRecipeId == null) {
-        summary.errors.push({ stage: 'diary', name: d.date || `diary #${d.id}`, message: 'recipe not uploaded — skipping' });
+        summary.errors.push({ stage: 'diary', name: d.date || `diary #${d.id}`, message: i18nText('migrate_ext.recipe_not_uploaded_skipping') });
         continue;
       }
       const created = await _post(`${serverUrl}/api/cook-diary`, headers, {

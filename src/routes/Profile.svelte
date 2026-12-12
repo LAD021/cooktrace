@@ -104,7 +104,7 @@
 
   $: pwScore = passwordStrength(new_password);
 
-  const GENDERS = ['Male', 'Female', 'Non-binary', 'Prefer not to say'];
+  const GENDERS = [['Male', 'profile_ext.male'], ['Female', 'profile_ext.female'], ['Non-binary', 'profile_ext.non_binary'], ['Prefer not to say', 'profile.gender_unset']];
 
   let full_name  = '';
   let nickname   = '';
@@ -233,7 +233,7 @@
     window.location.href = apiUrl(`/api/auth/oidc/login/${providerId}?link=1&return=${ret}`);
   }
   async function unlink(linkId) {
-    if (!confirm('Unlink this provider? You won\'t be able to sign in with it again until you re-link.')) return;
+    if (!confirm($_('profile_ext.unlink_provider_you_won_t'))) return;
     unlinking = linkId;
     try {
       const csrf = localStorage.getItem('ct:csrf');
@@ -358,7 +358,7 @@
         <div class="select-wrap">
           <select class="select" bind:value={gender}>
             <option value="">{$_('profile.gender_unset')}</option>
-            {#each GENDERS as g}<option value={g}>{g}</option>{/each}
+            {#each GENDERS as [g, label]}<option value={g}>{$_(label)}</option>{/each}
           </select>
         </div>
       </div>
@@ -379,7 +379,7 @@
                 <div class="oidc-link-info">
                   <span class="oidc-link-name">{l.display_name || 'OIDC'}</span>
                   {#if l.last_login_at}
-                    <span class="oidc-link-meta text-3 text-sm">last sign-in {new Date(l.last_login_at).toLocaleDateString()}</span>
+                    <span class="oidc-link-meta text-3 text-sm">{$_('profile_ext.last_sign', { values: { v0: new Date(l.last_login_at).toLocaleDateString() } })}</span>
                   {/if}
                 </div>
                 <button class="btn btn-ghost btn-sm" on:click={() => unlink(l.id)} disabled={unlinking === l.id}>
@@ -467,9 +467,9 @@
           <span class="security-label">{$_('profile_ct.biometric_signin')}</span>
           <div class="security-desc">
             {#if _biometricSupported}
-              Use fingerprint or face unlock instead of typing your password each time. Your password is still required on the first sign-in. Sign-in sessions stay valid for up to a year by default — admins can change this in <strong>Settings → Users → Session Duration</strong>.
+              {$_('profile_ext.use_fingerprint_face_unlock_instead')} <strong>{$_('profile_ext.settings_users_session_duration')}</strong>.
             {:else}
-              Set up a fingerprint or face unlock in <strong>Android Settings → Security</strong> first, then come back here.
+              {$_('profile_ext.set_up_fingerprint_face_unlock')} <strong>{$_('profile_ext.android_settings_security')}</strong> {$_('profile_ext.first_then_come_back_here')}
             {/if}
           </div>
         </div>

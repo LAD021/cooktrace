@@ -85,8 +85,8 @@
     const niceDate = cell.jsDate.toLocaleDateString(undefined, {
       weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
     });
-    if (cell.count === 0) return `No cooks · ${niceDate}`;
-    return `${cell.count} cook${cell.count === 1 ? '' : 's'} · ${niceDate}`;
+    if (cell.count === 0) return $_('cook_heatmap_ext.no_cooks', { values: { v0: niceDate } });
+    return $_('cook_heatmap_ext.other', { values: { v0: cell.count, v1: niceDate } });
   }
   function _click(cell) {
     if (cell.future) return;
@@ -108,14 +108,14 @@
   })();
 </script>
 
-<section class="heatmap-card" aria-label="Cook heatmap">
+<section class="heatmap-card" aria-label={$_('cook_heatmap_ext.cook_heatmap')}>
   <header class="hm-head">
     <div class="hm-title">
       <span class="material-symbols-rounded">grid_on</span>
       <h2>{$_('cook_heatmap.title')}</h2>
     </div>
     <div class="hm-summary">
-      {total} {total === 1 ? 'Cook' : 'Cooks'} · {activeDays} Active {activeDays === 1 ? 'Day' : 'Days'}
+      {$_('cook_heatmap_ext.other_active', { values: { v0: total, v1: activeDays, v2: (activeDays === 1 ? $_('cook_heatmap_ext.day') : $_('cook_heatmap_ext.days')) } })}
     </div>
   </header>
 
@@ -131,11 +131,11 @@
       <!-- Day labels on the left (sparse — Mon/Wed/Fri only) -->
       <div class="hm-days">
         <span></span>
-        <span>Mon</span>
+        <span>{$_('cook_heatmap_ext.mon')}</span>
         <span></span>
-        <span>Wed</span>
+        <span>{$_('cook_heatmap_ext.wed')}</span>
         <span></span>
-        <span>Fri</span>
+        <span>{$_('cook_heatmap_ext.fri')}</span>
         <span></span>
       </div>
 

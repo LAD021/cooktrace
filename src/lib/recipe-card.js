@@ -17,6 +17,7 @@
 
 import { brandFooter } from './brand-mark.js';
 import { formatDuration } from './duration.js';
+import { i18nText } from './i18n-text.js';
 
 const W = 600;
 const HERO_H = 380;
@@ -145,11 +146,7 @@ function _ingredientBlocks(recipe) {
   const out = [{
     kind: 'sectionHead',
     height: SECTION_HEAD_H,
-    render: (y) => `
-      <text x="${PAD_X}" y="${y + 36}" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-        font-size="14" font-weight="800" letter-spacing="2" fill="#4FFFB0">INGREDIENTS</text>
-      <line x1="${PAD_X}" y1="${y + 48}" x2="${W - PAD_X}" y2="${y + 48}" stroke="#1F2330" stroke-width="1" />
-    `,
+    render: (y) => i18nText('recipe-card_ext.text_x_y_font_family', { values: { v0: PAD_X, v1: y + 36, v2: PAD_X, v3: y + 48, v4: W - PAD_X, v5: y + 48 } }),
   }];
   for (const row of ings) {
     if (row.kind === 'group') {
@@ -185,11 +182,7 @@ function _stepBlocks(recipe) {
   const out = [{
     kind: 'sectionHead',
     height: SECTION_HEAD_H,
-    render: (y) => `
-      <text x="${PAD_X}" y="${y + 36}" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-        font-size="14" font-weight="800" letter-spacing="2" fill="#4FFFB0">STEPS</text>
-      <line x1="${PAD_X}" y1="${y + 48}" x2="${W - PAD_X}" y2="${y + 48}" stroke="#1F2330" stroke-width="1" />
-    `,
+    render: (y) => i18nText('recipe-card_ext.text_x_y_font_family_2', { values: { v0: PAD_X, v1: y + 36, v2: PAD_X, v3: y + 48, v4: W - PAD_X, v5: y + 48 } }),
   }];
   steps.forEach((s, idx) => {
     const lines = wrapText(_stepText(s), STEP_CHARS_PER_LINE, STEP_MAX_LINES);
@@ -255,9 +248,7 @@ function _paginate(blocks, firstPageBudget, restPageBudget) {
         cur.push({
           kind: 'overflow',
           height: 36,
-          render: (y) => `<text x="${W / 2}" y="${y + 22}" text-anchor="middle"
-            font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-            font-size="14" font-style="italic" fill="#A1A8B8">+${remaining} more…</text>`,
+          render: (y) => i18nText('recipe-card_ext.text_x_y_text_anchor', { values: { v0: W / 2, v1: y + 22, v2: remaining } }),
         });
       }
       break;

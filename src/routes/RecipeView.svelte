@@ -581,8 +581,8 @@
 
   async function remove() {
     const ok = await confirmDialog({
-      title: 'Delete recipe?',
-      message: `"${recipe.name}" will be removed.`,
+      title: $_('recipes_ext.delete_recipe'),
+      message: $_('recipes_ext.removed', { values: { v0: recipe.name } }),
       confirmText: 'Delete',
       dangerous: true,
     });
@@ -592,7 +592,7 @@
       showSuccess($_('recipe_view_ct.toast.recipe_deleted'));
       push('/recipes');
     } catch (e) {
-      showError(e.message || 'Delete failed');
+      showError(e.message || $_('cook_diary_ext.delete_failed'));
     }
   }
 
@@ -608,9 +608,9 @@
   // so the user doesn't see something that immediately errors.
   $: _canShareLink = !isNative || !!getServerUrl();
   $: shareActions = recipe ? [
-    { label: 'Share Card', icon: 'image', value: 'card' },
+    { label: $_('recipes_ext.share_card'), icon: 'image', value: 'card' },
     ...(_canShareLink ? [{
-      label: recipe.share_token ? 'Copy Share Link' : 'Create Share Link',
+      label: recipe.share_token ? $_('recipe_view_ext.copy_share_link') : $_('recipes_ext.create_share_link'),
       icon: recipe.share_token ? 'link' : 'add_link',
       value: 'link',
     }] : []),
@@ -638,9 +638,9 @@
         parts.push({ blob, filename: fname });
       }
       const res = await shareBlobs(parts, recipe.name);
-      if (res.downloaded) showSuccess(parts.length > 1 ? `Saved ${parts.length} pages` : 'Saved card');
+      if (res.downloaded) showSuccess(parts.length > 1 ? $_('recipes_ext.saved_pages', { values: { v0: parts.length } }) : $_('recipes_ext.saved_card'));
     } catch (e) {
-      showError(e.message || 'Could not share');
+      showError(e.message || $_('recipes_ext.could_not_share'));
     }
   }
   async function shareAsLink() {
@@ -668,7 +668,7 @@
         showError($_('recipe_view_ct.toast.share_unsupported'));
       }
     } catch (e) {
-      showError(e.message || 'Could not share');
+      showError(e.message || $_('recipes_ext.could_not_share'));
     }
   }
 
@@ -849,7 +849,7 @@
       // Recipe aggregates change after cook events — re-fetch.
       if (editingCook) recipe = await NtApi.getRecipe(recipe.id);
     } catch (err) {
-      showError(err.message || 'Could not log cook');
+      showError(err.message || $_('recipe_view_ext.could_not_log_cook'));
     } finally {
       cookBusy = false;
       editingCook = null;
@@ -858,8 +858,8 @@
 
   async function deleteCook(cookId) {
     const ok = await confirmDialog({
-      title: 'Delete cook entry?',
-      message: 'This removes the entry from your cook history. The recipe stays.',
+      title: $_('cook_diary_ext.delete_cook_entry'),
+      message: $_('recipe_view_ext.removes_entry_cook_history_recipe'),
       confirmText: 'Delete',
       dangerous: true,
     });
@@ -869,7 +869,7 @@
       await loadCooks();
       recipe = await NtApi.getRecipe(recipe.id);
     } catch (e) {
-      showError(e.message || 'Could not delete');
+      showError(e.message || $_('recipe_view_ext.could_not_delete'));
     }
   }
 
@@ -879,7 +879,7 @@
       const updated = await NtApi.updateRecipe(recipe.id, { ...recipe, rating: next, _base: recipeBaseOf(recipe), _changed: ['rating'] });
       recipe = updated;
     } catch (err) {
-      showError(err.message || 'Could not save rating');
+      showError(err.message || $_('recipe_view_ext.could_not_save_rating'));
     }
   }
 
@@ -893,7 +893,7 @@
       const updated = await NtApi.updateRecipe(recipe.id, { ...recipe, favorite: next, _base: recipeBaseOf(recipe), _changed: ['favorite'] });
       recipe = updated;
     } catch (err) {
-      showError(err.message || 'Could not update favorite');
+      showError(err.message || $_('recipe_view_ext.could_not_update_favorite'));
     }
   }
 
@@ -961,7 +961,7 @@
       });
       recomputeResult = { ...result, skipped: enriched };
     } catch (e) {
-      showError(e.message || 'Recompute failed');
+      showError(e.message || $_('recipe_view_ext.recompute_failed'));
     } finally {
       recomputeBusy = false;
     }
@@ -979,9 +979,9 @@
       const updated = await NtApi.updateRecipe(recipe.id, { ...recipe, nutrition: perServing, _base: recipeBaseOf(recipe), _changed: ['nutrition'] });
       recipe = updated;
       recomputeResult = null;
-      showSuccess(`Saved auto-calc — ${recomputeResult?.used ?? '?'} of ${recomputeResult?.total ?? '?'} ingredients`);
+      showSuccess($_('recipe_view_ext.saved_auto_calc_ingredients', { values: { v0: recomputeResult?.used ?? '?', v1: recomputeResult?.total ?? '?' } }));
     } catch (e) {
-      showError(e.message || 'Could not save');
+      showError(e.message || $_('recipe_view_ext.could_not_save'));
     }
   }
 
@@ -992,15 +992,15 @@
     if (!row?.pantry_id) return;
     const dens = row.suggested_density || lookupCommonDensity(row.name);
     if (!dens) {
-      showError(`No built-in density for "${row.name}". Ask Trace: "set the density of ${row.name}".`);
+      showError($_('pantry_editor_ext.no_built_density_ask_trace', { values: { v0: row.name, v1: row.name } }));
       return;
     }
     try {
       await NtApi.updatePantryItem(row.pantry_id, { g_per_cup: dens });
-      showSuccess(`Set ${row.name} to ${dens} g/cup`);
+      showSuccess($_('recipe_view_ext.set_g_cup', { values: { v0: row.name, v1: dens } }));
       await runRecompute();
     } catch (e) {
-      showError(e.message || 'Could not set density');
+      showError(e.message || $_('recipe_view_ext.could_not_set_density'));
     }
   }
 
@@ -1044,13 +1044,13 @@
        Delete / Close are hidden because they don't fit the focused
        cooking task. -->
   <header class="editor-header" class:cook-mode={cookMode} bind:offsetHeight={editorHeaderH}>
-    <h2 class="editor-title">{recipe?.name || 'Recipe'}</h2>
+    <h2 class="editor-title">{recipe?.name || $_('cook_diary_ext.recipe')}</h2>
     {#if cookMode}
       <span class="cook-mode-tag" aria-hidden="true">
         <span class="material-symbols-rounded cook-mode-icon">soup_kitchen</span>
         <span class="cook-mode-label">{$_('recipe.cook_mode')}</span>
       </span>
-      <button class="btn-icon close-btn" on:click={endCookMode} aria-label="Exit Cook Mode" title="Exit Cook Mode">
+      <button class="btn-icon close-btn" on:click={endCookMode} aria-label={$_('recipe_view_ext.exit_cook_mode')} title={$_('recipe_view_ext.exit_cook_mode')}>
         <span class="material-symbols-rounded">close</span>
       </button>
     {:else}
@@ -1059,24 +1059,24 @@
           <!-- Small lock chip so the reader knows the recipe is
                read-only for them and who owns it. Byline appears in
                the header body below. -->
-          <span class="shared-chip" title="Shared with you — read only">
+          <span class="shared-chip" title={$_('recipe_view_ext.shared_you_read_only')}>
             <span class="material-symbols-rounded">lock</span>
             <span class="shared-chip-label">{$_('recipe_view_ct.shared_chip')}</span>
           </span>
         {/if}
-        <button class="btn-icon" on:click={openShareSheet} aria-label="Share" title="Share">
+        <button class="btn-icon" on:click={openShareSheet} aria-label={$_('recipes_ext.share')} title={$_('recipes_ext.share')}>
           <span class="material-symbols-rounded">share</span>
         </button>
         {#if canEdit}
-          <button class="btn-icon" on:click={() => push(`/recipes/edit/${recipe.id}`)} aria-label="Edit" title="Edit">
+          <button class="btn-icon" on:click={() => push(`/recipes/edit/${recipe.id}`)} aria-label={$_('pantry_view_ext.edit')} title={$_('pantry_view_ext.edit')}>
             <span class="material-symbols-rounded">edit</span>
           </button>
-          <button class="btn-icon danger" on:click={remove} aria-label="Delete" title="Delete">
+          <button class="btn-icon danger" on:click={remove} aria-label={$_('pantry_view_ext.delete')} title={$_('pantry_view_ext.delete')}>
             <span class="material-symbols-rounded">delete</span>
           </button>
         {/if}
       {/if}
-      <button class="btn-icon close-btn" on:click={_closeRecipe} aria-label="Close" title="Close">
+      <button class="btn-icon close-btn" on:click={_closeRecipe} aria-label={$_('cook_diary_ext.close')} title={$_('cook_diary_ext.close')}>
         <span class="material-symbols-rounded">close</span>
       </button>
     {/if}
@@ -1147,7 +1147,7 @@
                     {creatorDisplay.charAt(0).toUpperCase()}
                   {/if}
                 </span>
-                Added by <strong>{creatorDisplay}</strong>
+                {$_('recipe_view_ext.added')} <strong>{creatorDisplay}</strong>
               </span>
             {/if}
             {#if recipe.created_at}
@@ -1157,7 +1157,7 @@
             {#if recipe.source_url && domainFromUrl(recipe.source_url)}
               <span class="dot">·</span>
               <span class="byline-source">
-                From <a href={recipe.source_url} target="_blank" rel="noopener noreferrer">
+                {$_('recipe_view_ext.text')} <a href={recipe.source_url} target="_blank" rel="noopener noreferrer">
                   {domainFromUrl(recipe.source_url)}
                 </a>
               </span>
@@ -1171,12 +1171,12 @@
             {#if recipe.last_cooked_at}
               <span class="dot">·</span>
               <span title={relativeTime(recipe.last_cooked_at)}>
-                Last Cooked {formatDate(recipe.last_cooked_at, $dateFormat)}
+                {$_('recipe_view_ext.last_cooked', { values: { v0: formatDate(recipe.last_cooked_at, $dateFormat) } })}
               </span>
             {/if}
             {#if recipe.cook_count > 0}
               <span class="dot">·</span>
-              <span>Cooked {recipe.cook_count} {recipe.cook_count === 1 ? 'Time' : 'Times'}</span>
+              <span>{$_('recipe_view_ext.cooked_other', { values: { v0: recipe.cook_count } })}</span>
             {/if}
             <!-- With the rest of the recipe's history rather than a fifth
                  header icon: they're rare, and the header has no room. -->
@@ -1200,8 +1200,8 @@
               class:popping={favPopping}
               on:click={toggleFavorite}
               on:animationend={() => favPopping = false}
-              aria-label={recipe.favorite ? 'Remove from favorites' : 'Add to favorites'}
-              title={recipe.favorite ? 'Favorited' : 'Favorite'}
+              aria-label={recipe.favorite ? $_('recipe_view_ext.remove_favorites') : $_('recipe_view_ext.add_favorites')}
+              title={recipe.favorite ? $_('recipe_view_ext.favorited') : $_('recipes_ext.favorite')}
             >
               <span class="material-symbols-rounded">{recipe.favorite ? 'favorite' : 'favorite_border'}</span>
             </button>
@@ -1209,11 +1209,11 @@
           <div class="cook-actions-row">
             <button class="btn btn-secondary cook-btn" on:click={cookMode ? endCookMode : startCookMode}>
               <span class="material-symbols-rounded">{cookMode ? 'visibility_off' : 'soup_kitchen'}</span>
-              {cookMode ? 'End Cook Mode' : 'Start Cooking'}
+              {cookMode ? $_('recipe_view_ext.end_cook_mode') : $_('recipe_view_ext.start_cooking')}
             </button>
             <button class="btn btn-secondary cook-btn" on:click={() => openCookLog()} disabled={cookBusy}>
               <span class="material-symbols-rounded">restaurant</span>
-              {cookBusy ? 'Logging…' : 'I Cooked This'}
+              {cookBusy ? $_('recipe_view_ext.logging') : $_('recipe_view_ext.i_cooked')}
             </button>
           </div>
         </div>
@@ -1288,7 +1288,7 @@
             <span class="section-title-text">{$_('recipe.ingredients')}</span>
             {#if recipe.servings}
               <span class="section-hint">
-                {scaledServings} {scaledServings === 1 ? 'Serving' : 'Servings'}
+                {scaledServings} {scaledServings === 1 ? $_('recipe_view_ext.serving') : $_('recipe_view_ext.servings')}
               </span>
             {/if}
           </h2>
@@ -1297,7 +1297,7 @@
                to scale against (otherwise the math has no anchor). -->
           {#if recipe.servings}
             <div class="scale-row">
-              <div class="scale-chips" role="radiogroup" aria-label="Scale"
+              <div class="scale-chips" role="radiogroup" aria-label={$_('recipe_view_ext.scale')}
                 bind:this={scaleChipsEl}
                 style="--scale-pill-x:{scalePillX}px; --scale-pill-w:{scalePillW}px">
                 {#if scalePillReady}<span class="scale-pill" aria-hidden="true"></span>{/if}
@@ -1340,7 +1340,7 @@
                     <button
                       class="check-btn"
                       on:click={() => toggleIng(key)}
-                      aria-label={ingChecks.has(key) ? 'Mark as not gathered' : 'Mark as gathered'}
+                      aria-label={ingChecks.has(key) ? $_('recipe_view_ext.mark_not_gathered') : $_('recipe_view_ext.mark_gathered')}
                     >
                       <span class="material-symbols-rounded">{ingChecks.has(key) ? 'check_box' : 'check_box_outline_blank'}</span>
                     </button>
@@ -1364,7 +1364,7 @@
                           on:click={_convertible ? () => openConvertMenu(key) : undefined}
                           aria-haspopup={_convertible ? 'menu' : undefined}
                           aria-expanded={_convertible ? openMenuKey === key : undefined}
-                          title={_convertible ? 'Tap to convert units' : undefined}>
+                          title={_convertible ? $_('recipe_view_ext.tap_convert_units') : undefined}>
                           {#if _qp.whole}<span class="qty-whole">{_qp.whole}</span>{/if}
                           {#if _qp.whole && _qp.fraction}{' '}{/if}
                           {#if _qp.fraction}<span class="qty-fraction">{_qp.fraction}</span>{/if}
@@ -1375,7 +1375,7 @@
                             <button class="convert-menu-item"
                               class:on={!_target}
                               on:click={() => pickTarget(key, null)}>
-                              Original ({ing.unit || '—'})
+                              {$_('recipe_view_ext.original', { values: { v0: ing.unit || '—' } })}
                             </button>
                             {#each targetOptionsFor(ing, pantryById) as opt}
                               <button class="convert-menu-item"
@@ -1397,7 +1397,7 @@
               </ul>
             {/each}
           {:else}
-            <p class="empty-line">No ingredients listed.</p>
+            <p class="empty-line">{$_('public_recipe_ct.no_ingredients')}</p>
           {/if}
         </section>
 
@@ -1443,7 +1443,7 @@
                     on:click|stopPropagation={() => toggleStep(i)}
                     aria-pressed={stepChecks.has(i)}
                     aria-label={stepChecks.has(i) ? `Step ${i + 1} done — tap to undo` : `Mark step ${i + 1} done`}
-                    title={stepChecks.has(i) ? 'Done — tap to undo' : 'Mark done'}
+                    title={stepChecks.has(i) ? $_('recipe_view_ext.done_tap_undo') : $_('recipe_view_ext.mark_done')}
                   >
                     {#if stepChecks.has(i)}
                       <span class="material-symbols-rounded badge-check">check</span>
@@ -1475,7 +1475,7 @@
                               <button type="button" class="step-ing-btn"
                                 on:click|stopPropagation={() => toggleIng(ing.checkKey)}
                                 aria-pressed={_checked}
-                                title={_checked ? 'Uncheck ingredient' : 'Mark ingredient used'}>
+                                title={_checked ? $_('recipe_view_ext.uncheck_ingredient') : $_('recipe_view_ext.mark_ingredient_used')}>
                                 <span class="step-ing-check material-symbols-rounded">
                                   {_checked ? 'check_box' : 'check_box_outline_blank'}
                                 </span>
@@ -1521,7 +1521,7 @@
               {/each}
             </ol>
           {:else}
-            <p class="empty-line">No steps yet.</p>
+            <p class="empty-line">{$_('public_recipe_ct.no_steps')}</p>
           {/if}
         </section>
 
@@ -1537,7 +1537,7 @@
             </h2>
             {#if v.kind === 'iframe'}
               <div class="video-frame">
-                <iframe src={v.src} title="Video instructions"
+                <iframe src={v.src} title={$_('recipe_view_ext.video_instructions')}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowfullscreen loading="lazy"></iframe>
               </div>
@@ -1546,7 +1546,7 @@
             {:else}
               <a class="video-fallback" href={recipe.video_url} target="_blank" rel="noopener noreferrer">
                 <span class="material-symbols-rounded">play_circle</span>
-                Watch the video
+                {$_('recipe_view_ext.watch_video')}
               </a>
             {/if}
           </section>
@@ -1582,9 +1582,9 @@
             {#if !recomputeResult}
               <button class="btn btn-secondary recompute-btn" on:click={runRecompute} disabled={recomputeBusy}>
                 <span class="material-symbols-rounded">calculate</span>
-                {recomputeBusy ? 'Computing…' : 'Recompute from Pantry'}
+                {recomputeBusy ? $_('recipe_view_ext.computing') : $_('recipe_view_ext.recompute_pantry')}
               </button>
-              <p class="recompute-hint">Walks each ingredient against your pantry's nutrition data.</p>
+              <p class="recompute-hint">{$_('recipe_view_ext.walks_each_ingredient_against_pantry')}</p>
             {:else}
               <div class="recompute-summary">
                 <span class="material-symbols-rounded
@@ -1592,8 +1592,8 @@
                   {recomputeResult.used === recomputeResult.total ? 'check_circle' : 'info'}
                 </span>
                 <span>
-                  Computed from <strong>{recomputeResult.used}</strong> of <strong>{recomputeResult.total}</strong>
-                  {recomputeResult.total === 1 ? 'ingredient' : 'ingredients'}
+                  {$_('recipe_view_ext.computed')} <strong>{recomputeResult.used}</strong> of <strong>{recomputeResult.total}</strong>
+                  {recomputeResult.total === 1 ? $_('recipe_view_ext.ingredient') : $_('recipe_view_ext.ingredients')}
                 </span>
               </div>
               {#if recomputeResult.skipped && recomputeResult.skipped.length > 0}
@@ -1605,7 +1605,7 @@
                       {#if row.pantry_id && row.suggested_density}
                         <button class="btn btn-secondary tiny" on:click={() => fixDensityForSkip(row)}
                           title={`Set ${row.suggested_density} g/cup`}>
-                          Set {row.suggested_density} g/cup
+                          {$_('recipe_view_ext.set_g_cup_2', { values: { v0: row.suggested_density } })}
                         </button>
                       {/if}
                     </li>
@@ -1616,7 +1616,7 @@
                 <button class="btn btn-secondary tiny" on:click={() => recomputeResult = null}>{$_('recipe_view_ct.cancel')}</button>
                 <button class="btn btn-primary tiny" on:click={applyRecompute}>
                   <span class="material-symbols-rounded">save</span>
-                  Save This Calculation
+                  {$_('recipe_view_ext.save_calculation')}
                 </button>
               </div>
             {/if}
@@ -1642,7 +1642,7 @@
                   {#if photoList.length > 0}
                     <div class="cook-photos">
                       {#each photoList as p, pi}
-                        <button type="button" class="cook-photo-btn" on:click={() => { lightboxPhotos = photoList; lightboxIndex = pi; }} aria-label="View photo">
+                        <button type="button" class="cook-photo-btn" on:click={() => { lightboxPhotos = photoList; lightboxIndex = pi; }} aria-label={$_('recipe_view_ext.view_photo')}>
                           <img class="cook-photo" src={resolveAssetUrl(p)} alt="" loading="lazy" />
                         </button>
                       {/each}
@@ -1654,15 +1654,15 @@
                       <span class="cook-rel">{relativeTime(c.date)}</span>
                     </div>
                     {#if c.cooked_by_full_name || c.cooked_by_username}
-                      <p class="cook-by">by {c.cooked_by_full_name || c.cooked_by_username}</p>
+                      <p class="cook-by">{$_('cook_diary_ext.text_2', { values: { v0: c.cooked_by_full_name || c.cooked_by_username } })}</p>
                     {/if}
                     {#if c.notes}<p class="cook-notes">{c.notes}</p>{/if}
                   </div>
                   <div class="cook-actions">
-                    <button class="btn-icon small" on:click={() => openCookLog(c)} aria-label="Edit" title="Edit">
+                    <button class="btn-icon small" on:click={() => openCookLog(c)} aria-label={$_('pantry_view_ext.edit')} title={$_('pantry_view_ext.edit')}>
                       <span class="material-symbols-rounded">edit</span>
                     </button>
-                    <button class="btn-icon small danger" on:click={() => deleteCook(c.id)} aria-label="Delete" title="Delete">
+                    <button class="btn-icon small danger" on:click={() => deleteCook(c.id)} aria-label={$_('pantry_view_ext.delete')} title={$_('pantry_view_ext.delete')}>
                       <span class="material-symbols-rounded">delete</span>
                     </button>
                   </div>
@@ -1681,7 +1681,7 @@
              the byline / Cook History / Comments sections. -->
         {#if recipe.updated_at && recipe.updated_at !== recipe.created_at}
           <p class="last-updated" title={recipe.updated_at}>
-            Last Updated {formatUpdated(recipe.updated_at, $dateFormat)}
+            {$_('recipe_view_ext.last_updated', { values: { v0: formatUpdated(recipe.updated_at, $dateFormat) } })}
           </p>
         {/if}
       </div>
@@ -1772,7 +1772,7 @@
 
 <ActionSheet
   bind:open={shareSheetOpen}
-  title="Share Recipe"
+  title={$_('recipes_page.share_recipe')}
   actions={shareActions}
   on:select={onShareSelect}
 />
@@ -1784,16 +1784,16 @@
   <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
   <div use:portal class="lb-backdrop" on:click={closeLightbox} use:closeOnBack={closeLightbox}
     in:fade={{ duration: 160 }} out:fade={{ duration: 120 }}>
-    <button class="lb-close" on:click|stopPropagation={closeLightbox} aria-label="Close" title="Close (Esc)">
+    <button class="lb-close" on:click|stopPropagation={closeLightbox} aria-label={$_('cook_diary_ext.close')} title={$_('recipe_view_ext.close_esc')}>
       <span class="material-symbols-rounded">close</span>
     </button>
     {#if lightboxPhotos.length > 1}
       <button class="lb-nav lb-prev" on:click|stopPropagation={lightboxPrev}
-        disabled={lightboxIndex === 0} aria-label="Previous">
+        disabled={lightboxIndex === 0} aria-label={$_('recipe_view_ext.previous')}>
         <span class="material-symbols-rounded">chevron_left</span>
       </button>
       <button class="lb-nav lb-next" on:click|stopPropagation={lightboxNext}
-        disabled={lightboxIndex === lightboxPhotos.length - 1} aria-label="Next">
+        disabled={lightboxIndex === lightboxPhotos.length - 1} aria-label={$_('recipe_view_ext.next')}>
         <span class="material-symbols-rounded">chevron_right</span>
       </button>
       <div class="lb-counter">{lightboxIndex + 1} / {lightboxPhotos.length}</div>

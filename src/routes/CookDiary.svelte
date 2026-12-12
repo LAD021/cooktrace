@@ -305,10 +305,10 @@
   let planSearch = '';
   let planBusy = false;
   const PLAN_MEAL_TYPES = [
-    { id: 'breakfast', label: 'Breakfast', icon: 'free_breakfast' },
-    { id: 'lunch',     label: 'Lunch',     icon: 'lunch_dining'   },
-    { id: 'dinner',    label: 'Dinner',    icon: 'restaurant'     },
-    { id: 'snack',     label: 'Snack',     icon: 'cookie'         },
+    { id: 'breakfast', label: $_('cook_diary_ext.breakfast'), icon: 'free_breakfast' },
+    { id: 'lunch',     label: $_('cook_diary_ext.lunch'),     icon: 'lunch_dining'   },
+    { id: 'dinner',    label: $_('cook_diary_ext.dinner'),    icon: 'restaurant'     },
+    { id: 'snack',     label: $_('cook_diary_ext.snack'),     icon: 'cookie'         },
   ];
   function _mealLabel(id) {
     const m = PLAN_MEAL_TYPES.find(x => x.id === id);
@@ -355,7 +355,7 @@
       loadStats();
       loadHeatmap();
     } catch (e) {
-      showError(e.message || 'Could not plan');
+      showError(e.message || $_('cook_diary_ext.could_not_plan'));
     } finally {
       planBusy = false;
     }
@@ -369,7 +369,7 @@
       loadStats();
       loadHeatmap();
     } catch (e) {
-      showError(e.message || 'Could not update');
+      showError(e.message || $_('cook_diary_ext.could_not_update'));
     }
   }
 
@@ -381,11 +381,11 @@
     actionSheetOpen = true;
   }
   $: entryActions = actionSheetEntry ? [
-    ...(actionSheetEntry.recipe_id ? [{ label: 'Open Recipe', icon: 'open_in_new', value: 'open' }] : []),
+    ...(actionSheetEntry.recipe_id ? [{ label: $_('diary_entry.actions.open_recipe'), icon: 'open_in_new', value: 'open' }] : []),
     ...(actionSheetEntry.kind === 'planned'
-      ? [{ label: 'Mark as Cooked', icon: 'restaurant', value: 'cooked' }]
+      ? [{ label: $_('diary_entry.actions.mark_cooked'), icon: 'restaurant', value: 'cooked' }]
       : []),
-    { label: 'Delete', icon: 'delete', value: 'delete', danger: true },
+    { label: $_('cook_diary_ext.delete'), icon: 'delete', value: 'delete', danger: true },
   ] : [];
   async function onEntryAction(ev) {
     const v = ev.detail?.value;
@@ -399,8 +399,8 @@
 
   async function removeEntry(entry) {
     const ok = await confirmDialog({
-      title: entry.kind === 'planned' ? 'Cancel planned cook?' : 'Delete cook entry?',
-      message: `${entry.recipe_name || 'Recipe'} on ${shortDate(entry.date)}`,
+      title: entry.kind === 'planned' ? $_('cook_diary_ext.cancel_planned_cook') : $_('cook_diary_ext.delete_cook_entry'),
+      message: $_('cook_diary_ext.text', { values: { v0: entry.recipe_name || $_('cook_diary_ext.recipe_2'), v1: shortDate(entry.date) } }),
       confirmText: 'Remove',
       dangerous: true,
     });
@@ -412,7 +412,7 @@
       loadStats();
       loadHeatmap();
     } catch (e) {
-      showError(e.message || 'Delete failed');
+      showError(e.message || $_('cook_diary_ext.delete_failed'));
     }
   }
 </script>
@@ -420,7 +420,7 @@
 <div class="page-shell">
   <header class="page-header" class:banner-gradient={$bannerStyle === 'gradient'} class:banner-animated={$bannerStyle === 'animated'}>
     <h1>{$_('routes.diary.title')}</h1>
-    <button class="btn-icon header-action" on:click={openPlan} aria-label="Plan a Cook" title="Plan a Cook">
+    <button class="btn-icon header-action" on:click={openPlan} aria-label={$_('routes.diary.plan_cook')} title={$_('routes.diary.plan_cook')}>
       <span class="material-symbols-rounded">event_available</span>
     </button>
   </header>
@@ -458,9 +458,9 @@
         {#if stats.top_recipe}
           <button class="stat-tile stat-link"
             on:click={() => push(`/recipes/${stats.top_recipe.id}`)}
-            title="Open recipe">
+            title={$_('cook_diary_ext.open_recipe')}>
             <span class="stat-value stat-top-name">{stats.top_recipe.name}</span>
-            <span class="stat-label">Most Cooked This Month · {stats.top_recipe.count}×</span>
+            <span class="stat-label">{$_('cook_diary_ext.most_cooked_month', { values: { v0: stats.top_recipe.count } })}</span>
           </button>
         {:else}
           <div class="stat-tile">
@@ -479,7 +479,7 @@
     <div class="diary-toolbar">
     <!-- View switcher -->
     <div class="view-switch">
-      <div class="view-chips" role="radiogroup" aria-label="View"
+      <div class="view-chips" role="radiogroup" aria-label={$_('cook_diary_ext.view')}
         bind:this={segContainer}
         style="--seg-x:{segX}px; --seg-w:{segW}px">
         <span class="seg-pill" aria-hidden="true"></span>
@@ -489,9 +489,9 @@
       </div>
       {#if view === 'month'}
         <div class="month-nav">
-          <button class="btn-icon" on:click={prevMonth} aria-label="Previous month"><span class="material-symbols-rounded">chevron_left</span></button>
+          <button class="btn-icon" on:click={prevMonth} aria-label={$_('cook_diary_ext.previous_month')}><span class="material-symbols-rounded">chevron_left</span></button>
           <span class="month-label">{monthAnchor.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</span>
-          <button class="btn-icon" on:click={nextMonth} aria-label="Next month"><span class="material-symbols-rounded">chevron_right</span></button>
+          <button class="btn-icon" on:click={nextMonth} aria-label={$_('cook_diary_ext.next_month')}><span class="material-symbols-rounded">chevron_right</span></button>
         </div>
       {/if}
     </div>
@@ -500,10 +500,10 @@
          Applies alongside the recipe + meal-type filters. -->
     <div class="diary-search">
       <span class="material-symbols-rounded search-icon">search</span>
-      <input class="search-input" type="search" placeholder="Search recipes, notes…"
+      <input class="search-input" type="search" placeholder={$_('cook_diary_ext.search_recipes_notes')}
         bind:value={diarySearch} />
       {#if diarySearch}
-        <button class="search-clear" on:click={() => diarySearch = ''} title="Clear search" aria-label="Clear search">
+        <button class="search-clear" on:click={() => diarySearch = ''} title={$_('cook_diary_ext.clear_search')} aria-label={$_('cook_diary_ext.clear_search')}>
           <span class="material-symbols-rounded" style="font-size:18px">close</span>
         </button>
       {/if}
@@ -515,23 +515,23 @@
       {#if filterRecipeId}
         <span class="filter-chip active" transition:fade={{ duration: 120 }}>
           <span class="material-symbols-rounded">filter_alt</span>
-          <span class="filter-chip-name">{filterRecipeName || 'Recipe'}</span>
-          <button class="filter-clear" on:click={clearFilter} aria-label="Clear recipe filter">
+          <span class="filter-chip-name">{filterRecipeName || $_('cook_diary_ext.recipe')}</span>
+          <button class="filter-clear" on:click={clearFilter} aria-label={$_('cook_diary_ext.clear_recipe_filter')}>
             <span class="material-symbols-rounded">close</span>
           </button>
         </span>
       {:else}
         <button class="filter-chip" on:click={openFilterPicker}>
           <span class="material-symbols-rounded">filter_alt</span>
-          Filter by Recipe
+          {$_('cookdiary_page.filter_by_recipe')}
         </button>
       {/if}
-      <span class="meal-chips" role="radiogroup" aria-label="Filter by meal type">
+      <span class="meal-chips" role="radiogroup" aria-label={$_('cook_diary_ext.filter_meal_type')}>
         {#each [
-          { v: 'breakfast', label: 'Breakfast', icon: 'wb_sunny' },
-          { v: 'lunch',     label: 'Lunch',     icon: 'lunch_dining' },
-          { v: 'dinner',    label: 'Dinner',    icon: 'restaurant' },
-          { v: 'snack',     label: 'Snack',     icon: 'cookie' },
+          { v: 'breakfast', label: $_('cook_diary_ext.breakfast'), icon: 'wb_sunny' },
+          { v: 'lunch',     label: $_('cook_diary_ext.lunch'),     icon: 'lunch_dining' },
+          { v: 'dinner',    label: $_('cook_diary_ext.dinner'),    icon: 'restaurant' },
+          { v: 'snack',     label: $_('cook_diary_ext.snack'),     icon: 'cookie' },
         ] as m}
           <button class="meal-chip" class:active={mealFilter === m.v}
             aria-pressed={mealFilter === m.v}
@@ -564,8 +564,8 @@
       <div class="state empty" in:fade={{ duration: 120 }}>
         <span class="material-symbols-rounded empty-icon">filter_alt_off</span>
         <h2>{$_('routes.diary.no_matches_title')}</h2>
-        <p>Try clearing the search, meal-type, or recipe filter.</p>
-        <button class="btn btn-secondary" on:click={() => { filterRecipeId = null; mealFilter = ''; diarySearch = ''; }}>Clear filters</button>
+        <p>{$_('cook_diary_ext.try_clearing_search_meal_type')}</p>
+        <button class="btn btn-secondary" on:click={() => { filterRecipeId = null; mealFilter = ''; diarySearch = ''; }}>{$_('cook_diary_ext.clear_filters')}</button>
       </div>
     {:else if view === 'list'}
       <!-- Day-groups grid: single column on mobile, masonry auto-fill
@@ -580,7 +580,7 @@
             <span class="day-date">{shortDate(date)}</span>
             <span class="day-rel">{relativeTime(date)}</span>
             <span class="day-count" title={`${items.length} ${items.length === 1 ? 'cook' : 'cooks'}`}>
-              {items.length} {items.length === 1 ? 'cook' : 'cooks'}
+              {items.length} {items.length === 1 ? $_('cook_diary_ext.cook') : $_('cook_diary_ext.cooks')}
             </span>
             {#if planned}<span class="day-tag">{$_('cookdiary_page.planned_tag')}</span>{/if}
           </div>
@@ -604,7 +604,7 @@
                 </div>
                 <div class="entry-body">
                   <div class="entry-name-row">
-                    <span class="entry-name">{e.recipe_name || 'Recipe'}</span>
+                    <span class="entry-name">{e.recipe_name || $_('cook_diary_ext.recipe')}</span>
                     {#if e.meal_type}
                       <span class="entry-meal" title={_mealLabel(e.meal_type)}>
                         <span class="material-symbols-rounded">{_mealIcon(e.meal_type)}</span>
@@ -622,7 +622,7 @@
                     </div>
                   {/if}
                   {#if e.cooked_by_full_name || e.cooked_by_username}
-                    <div class="entry-by">by {e.cooked_by_full_name || e.cooked_by_username}</div>
+                    <div class="entry-by">{$_('cook_diary_ext.text_2', { values: { v0: e.cooked_by_full_name || e.cooked_by_username } })}</div>
                   {/if}
                   {#if e.notes}<div class="entry-notes">{e.notes}</div>{/if}
                 </div>
@@ -651,7 +651,7 @@
                 {#if it.meal_type}
                   <span class="material-symbols-rounded cell-pill-meal">{_mealIcon(it.meal_type)}</span>
                 {/if}
-                <span class="cell-pill-name">{it.recipe_name || 'Recipe'}</span>
+                <span class="cell-pill-name">{it.recipe_name || $_('cook_diary_ext.recipe')}</span>
               </button>
             {/each}
           </div>
@@ -664,20 +664,20 @@
         <div class="state empty" in:fade={{ duration: 120 }}>
           <span class="material-symbols-rounded empty-icon">photo_library</span>
           <h2>{$_('cookdiary_page.no_photos')}</h2>
-          <p>Add a photo when you log a cook and it'll show up here.</p>
+          <p>{$_('cook_diary_ext.add_photo_you_log_cook')}</p>
         </div>
       {:else}
         <div class="photo-grid">
           {#each photoTiles as t (`${t.entry.id}:${t.index}`)}
-            <button class="photo-tile" on:click={() => openLightbox(t.entry, t.index)} title={`${t.entry.recipe_name || 'Recipe'} · ${shortDate(t.entry.date)}`}>
+            <button class="photo-tile" on:click={() => openLightbox(t.entry, t.index)} title={`${t.entry.recipe_name || $_('cook_diary_ext.recipe')} · ${shortDate(t.entry.date)}`}>
               <img
                 src={resolveAssetUrl(t.url)}
-                alt={t.entry.recipe_name || 'Cook photo'}
+                alt={t.entry.recipe_name || $_('cook_diary_ext.cook_photo')}
                 loading="lazy"
                 on:error={(e) => e.currentTarget?.closest('.photo-tile')?.classList.add('photo-missing')}
               />
               <div class="photo-overlay">
-                <span class="photo-name">{t.entry.recipe_name || 'Recipe'}</span>
+                <span class="photo-name">{t.entry.recipe_name || $_('cook_diary_ext.recipe')}</span>
                 <span class="photo-date">{shortDate(t.entry.date)}</span>
               </div>
               {#if t.count > 1}
@@ -704,7 +704,7 @@
      NutriTrace's diary item context menu — Open / Mark cooked / Delete. -->
 <ActionSheet
   bind:open={actionSheetOpen}
-  title={actionSheetEntry?.recipe_name || 'Diary entry'}
+  title={actionSheetEntry?.recipe_name || $_('cook_diary_ext.diary_entry')}
   actions={entryActions}
   on:select={onEntryAction}
 />
@@ -716,7 +716,7 @@
     <div class="modal" on:click|stopPropagation>
       <header class="modal-header">
         <h2>{$_('cookdiary_page.plan_a_cook')}</h2>
-        <button class="btn-icon" on:click={() => planOpen = false} aria-label="Close"><span class="material-symbols-rounded">close</span></button>
+        <button class="btn-icon" on:click={() => planOpen = false} aria-label={$_('cook_diary_ext.close')}><span class="material-symbols-rounded">close</span></button>
       </header>
       <div class="modal-body">
         <label class="field">
@@ -725,7 +725,7 @@
         </label>
         <div class="field">
           <span class="field-label">{$_('cookdiary_page.meal')} <span class="field-hint">{$_('cookdiary_page.optional')}</span></span>
-          <div class="plan-meal-chips" role="radiogroup" aria-label="Meal type">
+          <div class="plan-meal-chips" role="radiogroup" aria-label={$_('cook_diary_ext.meal_type')}>
             {#each PLAN_MEAL_TYPES as m}
               <button type="button"
                 class="plan-meal-chip" class:active={planMealType === m.id}
@@ -739,7 +739,7 @@
         </div>
         <label class="field">
           <span class="field-label">{$_('cookdiary_page.recipe')}</span>
-          <input class="input" type="search" placeholder="Search…" bind:value={planSearch} />
+          <input class="input" type="search" placeholder={$_('cook_diary_ext.search')} bind:value={planSearch} />
         </label>
         <div class="recipe-picker">
           {#each filteredPlanRecipes as r (r.id)}
@@ -753,14 +753,14 @@
               {#if planRecipeId === r.id}<span class="material-symbols-rounded check">check</span>{/if}
             </button>
           {:else}
-            <p class="empty-line">No recipes match.</p>
+            <p class="empty-line">{$_('cook_diary_ext.no_recipes_match')}</p>
           {/each}
         </div>
       </div>
       <footer class="modal-footer">
         <button class="btn btn-secondary" on:click={() => planOpen = false}>{$_('cookdiary_page.cancel')}</button>
         <button class="btn btn-primary" on:click={savePlan} disabled={planBusy}>
-          {planBusy ? 'Saving…' : 'Plan it'}
+          {planBusy ? $_('cook_diary_ext.saving') : $_('cook_diary_ext.plan')}
         </button>
       </footer>
     </div>
@@ -774,12 +774,12 @@
     <div class="modal" on:click|stopPropagation>
       <header class="modal-header">
         <h2>{$_('cookdiary_page.filter_by_recipe')}</h2>
-        <button class="btn-icon" on:click={() => filterPickerOpen = false} aria-label="Close"><span class="material-symbols-rounded">close</span></button>
+        <button class="btn-icon" on:click={() => filterPickerOpen = false} aria-label={$_('cook_diary_ext.close')}><span class="material-symbols-rounded">close</span></button>
       </header>
       <div class="modal-body">
         <label class="field">
           <span class="field-label">{$_('cookdiary_page.recipe')}</span>
-          <input class="input" type="search" placeholder="Search…" bind:value={filterSearch} />
+          <input class="input" type="search" placeholder={$_('cook_diary_ext.search')} bind:value={filterSearch} />
         </label>
         <div class="recipe-picker">
           {#each filteredFilterRecipes as r (r.id)}
@@ -793,7 +793,7 @@
               {#if filterRecipeId === r.id}<span class="material-symbols-rounded check">check</span>{/if}
             </button>
           {:else}
-            <p class="empty-line">No recipes match.</p>
+            <p class="empty-line">{$_('cook_diary_ext.no_recipes_match')}</p>
           {/each}
         </div>
       </div>
@@ -814,21 +814,21 @@
   <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
   <div class="lightbox-backdrop" on:click|self={closeLightbox} use:closeOnBack={closeLightbox} transition:fade={{ duration: 160 }}>
     <div class="lightbox" on:click|stopPropagation>
-      <button class="lightbox-close btn-icon" on:click={closeLightbox} aria-label="Close">
+      <button class="lightbox-close btn-icon" on:click={closeLightbox} aria-label={$_('cook_diary_ext.close')}>
         <span class="material-symbols-rounded">close</span>
       </button>
       <div class="lightbox-img-wrap">
         <img
           class="lightbox-img"
           src={resolveAssetUrl(lightboxPhoto)}
-          alt={lightboxEntry.recipe_name || 'Cook photo'}
+          alt={lightboxEntry.recipe_name || $_('cook_diary_ext.cook_photo')}
           on:error={(e) => e.currentTarget?.closest('.lightbox-img-wrap')?.classList.add('photo-missing')}
         />
         {#if lightboxPhotos.length > 1}
-          <button class="lightbox-nav prev" on:click={lightboxPrev} aria-label="Previous photo">
+          <button class="lightbox-nav prev" on:click={lightboxPrev} aria-label={$_('cook_diary_ext.previous_photo')}>
             <span class="material-symbols-rounded">chevron_left</span>
           </button>
-          <button class="lightbox-nav next" on:click={lightboxNext} aria-label="Next photo">
+          <button class="lightbox-nav next" on:click={lightboxNext} aria-label={$_('cook_diary_ext.next_photo')}>
             <span class="material-symbols-rounded">chevron_right</span>
           </button>
           <span class="lightbox-index">{lightboxIndex + 1} / {lightboxPhotos.length}</span>
@@ -836,7 +836,7 @@
       </div>
       <div class="lightbox-meta">
         <div class="lightbox-title-row">
-          <span class="lightbox-title">{lightboxEntry.recipe_name || 'Recipe'}</span>
+          <span class="lightbox-title">{lightboxEntry.recipe_name || $_('cook_diary_ext.recipe')}</span>
           {#if lightboxEntry.meal_type}
             <span class="entry-meal">
               <span class="material-symbols-rounded">{_mealIcon(lightboxEntry.meal_type)}</span>
@@ -862,7 +862,7 @@
         {#if lightboxEntry.recipe_id}
           <button class="btn btn-secondary lightbox-open" on:click={() => { const id = lightboxEntry.recipe_id; closeLightbox(); push(`/recipes/${id}`); }}>
             <span class="material-symbols-rounded">open_in_new</span>
-            Open Recipe
+            {$_('diary_entry.actions.open_recipe')}
           </button>
         {/if}
       </div>

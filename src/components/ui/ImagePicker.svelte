@@ -38,7 +38,7 @@
   /** Placeholder text shown in the empty-state preview. Defaults to the
       hero-image phrasing used by the recipe editor. Override anywhere
       else (e.g. "Add a photo" inside the diary log dialog). */
-  export let placeholder = 'Add a Hero Image';
+  export let placeholder = $_('image_picker_ext.add_hero_image');
 
   const dispatch = createEventDispatcher();
 
@@ -73,7 +73,7 @@
       value = resolveAssetUrl(url);
       dispatch('change', value);
     } catch (err) {
-      showError(err.message || 'Upload failed');
+      showError(err.message || $_('profile.errors.upload_failed'));
     } finally {
       uploading = false;
     }
@@ -87,7 +87,7 @@
         const { takePhoto } = await import('../../lib/camera.js');
         const file = await takePhoto();
         if (file) await _uploadFile(file);
-      } catch (e) { showError(e.message || 'Camera failed'); }
+      } catch (e) { showError(e.message || $_('image_picker_ext.camera_failed')); }
       return;
     }
     // Web: in-page camera popup with getUserMedia
@@ -146,14 +146,14 @@
   <div class="preview-wrap" style:aspect-ratio={aspect}>
     {#if value}
       <img class="preview-img" src={value} alt="" />
-      <button class="preview-clear" on:click={clear} aria-label="Remove image" title="Remove image">
+      <button class="preview-clear" on:click={clear} aria-label={$_('image_picker_ext.remove_image')} title={$_('image_picker_ext.remove_image')}>
         <span class="material-symbols-rounded">close</span>
       </button>
     {:else}
       <div class="preview-placeholder">
         <span class="material-symbols-rounded ph-icon">photo_camera</span>
         {#if uploading}
-          <span class="ph-text">Uploading…</span>
+          <span class="ph-text">{$_('pantry_editor_ext.uploading')}</span>
         {:else if placeholder}
           <span class="ph-text">{placeholder}</span>
         {/if}
@@ -164,11 +164,11 @@
   <div class="picker-actions">
     <button class="btn btn-secondary action-btn" on:click={openCamera} disabled={uploading}>
       <span class="material-symbols-rounded">photo_camera</span>
-      Camera
+      {$_('image_picker_ext.camera')}
     </button>
     <button class="btn btn-secondary action-btn" on:click={() => fileInput.click()} disabled={uploading}>
       <span class="material-symbols-rounded">photo_library</span>
-      Upload
+      {$_('image_picker_ext.upload')}
     </button>
     <button class="btn btn-secondary action-btn" on:click={() => { showUrl = !showUrl; urlInput = ''; }} disabled={uploading}>
       <span class="material-symbols-rounded">link</span>
@@ -186,7 +186,7 @@
         on:keydown={(e) => e.key === 'Enter' && applyUrl()}
         autofocus
       />
-      <button class="btn btn-primary" on:click={applyUrl}>Use</button>
+      <button class="btn btn-primary" on:click={applyUrl}>{$_('icon_picker_ext.use')}</button>
     </div>
   {/if}
 
@@ -202,7 +202,7 @@
       out:scale={{ start: 0.94, duration: 160 }}>
       <div class="cam-header">
         <span class="cam-title">{$_('image_picker_ct.title')}</span>
-        <button class="btn-icon" on:click={stopCamera} aria-label="Close camera">
+        <button class="btn-icon" on:click={stopCamera} aria-label={$_('image_picker_ext.close_camera')}>
           <span class="material-symbols-rounded">close</span>
         </button>
       </div>
@@ -211,7 +211,7 @@
       <div class="cam-footer">
         <button class="btn btn-primary cam-capture" on:click={capture} disabled={captureBusy}>
           <span class="material-symbols-rounded">camera_alt</span>
-          {captureBusy ? 'Saving…' : 'Capture'}
+          {captureBusy ? $_('cook_diary_ext.saving') : $_('image_picker_ext.capture')}
         </button>
       </div>
     </div>

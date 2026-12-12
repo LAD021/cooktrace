@@ -37,11 +37,11 @@
   // AI fallback for low-confidence inputs). Always visible; AI-dependent
   // paths inside the dialog gate themselves on the runtime AI config.
   $: createActions = [
-    { label: 'Create Manually',          icon: 'edit_note',          value: 'manual' },
-    { label: 'Import from URL',          icon: 'link',               value: 'url' },
-    { label: 'Import from File', icon: 'upload_file', value: 'file' },
-    { label: 'Import Cookbook',  icon: 'menu_book',   value: 'cookbook' },
-    { label: 'Import from JSON/HTML',    icon: 'content_paste',      value: 'paste' },
+    { label: $_('recipes_ext.create_manually'),          icon: 'edit_note',          value: 'manual' },
+    { label: $_('import_url_dialog.title'),          icon: 'link',               value: 'url' },
+    { label: $_('import_from_file.title'), icon: 'upload_file', value: 'file' },
+    { label: $_('cookbook_import_dialog.title'),  icon: 'menu_book',   value: 'cookbook' },
+    { label: $_('recipes_ext.import_json_html'),    icon: 'content_paste',      value: 'paste' },
   ];
 
   // Track whether the AI provider is env-locked. Photo import is
@@ -143,7 +143,7 @@
         push(`/recipes/${created.id}`);
       }
     } catch (e) {
-      showError(e.message || 'Import failed');
+      showError(e.message || $_('recipes_ext.import_failed'));
     } finally {
       pasteBusy = false;
     }
@@ -157,21 +157,21 @@
   let cardSheetTarget = null;
   $: _canShareLink = !isNative || !!getServerUrl();
   $: cardActions = cardSheetTarget ? [
-    { label: 'Open Recipe',    icon: 'open_in_new',   value: 'open' },
+    { label: $_('diary_entry.actions.open_recipe'),    icon: 'open_in_new',   value: 'open' },
     { label: cardSheetTarget.favorite ? 'Remove from Favorites' : 'Add to Favorites',
       icon: cardSheetTarget.favorite ? 'heart_minus' : 'favorite_border',
       value: 'favorite' },
-    { label: 'Add to Cookbook', icon: 'auto_stories',  value: 'cookbook' },
+    { label: $_('recipes_page.add_to_cookbook'), icon: 'auto_stories',  value: 'cookbook' },
     ...(_canShareLink ? [{
-      label: cardSheetTarget.share_token ? 'Manage Share Link' : 'Create Share Link',
+      label: cardSheetTarget.share_token ? $_('recipes_ext.manage_share_link') : $_('recipes_ext.create_share_link'),
       icon: 'link', value: 'sharelink',
     }] : []),
-    { label: 'Plan a Cook',    icon: 'event_available', value: 'plan' },
-    { label: 'Add to Shopping List', icon: 'add_shopping_cart', value: 'shop' },
-    { label: 'Duplicate',      icon: 'content_copy',  value: 'duplicate' },
-    { label: 'Share Card',     icon: 'share',         value: 'share' },
-    { label: 'Select Multiple', icon: 'check_circle', value: 'select-multi' },
-    { label: 'Delete',         icon: 'delete',        value: 'delete', danger: true },
+    { label: $_('routes.diary.plan_cook'),    icon: 'event_available', value: 'plan' },
+    { label: $_('shopping_ext.add_shopping_list'), icon: 'add_shopping_cart', value: 'shop' },
+    { label: $_('recipes_ext.duplicate'),      icon: 'content_copy',  value: 'duplicate' },
+    { label: $_('recipes_ext.share_card'),     icon: 'share',         value: 'share' },
+    { label: $_('pantry.actions.select_multiple'), icon: 'check_circle', value: 'select-multi' },
+    { label: $_('cook_diary_ext.delete'),         icon: 'delete',        value: 'delete', danger: true },
   ] : [];
 
   // ── Multi-select / bulk delete ──────────────────────────────────────────
@@ -199,8 +199,8 @@
     const ids = [...selectedIds];
     if (ids.length === 0) return;
     const ok = await confirmDialog({
-      title: `Delete ${ids.length} ${ids.length === 1 ? 'recipe' : 'recipes'}?`,
-      message: 'This cannot be undone.',
+      title: $_('recipes_ext.delete_other', { values: { v0: ids.length } }),
+      message: $_('recipes_ext.cannot_undone'),
       confirmText: 'Delete',
       dangerous: true,
     });
@@ -212,8 +212,8 @@
     }
     recipes = recipes.filter(r => !selectedIds.has(r.id));
     exitSelectMode();
-    if (failed === 0) showSuccess(`Deleted ${success}`);
-    else showError(`Deleted ${success}, ${failed} failed`);
+    if (failed === 0) showSuccess($_('recipes_ext.deleted', { values: { v0: success } }));
+    else showError($_('recipes_ext.deleted_failed', { values: { v0: success, v1: failed } }));
   }
 
   // Add-to-Cookbook dialog state. Triggered from the long-press menu
@@ -274,12 +274,12 @@
         totalAdded += res?.added ?? 0;
       }
       try { cookbooks = await NtApi.getCookbooks(); } catch {}
-      showSuccess(`Added ${recipeIds.length} ${recipeIds.length === 1 ? 'recipe' : 'recipes'} to ${cbIds.length} ${cbIds.length === 1 ? 'cookbook' : 'cookbooks'}`);
+      showSuccess($_('recipes_ext.added_other_other', { values: { v0: recipeIds.length, v1: cbIds.length } }));
       bulkCookbookOpen = false;
       selectMode = false;
       selectedIds = new Set();
     } catch (e) {
-      showError(e.message || 'Could not add to cookbook');
+      showError(e.message || $_('recipes_ext.could_not_add_cookbook'));
     } finally {
       bulkCookbookBusy = false;
     }
@@ -336,7 +336,7 @@
         const next = new Set(cookbookShareGrants); next.add(userId);
         cookbookShareGrants = next;
       }
-    } catch (e) { showError(e.message || 'Could not update share'); }
+    } catch (e) { showError(e.message || $_('recipes_ext.could_not_update_share')); }
     finally { cookbookShareBusy = false; }
   }
   async function shareCookbookWithKitchen(kitchen) {
@@ -347,9 +347,9 @@
       const fresh = await NtApi.getCookbookShares(cookbookShareTarget.id).catch(() => []);
       cookbookShareGrants = new Set((fresh || []).map(g => g.user_id));
       const added = res?.added ?? 0;
-      if (added > 0) showSuccess(`Shared with ${added} ${added === 1 ? 'member' : 'members'} of ${kitchen.name}`);
-      else showSuccess(`Already shared with everyone in ${kitchen.name}`);
-    } catch (e) { showError(e.message || 'Could not share'); }
+      if (added > 0) showSuccess($_('recipes_ext.shared_other', { values: { v0: added, v1: kitchen.name } }));
+      else showSuccess($_('recipes_ext.already_shared_everyone', { values: { v0: kitchen.name } }));
+    } catch (e) { showError(e.message || $_('recipes_ext.could_not_share')); }
     finally { cookbookShareKitchenBusyId = null; }
   }
   function closeCookbookShareDialog() {
@@ -372,9 +372,9 @@
       const fresh = await NtApi.getRecipeShares(shareDialogRecipe.id).catch(() => []);
       shareGrants = new Set((fresh || []).map(g => g.user_id));
       const added = res?.added ?? 0;
-      if (added > 0) showSuccess(`Shared with ${added} ${added === 1 ? 'member' : 'members'} of ${kitchen.name}`);
-      else showSuccess(`Already shared with everyone in ${kitchen.name}`);
-    } catch (e) { showError(e.message || 'Could not share'); }
+      if (added > 0) showSuccess($_('recipes_ext.shared_other', { values: { v0: added, v1: kitchen.name } }));
+      else showSuccess($_('recipes_ext.already_shared_everyone', { values: { v0: kitchen.name } }));
+    } catch (e) { showError(e.message || $_('recipes_ext.could_not_share')); }
     finally { shareKitchenBusyId = null; }
   }
   function shareLinkUrl(token) {
@@ -413,7 +413,7 @@
       shareDialogToken = res.share_token;
       recipes = recipes.map(x => x.id === shareDialogRecipe.id ? { ...x, share_token: res.share_token } : x);
     } catch (e) {
-      showError(e.message || 'Could not create link');
+      showError(e.message || $_('recipes_ext.could_not_create_link'));
     } finally {
       shareDialogBusy = false;
     }
@@ -429,7 +429,7 @@
         await NtApi.shareRecipeWithUsers(shareDialogRecipe.id, [peer.id]);
         const next = new Set(shareGrants); next.add(peer.id); shareGrants = next;
       }
-    } catch (e) { showError(e.message || 'Could not update share'); }
+    } catch (e) { showError(e.message || $_('recipes_ext.could_not_update_share')); }
   }
   async function rotateShareLink() {
     if (!shareDialogRecipe) return;
@@ -440,7 +440,7 @@
       recipes = recipes.map(x => x.id === shareDialogRecipe.id ? { ...x, share_token: res.share_token } : x);
       showSuccess($_('recipes_page.toast.new_link_generated'));
     } catch (e) {
-      showError(e.message || 'Could not rotate');
+      showError(e.message || $_('recipes_ext.could_not_rotate'));
     } finally {
       shareDialogBusy = false;
     }
@@ -448,8 +448,8 @@
   async function revokeShareLink() {
     if (!shareDialogRecipe) return;
     const ok = await confirmDialog({
-      title: 'Revoke share link?',
-      message: 'The link will stop working immediately. You can always create a new one later.',
+      title: $_('recipes_ext.revoke_share_link'),
+      message: $_('recipes_ext.link_stop_working_immediately_you'),
       confirmText: 'Revoke',
       dangerous: true,
     });
@@ -461,7 +461,7 @@
       shareDialogOpen = false;
       showSuccess($_('recipes_page.toast.link_revoked'));
     } catch (e) {
-      showError(e.message || 'Could not revoke');
+      showError(e.message || $_('recipes_ext.could_not_revoke'));
     }
   }
   async function copyShareLink() {
@@ -492,11 +492,11 @@
       // Refresh cookbook counts.
       try { cookbooks = await NtApi.getCookbooks(); } catch {}
       const total = adds.length + dels.length;
-      if (total > 0) showSuccess(`Updated ${total} cookbook${total === 1 ? '' : 's'}`);
+      if (total > 0) showSuccess($_('recipes_ext.updated_other', { values: { v0: total } }));
       cookbookDialogOpen = false;
       cookbookDialogRecipe = null;
     } catch (e) {
-      showError(e.message || 'Could not update');
+      showError(e.message || $_('cook_diary_ext.could_not_update'));
     }
   }
 
@@ -524,14 +524,14 @@
         // than an edit made elsewhere since, which the save mustn't undo.
         const updated = await NtApi.updateRecipe(r.id, { ...r, favorite: !r.favorite, _base: recipeBaseOf(r), _changed: ['favorite'] });
         recipes = recipes.map(x => x.id === r.id ? updated : x);
-      } catch (err) { showError(err.message || 'Update failed'); }
+      } catch (err) { showError(err.message || $_('recipes_ext.update_failed')); }
     }
     else if (v === 'plan')     push(`/diary?plan=${r.id}`);
     else if (v === 'shop') {
       try {
         const result = await NtApi.shopFromRecipe(r.id, { only_missing: true });
-        showSuccess(`Added ${result.added} item${result.added === 1 ? '' : 's'} to shopping list`);
-      } catch (err) { showError(err.message || 'Could not add'); }
+        showSuccess($_('recipes_ext.added_other_shopping_list', { values: { v0: result.added } }));
+      } catch (err) { showError(err.message || $_('recipes_ext.could_not_add')); }
     }
     else if (v === 'duplicate') {
       try {
@@ -540,7 +540,7 @@
         const dup = await NtApi.createRecipe({ ...rest, name: rest.name + ' (copy)', favorite: false, rating: null });
         recipes = [dup, ...recipes];
         showSuccess($_('recipes_page.toast.recipe_duplicated'));
-      } catch (err) { showError(err.message || 'Duplicate failed'); }
+      } catch (err) { showError(err.message || $_('recipes_ext.duplicate_failed')); }
     }
     else if (v === 'share') {
       // Client-side PNG share. Long recipes paginate; on native
@@ -559,15 +559,15 @@
           parts.push({ blob, filename: fname });
         }
         const res = await shareBlobs(parts, full.name);
-        if (res.downloaded) showSuccess(parts.length > 1 ? `Saved ${parts.length} pages` : 'Saved card');
+        if (res.downloaded) showSuccess(parts.length > 1 ? $_('recipes_ext.saved_pages', { values: { v0: parts.length } }) : $_('recipes_ext.saved_card'));
       } catch (e) {
-        showError(e.message || 'Could not share');
+        showError(e.message || $_('recipes_ext.could_not_share'));
       }
     }
     else if (v === 'delete') {
       const ok = await confirmDialog({
-        title: 'Delete recipe?',
-        message: `"${r.name}" will be removed.`,
+        title: $_('recipes_ext.delete_recipe'),
+        message: $_('recipes_ext.removed', { values: { v0: r.name } }),
         confirmText: 'Delete',
         dangerous: true,
       });
@@ -576,7 +576,7 @@
         await NtApi.deleteRecipe(r.id);
         recipes = recipes.filter(x => x.id !== r.id);
         showSuccess($_('recipes_page.toast.deleted'));
-      } catch (err) { showError(err.message || 'Delete failed'); }
+      } catch (err) { showError(err.message || $_('cook_diary_ext.delete_failed')); }
     }
   }
 
@@ -886,14 +886,14 @@
     class:select-mode={selectMode}
     bind:offsetHeight={headerH}>
     {#if selectMode}
-      <h1>{selectedIds.size} Selected</h1>
-      <button class="btn-icon header-action" on:click={bulkDeleteSelected} disabled={selectedIds.size === 0} aria-label="Delete selected" title="Delete selected">
+      <h1>{$_('recipes_ext.selected', { values: { v0: selectedIds.size } })}</h1>
+      <button class="btn-icon header-action" on:click={bulkDeleteSelected} disabled={selectedIds.size === 0} aria-label={$_('recipes_ext.delete_selected')} title={$_('recipes_ext.delete_selected')}>
         <span class="material-symbols-rounded">delete</span>
       </button>
-      <button class="btn-icon header-action header-action-2" on:click={openBulkCookbookDialog} disabled={selectedIds.size === 0} aria-label="Add to Cookbook" title="Add to Cookbook">
+      <button class="btn-icon header-action header-action-2" on:click={openBulkCookbookDialog} disabled={selectedIds.size === 0} aria-label={$_('recipes_page.add_to_cookbook')} title={$_('recipes_page.add_to_cookbook')}>
         <span class="material-symbols-rounded">auto_stories</span>
       </button>
-      <button class="btn-icon header-action header-action-3" on:click={exitSelectMode} aria-label="Cancel selection" title="Cancel">
+      <button class="btn-icon header-action header-action-3" on:click={exitSelectMode} aria-label={$_('recipes_ext.cancel_selection')} title={$_('recipes_ext.cancel')}>
         <span class="material-symbols-rounded">close</span>
       </button>
     {:else}
@@ -906,7 +906,7 @@
 
   <ActionSheet
     bind:open={createSheetOpen}
-    title="Add a Recipe"
+    title={$_('recipes_ext.add_recipe')}
     actions={createActions}
     on:select={onCreateAction}
   />
@@ -926,7 +926,7 @@
       <div class="cb-dialog share-dialog" on:click|stopPropagation>
         <header class="cb-dialog-head">
           <h3>{$_('recipes_page.share_recipe')}</h3>
-          <button class="btn-icon" on:click={() => shareDialogOpen = false} aria-label="Close">
+          <button class="btn-icon" on:click={() => shareDialogOpen = false} aria-label={$_('cook_diary_ext.close')}>
             <span class="material-symbols-rounded">close</span>
           </button>
         </header>
@@ -937,9 +937,9 @@
           <section class="share-section">
             <h4 class="share-section-title">
               <span class="material-symbols-rounded">group</span>
-              Share with Users
+              {$_('recipes_ext.share_users')}
             </h4>
-            <p class="share-section-hint">Picks land in their "Shared" tab. Read-only.</p>
+            <p class="share-section-hint">{$_('recipes_ext.picks_land_their_shared_tab')}</p>
             <ul class="peer-list">
               {#each sharePeers as p (p.id)}
                 <label class="peer-row" class:on={shareGrants.has(p.id)}>
@@ -962,19 +962,19 @@
           <section class="share-section">
             <h4 class="share-section-title">
               <span class="material-symbols-rounded">cooking</span>
-              Share with a Kitchen
+              {$_('recipes_ext.share_kitchen')}
             </h4>
-            <p class="share-section-hint">Sends this recipe to every member of the Kitchen at once.</p>
+            <p class="share-section-hint">{$_('recipes_ext.sends_recipe_every_member_kitchen')}</p>
             <ul class="peer-list">
               {#each shareKitchens as k (k.id)}
                 <li class="peer-row">
                   <span class="material-symbols-rounded" style="font-size:18px;color:var(--accent);">cooking</span>
                   <span class="peer-name">{k.name}</span>
-                  <span class="peer-handle">{k.member_count} {k.member_count === 1 ? 'member' : 'members'}</span>
+                  <span class="peer-handle">{k.member_count} {k.member_count === 1 ? $_('recipes_ext.member') : $_('recipes_ext.members')}</span>
                   <button class="btn btn-secondary" style="margin-left:auto;height:30px;font-size:12px"
                     on:click={() => shareWithKitchen(k)}
                     disabled={shareKitchenBusyId === k.id}>
-                    {shareKitchenBusyId === k.id ? 'Sharing…' : 'Share'}
+                    {shareKitchenBusyId === k.id ? $_('recipes_ext.sharing') : $_('recipes_ext.share')}
                   </button>
                 </li>
               {/each}
@@ -986,15 +986,15 @@
         <section class="share-section">
           <h4 class="share-section-title">
             <span class="material-symbols-rounded">link</span>
-            Public Link
+            {$_('recipes_ext.public_link')}
           </h4>
           {#if !shareDialogToken}
-            <p class="share-section-hint">Anyone with the link can view (no account needed).</p>
+            <p class="share-section-hint">{$_('recipes_ext.anyone_link_can_view_no')}</p>
             <button class="btn btn-primary" on:click={createPublicLink} disabled={shareDialogBusy}>
-              {shareDialogBusy ? 'Creating…' : 'Create Public Link'}
+              {shareDialogBusy ? $_('recipes_ext.creating') : $_('recipes_ext.create_public_link')}
             </button>
           {:else}
-            <p class="share-section-hint">Anyone with this link can view (read-only, no account needed).</p>
+            <p class="share-section-hint">{$_('recipes_ext.anyone_link_can_view_read')}</p>
             <div class="link-row">
               <input
                 class="input link-input"
@@ -1004,15 +1004,15 @@
               />
               <button class="btn btn-primary" on:click={copyShareLink}>
                 <span class="material-symbols-rounded" style="font-size: 16px;">content_copy</span>
-                Copy
+                {$_('recipes_ext.copy')}
               </button>
             </div>
             <div class="link-actions">
               <button class="btn btn-secondary" on:click={rotateShareLink} disabled={shareDialogBusy}>
-                Rotate
+                {$_('recipes_ext.rotate')}
               </button>
               <button class="btn btn-secondary danger-text" on:click={revokeShareLink}>
-                Revoke
+                {$_('recipes_ext.revoke')}
               </button>
             </div>
           {/if}
@@ -1033,7 +1033,7 @@
           <span class="material-symbols-rounded">share</span>
           <h3>{$_('recipes_page.share_cookbook')}</h3>
           <button class="cb-close" on:click={closeCookbookShareDialog}
-            aria-label="Close">
+            aria-label={$_('cook_diary_ext.close')}>
             <span class="material-symbols-rounded">close</span>
           </button>
         </header>
@@ -1042,11 +1042,11 @@
         <section class="share-section">
           <h4 class="share-section-title">
             <span class="material-symbols-rounded">person</span>
-            Share with Users
+            {$_('recipes_ext.share_users')}
           </h4>
-          <p class="share-section-hint">Grants read access. They can view and cook from the cookbook but can't edit it.</p>
+          <p class="share-section-hint">{$_('recipes_ext.grants_read_access_they_can')}</p>
           {#if cookbookSharePeers.length === 0}
-            <p class="share-empty">No other users yet.</p>
+            <p class="share-empty">{$_('recipes_ext.no_other_users_yet')}</p>
           {:else}
             <ul class="peer-list">
               {#each cookbookSharePeers as p (p.user_id)}
@@ -1070,19 +1070,19 @@
           <section class="share-section">
             <h4 class="share-section-title">
               <span class="material-symbols-rounded">cooking</span>
-              Share with a Kitchen
+              {$_('recipes_ext.share_kitchen')}
             </h4>
-            <p class="share-section-hint">Sends the cookbook to every member of the Kitchen at once.</p>
+            <p class="share-section-hint">{$_('recipes_ext.sends_cookbook_every_member_kitchen')}</p>
             <ul class="peer-list">
               {#each cookbookShareKitchens as k (k.id)}
                 <li class="peer-row">
                   <span class="material-symbols-rounded" style="font-size:18px;color:var(--accent);">cooking</span>
                   <span class="peer-name">{k.name}</span>
-                  <span class="peer-handle">{k.member_count} {k.member_count === 1 ? 'member' : 'members'}</span>
+                  <span class="peer-handle">{k.member_count} {k.member_count === 1 ? $_('recipes_ext.member') : $_('recipes_ext.members')}</span>
                   <button class="btn btn-secondary" style="margin-left:auto;height:30px;font-size:12px"
                     on:click={() => shareCookbookWithKitchen(k)}
                     disabled={cookbookShareKitchenBusyId === k.id}>
-                    {cookbookShareKitchenBusyId === k.id ? 'Sharing…' : 'Share'}
+                    {cookbookShareKitchenBusyId === k.id ? $_('recipes_ext.sharing') : $_('recipes_ext.share')}
                   </button>
                 </li>
               {/each}
@@ -1099,16 +1099,16 @@
       <div class="cb-dialog" on:click|stopPropagation>
         <header class="cb-dialog-head">
           <h3>{$_('recipes_page.add_to_cookbook')}</h3>
-          <button class="btn-icon" on:click={() => bulkCookbookOpen = false} aria-label="Close" disabled={bulkCookbookBusy}>
+          <button class="btn-icon" on:click={() => bulkCookbookOpen = false} aria-label={$_('cook_diary_ext.close')} disabled={bulkCookbookBusy}>
             <span class="material-symbols-rounded">close</span>
           </button>
         </header>
-        <p class="cb-dialog-sub">{selectedIds.size} {selectedIds.size === 1 ? 'recipe' : 'recipes'} selected</p>
+        <p class="cb-dialog-sub">{$_('recipes_ext.other_selected', { values: { v0: selectedIds.size } })}</p>
         <div class="cb-dialog-list">
           {#if cookbooks.length === 0}
             <p class="cb-dialog-empty">
-              No cookbooks yet. Create one in
-              <a href="#/manage/cookbooks" on:click|preventDefault={() => { bulkCookbookOpen = false; push('/manage/cookbooks'); }}>Manage &rarr; Cookbooks</a>.
+              {$_('recipes_ext.no_cookbooks_yet_create_one')}
+              <a href="#/manage/cookbooks" on:click|preventDefault={() => { bulkCookbookOpen = false; push('/manage/cookbooks'); }}>{$_('recipes_ext.manage_cookbooks')}</a>.
             </p>
           {:else}
             {#each cookbooks.filter(cb => !cb.is_smart) as cb (cb.id)}
@@ -1117,13 +1117,12 @@
                   checked={bulkCookbookSelected.has(cb.id)}
                   on:change={() => toggleBulkCookbookSelected(cb.id)} />
                 <span class="cb-dialog-name">{cb.name}</span>
-                <span class="cb-dialog-count">{cb.recipe_count} {cb.recipe_count === 1 ? 'recipe' : 'recipes'}</span>
+                <span class="cb-dialog-count">{cb.recipe_count} {cb.recipe_count === 1 ? $_('recipes_ext.recipe') : $_('recipes_ext.recipes')}</span>
               </label>
             {/each}
             {#if cookbooks.every(cb => cb.is_smart)}
               <p class="cb-dialog-empty">
-                All your cookbooks are smart cookbooks (auto-filtered).
-                Recipes can't be added to a smart cookbook directly.
+                {$_('recipes_ext.all_cookbooks_smart_cookbooks_auto')}
               </p>
             {/if}
           {/if}
@@ -1131,7 +1130,7 @@
         <footer class="cb-dialog-actions">
           <button class="btn btn-secondary" on:click={() => bulkCookbookOpen = false} disabled={bulkCookbookBusy}>{$_('recipes_page.cancel')}</button>
           <button class="btn btn-primary" on:click={confirmBulkCookbook} disabled={bulkCookbookBusy || bulkCookbookSelected.size === 0}>
-            {bulkCookbookBusy ? 'Adding…' : 'Add'}
+            {bulkCookbookBusy ? $_('recipes_ext.adding') : $_('recipes_ext.add')}
           </button>
         </footer>
       </div>
@@ -1143,7 +1142,7 @@
       <div class="cb-dialog" on:click|stopPropagation>
         <header class="cb-dialog-head">
           <h3>{$_('recipes_page.add_to_cookbook')}</h3>
-          <button class="btn-icon" on:click={() => cookbookDialogOpen = false} aria-label="Close">
+          <button class="btn-icon" on:click={() => cookbookDialogOpen = false} aria-label={$_('cook_diary_ext.close')}>
             <span class="material-symbols-rounded">close</span>
           </button>
         </header>
@@ -1151,8 +1150,8 @@
         <div class="cb-dialog-list">
           {#if cookbooks.length === 0}
             <p class="cb-dialog-empty">
-              No cookbooks yet. Create one in
-              <a href="#/manage/cookbooks" on:click|preventDefault={() => { cookbookDialogOpen = false; push('/manage/cookbooks'); }}>Manage &rarr; Cookbooks</a>.
+              {$_('recipes_ext.no_cookbooks_yet_create_one')}
+              <a href="#/manage/cookbooks" on:click|preventDefault={() => { cookbookDialogOpen = false; push('/manage/cookbooks'); }}>{$_('recipes_ext.manage_cookbooks')}</a>.
             </p>
           {:else}
             {#each cookbooks as cb (cb.id)}
@@ -1161,7 +1160,7 @@
                   checked={cookbookDialogSelected.has(cb.id)}
                   on:change={() => toggleCookbookSelected(cb.id)} />
                 <span class="cb-dialog-name">{cb.name}</span>
-                <span class="cb-dialog-count">{cb.recipe_count} {cb.recipe_count === 1 ? 'recipe' : 'recipes'}</span>
+                <span class="cb-dialog-count">{cb.recipe_count} {cb.recipe_count === 1 ? $_('recipes_ext.recipe') : $_('recipes_ext.recipes')}</span>
               </label>
             {/each}
           {/if}
@@ -1185,19 +1184,19 @@
     <div class="modal-backdrop" on:click|self={() => pasteImportOpen = false} use:closeOnBack={() => pasteImportOpen = false}>
       <div class="modal" on:click|stopPropagation>
         <header class="modal-header">
-          <h2>JSON / HTML Import</h2>
-          <button class="btn-icon" on:click={() => pasteImportOpen = false} aria-label="Close">
+          <h2>{$_('recipes_ext.json_html_import')}</h2>
+          <button class="btn-icon" on:click={() => pasteImportOpen = false} aria-label={$_('cook_diary_ext.close')}>
             <span class="material-symbols-rounded">close</span>
           </button>
         </header>
         <div class="modal-body">
           <p class="modal-hint">
-            Paste a recipe (schema.org JSON-LD, the HTML of a recipe page, or a Mealie / Tandoor / CookTrace JSON export), or upload a file. Paprika <code>.paprikarecipes</code> archives import all included recipes at once.
+            {$_('recipes_ext.paste_recipe_schema_org_json')} <code>.paprikarecipes</code> {$_('recipes_ext.archives_import_all_included_recipes')}
           </p>
           <textarea
             class="input"
             rows="8"
-            placeholder={'Paste JSON or HTML here…'}
+            placeholder={$_('recipes_ext.paste_json_html_here')}
             bind:value={pasteText}
             disabled={!!pasteFile}
             style="font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 12px;"
@@ -1207,14 +1206,14 @@
             <div class="paste-file">
               <span class="material-symbols-rounded">attach_file</span>
               <span class="paste-file-name">{pasteFile.name}</span>
-              <button class="btn-icon" on:click={clearPasteFile} aria-label="Remove file">
+              <button class="btn-icon" on:click={clearPasteFile} aria-label={$_('recipes_ext.remove_file')}>
                 <span class="material-symbols-rounded">close</span>
               </button>
             </div>
           {:else}
             <button class="btn btn-secondary" on:click={() => pasteFileInput?.click()}>
               <span class="material-symbols-rounded">upload_file</span>
-              Choose a file
+              {$_('recipes_ext.choose_file')}
             </button>
             <input bind:this={pasteFileInput} type="file"
               accept=".json,.html,.htm,.paprikarecipes,.paprikarecipe,application/json,text/html"
@@ -1224,7 +1223,7 @@
             <input type="checkbox" bind:checked={pasteAddToPantry} />
             <span>
               <span class="opt-label">{$_('recipes_page.opt_link_pantry')}</span>
-              <span class="opt-desc">Matches imported names to your existing Pantry items (case-insensitive) and creates new rows for any that don't exist yet.</span>
+              <span class="opt-desc">{$_('recipes_ext.matches_imported_names_existing_pantry')}</span>
             </span>
           </label>
           <label class="opt-row">
@@ -1236,8 +1235,8 @@
           <label class="opt-row">
             <input type="checkbox" bind:checked={pasteImportCategories} />
             <span>
-              <span class="opt-label">Import the source's category</span>
-              <span class="opt-desc">Carries the category through and creates it in your catalog if it's new. Off = save uncategorized.</span>
+              <span class="opt-label">{$_('recipes_ext.import_source_s_category')}</span>
+              <span class="opt-desc">{$_('recipes_ext.carries_category_through_creates_catalog')}</span>
             </span>
           </label>
         </div>
@@ -1245,7 +1244,7 @@
           <button class="btn btn-secondary" on:click={() => pasteImportOpen = false}>{$_('recipes_page.cancel')}</button>
           <button class="btn btn-primary" on:click={doPasteImport}
             disabled={pasteBusy || (!pasteFile && !pasteText.trim())}>
-            {pasteBusy ? 'Importing…' : 'Import'}
+            {pasteBusy ? $_('recipes_ext.importing') : $_('recipes_ext.import')}
           </button>
         </footer>
       </div>
@@ -1258,7 +1257,7 @@
          Shared segment only appears once at least one recipe has
          been shared with the user. -->
     {#if recipes.length > 0 || cookbooks.length > 0 || sharedRecipes.length > 0}
-      <div class="view-toggle" role="radiogroup" aria-label="View"
+      <div class="view-toggle" role="radiogroup" aria-label={$_('cook_diary_ext.view')}
         bind:this={vtContainer}
         style="--vt-pill-x:{vtPillX}px; --vt-pill-w:{vtPillW}px">
         <span class="vt-pill" aria-hidden="true"></span>
@@ -1267,7 +1266,7 @@
           on:click={() => setViewMode('recipes')}
           aria-pressed={viewMode === 'recipes'}>
           <span class="material-symbols-rounded">menu_book</span>
-          Recipes
+          {$_('recipes_ext.recipes_2')}
           <span class="vt-count">{recipes.length}</span>
         </button>
         {#if sharedRecipes.length > 0}
@@ -1279,7 +1278,7 @@
             on:click={() => setViewMode('shared')}
             aria-pressed={viewMode === 'shared'}>
             <span class="material-symbols-rounded">group</span>
-            Shared
+            {$_('recipes_ext.shared')}
             <span class="vt-count">{sharedRecipes.length}</span>
           </button>
         {/if}
@@ -1288,7 +1287,7 @@
           on:click={() => setViewMode('cookbooks')}
           aria-pressed={viewMode === 'cookbooks'}>
           <span class="material-symbols-rounded">auto_stories</span>
-          Cookbooks
+          {$_('recipes_ext.cookbooks')}
           <span class="vt-count">{cookbooks.length}</span>
         </button>
       </div>
@@ -1307,20 +1306,20 @@
       </div>
       <div class="filter-row">
         {#if categories.length > 0}
-          <div class="cat-filter" role="radiogroup" aria-label="Filter recipes">
+          <div class="cat-filter" role="radiogroup" aria-label={$_('recipes_ext.filter_recipes')}>
             <button class="cat-chip fav-chip"
               class:active={favoritesOnly}
               on:click={() => favoritesOnly = !favoritesOnly}
               aria-pressed={favoritesOnly}
-              title="Show only favorites">
+              title={$_('recipes_ext.show_only_favorites')}>
               <span class="material-symbols-rounded">{favoritesOnly ? 'favorite' : 'favorite_border'}</span>
-              Favorites
+              {$_('recipes_ext.favorites')}
             </button>
             <button class="cat-chip"
               class:active={!activeCategorySlug}
               on:click={() => setCategoryFilter('')}
               aria-pressed={!activeCategorySlug}
-            >All</button>
+            >{$_('recipes_ext.all')}</button>
             {#each categories as c (c.id)}
               {@const isActive = activeCategorySlug === c.slug}
               <button class="cat-chip"
@@ -1332,7 +1331,7 @@
             {/each}
           </div>
         {/if}
-        <select class="sort-select" bind:value={$recipesSort} title="Sort recipes">
+        <select class="sort-select" bind:value={$recipesSort} title={$_('recipes_ext.sort_recipes')}>
           <option value="fav-alpha">★ + A→Z</option>
           <option value="alpha">A → Z</option>
           <option value="recent">{$_('recipes_page.sort_recent')}</option>
@@ -1347,7 +1346,7 @@
       <!-- Skeleton placeholders matching the recipe-card grid shape so
            the initial render doesn't pop a spinner-then-cards. Keeps
            layout stable while the fetch lands. -->
-      <div class="grid skeleton-grid" aria-busy="true" aria-label="Loading recipes">
+      <div class="grid skeleton-grid" aria-busy="true" aria-label={$_('recipes_ext.loading_recipes')}>
         {#each Array(12) as _}
           <div class="skel skel-card">
             <div class="skel-img"></div>
@@ -1371,7 +1370,7 @@
         <div class="state empty" in:fade={{ duration: 120 }}>
           <span class="material-symbols-rounded empty-icon">group</span>
           <h2>{$_('recipes_page.nothing_shared_yet')}</h2>
-          <p>When another user shares a recipe with you it lands here.</p>
+          <p>{$_('recipes_ext.another_user_shares_recipe_you')}</p>
         </div>
       {:else}
         <!-- Search + category chips + sort for the shared view. Same
@@ -1384,18 +1383,18 @@
             <input
               class="search"
               type="search"
-              placeholder="Search shared recipes…"
+              placeholder={$_('recipes_ext.search_shared_recipes')}
               bind:value={query}
             />
           </div>
           <div class="filter-row">
             {#if sharedCategories.length > 0}
-              <div class="cat-filter" role="radiogroup" aria-label="Filter shared recipes">
+              <div class="cat-filter" role="radiogroup" aria-label={$_('recipes_ext.filter_shared_recipes')}>
                 <button class="cat-chip"
                   class:active={!sharedCategorySlug}
                   on:click={() => sharedCategorySlug = ''}
                   aria-pressed={!sharedCategorySlug}
-                >All</button>
+                >{$_('recipes_ext.all')}</button>
                 {#each sharedCategories as c (c.slug)}
                   {@const isActive = sharedCategorySlug === c.slug}
                   <button class="cat-chip"
@@ -1407,7 +1406,7 @@
                 {/each}
               </div>
             {/if}
-            <select class="sort-select" bind:value={$recipesSort} title="Sort recipes">
+            <select class="sort-select" bind:value={$recipesSort} title={$_('recipes_ext.sort_recipes')}>
               <option value="fav-alpha">★ + A→Z</option>
               <option value="alpha">A → Z</option>
               <option value="recent">{$_('recipes_page.sort_recent')}</option>
@@ -1420,8 +1419,8 @@
         {#if filteredShared.length === 0}
           <div class="state empty" in:fade={{ duration: 120 }}>
             <span class="material-symbols-rounded empty-icon">search_off</span>
-            <h2>No shared recipes match</h2>
-            <p>Try clearing the search or picking a different category.</p>
+            <h2>{$_('recipes_ext.no_shared_recipes_match')}</h2>
+            <p>{$_('recipes_ext.try_clearing_search_picking_different')}</p>
           </div>
         {:else}
         <div class="grid">
@@ -1434,9 +1433,9 @@
                 {:else}
                   <span class="material-symbols-rounded card-image-fallback">restaurant</span>
                 {/if}
-                <span class="shared-badge" title={r.shared_by ? `Shared by ${r.shared_by}` : 'Shared with you'}>
+                <span class="shared-badge" title={r.shared_by ? `Shared by ${r.shared_by}` : $_('recipes_ext.shared_you')}>
                   <span class="material-symbols-rounded">group</span>
-                  {r.shared_by || 'Shared'}
+                  {r.shared_by || $_('recipes_ext.shared')}
                 </span>
                 {#if r.via_kitchen_name}
                   <span class="via-kitchen-badge" title={`Shared via ${r.via_kitchen_name}`}>
@@ -1482,7 +1481,7 @@
         <div class="state empty" in:fade={{ duration: 120 }}>
           <span class="material-symbols-rounded empty-icon">auto_stories</span>
           <h2>{$_('recipes_page.no_cookbooks_yet')}</h2>
-          <p>Group your favorite recipes into cookbooks. Create one in <a href="#/manage/cookbooks" on:click|preventDefault={() => push('/manage/cookbooks')}>Manage &rarr; Cookbooks</a>.</p>
+          <p>{$_('recipes_ext.group_favorite_recipes_into_cookbooks')} <a href="#/manage/cookbooks" on:click|preventDefault={() => push('/manage/cookbooks')}>{$_('recipes_ext.manage_cookbooks')}</a>.</p>
           <button class="btn btn-primary" on:click={() => push('/manage/cookbooks')}>{$_('recipes_page.create_cookbook')}</button>
         </div>
       {:else}
@@ -1501,8 +1500,8 @@
                      navigating into the cookbook. -->
                 <span class="cb-share-btn material-symbols-rounded"
                   role="button" tabindex="0"
-                  title="Share cookbook"
-                  aria-label="Share cookbook"
+                  title={$_('recipes_ext.share_cookbook')}
+                  aria-label={$_('recipes_ext.share_cookbook')}
                   on:click|stopPropagation={() => openCookbookShareDialog(cb)}
                   on:keydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCookbookShareDialog(cb); } }}>share</span>
               </div>
@@ -1510,7 +1509,7 @@
                 <h3 class="cb-card-name">{cb.name}</h3>
                 {#if cb.description}<p class="cb-card-desc">{cb.description}</p>{/if}
                 <span class="cb-card-count">
-                  {cb.recipe_count} {cb.recipe_count === 1 ? 'recipe' : 'recipes'}
+                  {cb.recipe_count} {cb.recipe_count === 1 ? $_('recipes_ext.recipe') : $_('recipes_ext.recipes')}
                 </span>
               </div>
             </button>
@@ -1524,9 +1523,9 @@
                 {:else}
                   <span class="material-symbols-rounded">auto_stories</span>
                 {/if}
-                <span class="shared-badge" title={cb.shared_by ? `Shared by ${cb.shared_by}` : 'Shared with you'}>
+                <span class="shared-badge" title={cb.shared_by ? `Shared by ${cb.shared_by}` : $_('recipes_ext.shared_you')}>
                   <span class="material-symbols-rounded">group</span>
-                  {cb.shared_by || 'Shared'}
+                  {cb.shared_by || $_('recipes_ext.shared')}
                 </span>
                 {#if cb.via_kitchen_name}
                   <span class="via-kitchen-badge" title={`Shared via ${cb.via_kitchen_name}`}>
@@ -1539,7 +1538,7 @@
                 <h3 class="cb-card-name">{cb.name}</h3>
                 {#if cb.description}<p class="cb-card-desc">{cb.description}</p>{/if}
                 <span class="cb-card-count">
-                  {cb.recipe_count} {cb.recipe_count === 1 ? 'recipe' : 'recipes'}
+                  {cb.recipe_count} {cb.recipe_count === 1 ? $_('recipes_ext.recipe') : $_('recipes_ext.recipes')}
                 </span>
               </div>
             </button>
@@ -1581,16 +1580,16 @@
                 <span class="material-symbols-rounded card-image-fallback">restaurant</span>
               {/if}
               {#if r.favorite}
-                <span class="card-fav material-symbols-rounded" title="Favorite">favorite</span>
+                <span class="card-fav material-symbols-rounded" title={$_('recipes_ext.favorite')}>favorite</span>
               {/if}
               <!-- When "Show Shared Recipes in My Main List" is on, the
                    mixed-in cards keep their identity chips so ownership
                    is still obvious at a glance. Only renders when the
                    recipe was surfaced from /shared-with-me. -->
               {#if r.shared_with_me}
-                <span class="shared-badge" title={r.shared_by ? `Shared by ${r.shared_by}` : 'Shared with you'}>
+                <span class="shared-badge" title={r.shared_by ? `Shared by ${r.shared_by}` : $_('recipes_ext.shared_you')}>
                   <span class="material-symbols-rounded">group</span>
-                  {r.shared_by || 'Shared'}
+                  {r.shared_by || $_('recipes_ext.shared')}
                 </span>
                 {#if r.via_kitchen_name}
                   <span class="via-kitchen-badge" title={`Shared via ${r.via_kitchen_name}`}>

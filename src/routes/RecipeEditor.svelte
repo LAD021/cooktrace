@@ -26,6 +26,7 @@
   import Spinner from '../components/ui/Spinner.svelte';
 
   import { foldText } from '../lib/search-text.js';
+  import { _ as i18n_ } from 'svelte-i18n';
 
   // Units where decimal qtys feel awkward — auto-format to fractions
   // (0.25 cup → 1/4 cup, 0.5 tsp → 1/2 tsp). Volume-y units only;
@@ -264,8 +265,8 @@
       const hadValues = Object.values(nutrition).some(v => Number.isFinite(v) && v > 0);
       if (hadValues) {
         const ok = await confirmDialog({
-          title: 'Replace existing nutrition?',
-          message: 'You have manually-entered values for this recipe. Auto-calc will overwrite them.',
+          title: $_('recipe_editor_ext.replace_existing_nutrition'),
+          message: $_('recipe_editor_ext.you_have_manually_entered_values'),
           confirmText: 'Replace',
         });
         if (!ok) { autoCalcStatus = ''; return; }
@@ -400,7 +401,7 @@
       nutritionOpen = Object.entries(incomingNut)
         .some(([k, v]) => k !== '_derived' && v != null && v !== '');
     } catch (e) {
-      showError(e.message || 'Could not load recipe');
+      showError(e.message || $_('recipe_editor_ext.could_not_load_recipe'));
       push('/recipes');
     } finally {
       loading = false;
@@ -425,7 +426,7 @@
       videoUrl = url;
       showSuccess($_('recipe_editor_ct.toast.video_uploaded'));
     } catch (e) {
-      showError(e.message || 'Could not upload video');
+      showError(e.message || $_('recipe_editor_ext.could_not_upload_video'));
     } finally {
       videoUploading = false;
     }
@@ -573,7 +574,7 @@
       comboCategoryRef?.acceptCreated(c.name);
       categoryNewOpen = false;
     } catch (err) {
-      showError(err.message || 'Could not create category');
+      showError(err.message || $_('pantry_editor_ext.could_not_create_category'));
     }
   }
 
@@ -620,7 +621,7 @@
     const head = cur.items.slice(0, ii);
     const tail = cur.items.slice(ii);
     const headGroup = head.length > 0 ? [{ ...cur, items: head }] : [];
-    const tailGroup = { name: 'New section', items: tail };
+    const tailGroup = { name: $_('recipe_editor_ext.new_section'), items: tail };
     ingredientGroups = [
       ...ingredientGroups.slice(0, gi),
       ...headGroup,
@@ -794,17 +795,17 @@
     : null;
   $: ingActions = ingActionTarget ? [
     {
-      label: (ingActionTarget.note && ingActionTarget.note.trim()) ? 'Edit Note' : 'Add Note',
+      label: (ingActionTarget.note && ingActionTarget.note.trim()) ? $_('recipe_editor_ext.edit_note') : $_('recipe_editor_ext.add_note'),
       icon: 'edit_note',
       value: 'note',
     },
     {
-      label: ingActionTarget.pantry_item_id ? 'Unlink Pantry' : 'Link to Pantry',
+      label: ingActionTarget.pantry_item_id ? $_('recipe_editor_ext.unlink_pantry') : $_('recipe_editor_ext.link_pantry'),
       icon: 'kitchen',
       value: 'pantry',
     },
-    { label: 'Start Section Here', icon: 'subdirectory_arrow_right', value: 'section' },
-    { label: 'Delete',              icon: 'delete',                   value: 'delete', danger: true },
+    { label: $_('recipe_editor_ext.start_section_here_2'), icon: 'subdirectory_arrow_right', value: 'section' },
+    { label: $_('cook_diary_ext.delete'),              icon: 'delete',                   value: 'delete', danger: true },
   ] : [];
   function onIngredientAction(e) {
     const v = e.detail?.value;
@@ -948,11 +949,11 @@
         ? await NtApi.updateRecipe(id, payload)
         : await NtApi.createRecipe(payload);
 
-      showSuccess(isEdit ? 'Recipe saved' : 'Recipe created');
+      showSuccess(isEdit ? $_('recipe_editor_ext.recipe_saved') : $_('recipe_editor_ext.recipe_created'));
       _clearDraft();
       push(`/recipes/${saved.id}`);
     } catch (e) {
-      showError(e.message || 'Save failed');
+      showError(e.message || $_('pantry_editor.errors.save_failed'));
     } finally {
       saving = false;
     }
@@ -967,11 +968,11 @@
 
 <div class="page-shell editor-page">
   <header class="editor-header">
-    <h2 class="editor-title">{isEdit ? 'Edit Recipe' : 'New Recipe'}</h2>
+    <h2 class="editor-title">{isEdit ? $_('recipe_editor_ext.edit_recipe') : $_('routes.recipes.new_recipe')}</h2>
     <button class="btn btn-primary editor-save" on:click={save} disabled={saving || imgUploading}>
-      {imgUploading ? 'Uploading…' : saving ? 'Saving…' : 'Save'}
+      {imgUploading ? $_('pantry_editor_ext.uploading') : saving ? $_('cook_diary_ext.saving') : $_('pantry_editor_ext.save')}
     </button>
-    <button class="btn-icon close-btn" on:click={cancel} aria-label="Close" title="Close">
+    <button class="btn-icon close-btn" on:click={cancel} aria-label={$_('cook_diary_ext.close')} title={$_('cook_diary_ext.close')}>
       <span class="material-symbols-rounded">close</span>
     </button>
   </header>
@@ -987,7 +988,7 @@
           {#if _draftRestorable && !_draftRestored}
             <div class="draft-banner" transition:slide={{ duration: 180 }}>
               <span class="material-symbols-rounded">restore</span>
-              <span class="draft-msg">Unsaved draft from a previous session — restore?</span>
+              <span class="draft-msg">{$_('recipe_editor_ext.unsaved_draft_previous_session_restore')}</span>
               <div class="draft-actions">
                 <button class="btn btn-secondary tiny" type="button" on:click={discardDraft}>{$_('recipe_editor_ct.discard')}</button>
                 <button class="btn btn-primary tiny" type="button" on:click={restoreDraft}>{$_('recipe_editor_ct.restore')}</button>
@@ -1017,7 +1018,7 @@
               class="input"
               rows="4"
               bind:value={description}
-              placeholder="Quick one-bowl loaf, freezes well"
+              placeholder={$_('recipe_editor_ext.quick_one_bowl_loaf_freezes')}
             ></textarea>
           </label>
 
@@ -1038,13 +1039,13 @@
               <input class="input num" type="number" min="0" bind:value={cookMinutes} />
             </label>
             <label class="field flex">
-              <span class="field-label" title="Any hands-off time: dough rise, meat rest, marinate, chill, soak, ferment. Rolls into the auto-calculated Total below.">Rest (min)</span>
+              <span class="field-label" title={$_('recipe_editor_ext.any_hands_off_time_dough')}>{$_('editor.rest_min')}</span>
               <input class="input num" type="number" min="0" bind:value={restMinutes} />
             </label>
             <label class="field flex">
-              <span class="field-label" title="Auto-calculated from prep + cook + rest unless you set a value here. Use it to include time the three component fields don't cover.">Total (min)</span>
+              <span class="field-label" title={$_('recipe_editor_ext.auto_calculated_prep_cook_rest')}>{$_('editor.total_min')}</span>
               <input class="input num" type="number" min="0"
-                placeholder={totalAutoCalc > 0 ? `auto: ${totalAutoCalc}` : 'auto'}
+                placeholder={totalAutoCalc > 0 ? `auto: ${totalAutoCalc}` : $_('recipe_editor_ext.auto')}
                 bind:value={totalMinutes} />
             </label>
             <label class="field flex">
@@ -1075,10 +1076,10 @@
                       class="input ing-group-name"
                       type="text"
                       bind:value={group.name}
-                      placeholder="Section name (e.g. Sauce, Dough)"
+                      placeholder={$_('recipe_editor_ext.section_name_e_g_sauce')}
                     />
                     <button class="btn-icon small" on:click={() => removeGroup(gi)}
-                      aria-label="Remove section" title="Remove section">
+                      aria-label={$_('recipe_editor_ext.remove_section')} title={$_('recipe_editor_ext.remove_section')}>
                       <span class="material-symbols-rounded">delete_sweep</span>
                     </button>
                   </div>
@@ -1097,8 +1098,8 @@
                       data-no-pull-sync
                       on:dragstart={(e) => _onDragStart(gi, ii, e)}
                       on:dragend={_onDragEnd}
-                      aria-label="Drag to reorder"
-                      title="Drag to reorder">
+                      aria-label={$_('shopping_ext.drag_reorder')}
+                      title={$_('shopping_ext.drag_reorder')}>
                       <span class="material-symbols-rounded">drag_indicator</span>
                     </button>
                     <input class="input ing-qty"  type="text" bind:value={ing.qty}  placeholder="1"
@@ -1106,7 +1107,7 @@
                     <UnitPicker bind:value={ing.unit} placeholder="unit"
                       on:change={() => ing.qty = _normaliseQtyForUnit(ing.qty, ing.unit)} />
                     <div class="ing-name-wrap">
-                      <IngredientNameField bind:value={ing.name} suggestions={pantryNames} placeholder="flour" />
+                      <IngredientNameField bind:value={ing.name} suggestions={pantryNames} placeholder={$_('recipe_editor_ext.flour')} />
                       <!-- Mobile state indicators: signal linked-pantry
                            and has-note state on the primary row so the
                            user sees what's stashed behind the kebab
@@ -1114,42 +1115,42 @@
                            kebab is the tap target. -->
                       <span class="ing-indicators">
                         {#if ing.pantry_item_id}
-                          <span class="ing-ind linked" title={pantryNamesById.get(ing.pantry_item_id) ? `Linked to ${pantryNamesById.get(ing.pantry_item_id)}` : 'Linked to Pantry'}>
+                          <span class="ing-ind linked" title={pantryNamesById.get(ing.pantry_item_id) ? `Linked to ${pantryNamesById.get(ing.pantry_item_id)}` : $_('recipe_editor_ext.linked_pantry')}>
                             <span class="material-symbols-rounded">kitchen</span>
                           </span>
                         {/if}
                         {#if ing.note && ing.note.trim()}
-                          <span class="ing-ind note" title="Has a note">
+                          <span class="ing-ind note" title={$_('recipe_editor_ext.has_note')}>
                             <span class="material-symbols-rounded">edit_note</span>
                           </span>
                         {/if}
                       </span>
                     </div>
-                    <input class="input ing-note" type="text" bind:value={ing.note} placeholder="sifted" />
+                    <input class="input ing-note" type="text" bind:value={ing.note} placeholder={$_('recipe_editor_ext.sifted')} />
                     <button class="btn-icon small pantry-swap-btn desktop-only-btn"
                       class:linked={!!ing.pantry_item_id}
                       on:click={() => ing.pantry_item_id ? unlinkRowAt(gi, ii) : openPantrySwap(gi, ii)}
                       aria-label={ing.pantry_item_id
-                        ? `Linked to ${pantryNamesById.get(ing.pantry_item_id) || 'a Pantry item'} — click to unlink`
-                        : 'Link to a Pantry item'}
+                        ? $_('recipe_editor_ext.linked_to_click_unlink', { values: { v0: pantryNamesById.get(ing.pantry_item_id) || $_('recipe_editor_ext.a_pantry_item') } })
+                        : $_('recipe_editor_ext.link_pantry_item')}
                       title={ing.pantry_item_id
                         ? (pantryNamesById.get(ing.pantry_item_id)
                             ? `Linked to ${pantryNamesById.get(ing.pantry_item_id)} — click to unlink`
                             : 'Linked to a Pantry item — click to unlink')
-                        : 'Link to a Pantry item'}>
+                        : $_('recipe_editor_ext.link_pantry_item')}>
                       <span class="material-symbols-rounded">kitchen</span>
                     </button>
                     <button class="btn-icon small desktop-only-btn" on:click={() => toggleSectionAt(gi, ii)}
-                      aria-label="Start a section here" title="Start a new section at this row">
+                      aria-label={$_('recipe_editor_ext.start_section_here')} title={$_('recipe_editor_ext.start_new_section_row')}>
                       <span class="material-symbols-rounded">subdirectory_arrow_right</span>
                     </button>
-                    <button class="btn-icon small desktop-only-btn" on:click={() => removeIngredient(gi, ii)} aria-label="Remove" title="Remove">
+                    <button class="btn-icon small desktop-only-btn" on:click={() => removeIngredient(gi, ii)} aria-label={$_('shopping_ext.remove')} title={$_('shopping_ext.remove')}>
                       <span class="material-symbols-rounded">delete</span>
                     </button>
                     <!-- Kebab lives on mobile only. Rolls up the three
                          actions above + note editing into one tap. -->
                     <button class="btn-icon small ing-kebab" on:click={() => openIngredientMenu(gi, ii)}
-                      aria-label="Ingredient actions" title="Actions">
+                      aria-label={$_('recipe_editor_ext.ingredient_actions')} title={$_('recipe_editor_ext.actions')}>
                       <span class="material-symbols-rounded">more_vert</span>
                     </button>
                   </div>
@@ -1162,7 +1163,7 @@
                     <div class="ing-note-row">
                       <input class="input ing-note-mobile" type="text"
                         bind:value={ing.note}
-                        placeholder="Note (e.g. sifted, room-temp)"
+                        placeholder={$_('recipe_editor_ext.note_e_g_sifted_room')}
                         autofocus={notesExpanded.has(_ingKey(gi, ii)) && !(ing.note && ing.note.trim())} />
                     </div>
                   {/if}
@@ -1177,10 +1178,10 @@
                  add buttons would be redundant. -->
             <div class="ing-add-row">
               <button class="btn btn-secondary add-btn" on:click={() => addIngredient(ingredientGroups.length - 1)}>
-                <span class="material-symbols-rounded">add</span> Add Ingredient
+                <span class="material-symbols-rounded">add</span> {$_('editor.add_ingredient')}
               </button>
               <button class="btn btn-secondary add-btn pantry-add-btn" on:click={() => openPantryPicker(ingredientGroups.length - 1)}>
-                <span class="material-symbols-rounded">kitchen</span> Add from Pantry
+                <span class="material-symbols-rounded">kitchen</span> {$_('recipe_editor_ext.add_pantry')}
               </button>
             </div>
           </section>
@@ -1201,8 +1202,8 @@
                   on:dragstart={(e) => _onStepDragStart(i, e)}
                   on:dragend={_onStepDragEnd}
                   type="button"
-                  aria-label="Drag to reorder"
-                  title="Drag to reorder">
+                  aria-label={$i18n_('shopping_ext.drag_reorder')}
+                  title={$i18n_('shopping_ext.drag_reorder')}>
                   <span class="material-symbols-rounded">drag_indicator</span>
                 </button>
                 <span class="step-num">{i + 1}</span>
@@ -1211,7 +1212,7 @@
                     class="input step-title-input"
                     type="text"
                     bind:value={steps[i].title}
-                    placeholder="Optional summary (e.g. Preheat Oven)"
+                    placeholder={$i18n_('recipe_editor_ext.optional_summary_e_g_preheat')}
                   />
                   <div class="step-text-wrap">
                     <MarkdownToolbar bind:textarea={stepTextareas[i]} onChange={(v) => steps[i].text = v} />
@@ -1220,12 +1221,12 @@
                       rows="4"
                       bind:this={stepTextareas[i]}
                       bind:value={steps[i].text}
-                      placeholder="Preheat oven to 350°F…"
+                      placeholder={$i18n_('recipe_editor_ext.preheat_oven_f')}
                     ></textarea>
                   </div>
                   {#if i === 0}
                     <p class="step-hint">
-                      Markdown: <strong>**bold**</strong>, <em>*italic*</em>, <u>__underline__</u>, <code>- bullet</code>, <code>1. number</code>. Time mentions like <em>15 minutes</em> become tappable timers.
+                      {$i18n_('recipe_editor_ext.markdown')} <strong>**bold**</strong>, <em>*italic*</em>, <u>__underline__</u>, <code>- bullet</code>, <code>1. number</code>{$i18n_('recipe_editor_ext.time_mentions_like')} <em>{$i18n_('recipe_editor_ext.minutes')}</em> {$i18n_('recipe_editor_ext.become_tappable_timers')}
                     </p>
                   {/if}
                   <!-- Per-step ingredient links (issue #40). Users tap
@@ -1243,12 +1244,12 @@
                       <button type="button" class="step-links-toggle"
                         on:click={() => toggleStepLinksPanel(i)}
                         aria-expanded={_expanded}
-                        title={_expanded ? 'Hide ingredient links' : 'Link ingredients used in this step'}>
+                        title={_expanded ? $i18n_('recipe_editor_ext.hide_ingredient_links') : $i18n_('recipe_editor_ext.link_ingredients_used_step')}>
                         <span class="material-symbols-rounded">link</span>
                         <span class="step-links-label">
                           {_linked.size > 0
                             ? `${_linked.size} ingredient${_linked.size === 1 ? '' : 's'} linked`
-                            : 'Link ingredients used in this step'}
+                            : $i18n_('recipe_editor_ext.link_ingredients_used_step')}
                         </span>
                         <span class="material-symbols-rounded step-links-chev" class:open={_expanded}>expand_more</span>
                       </button>
@@ -1257,7 +1258,7 @@
                           {#each allIngredientOptions as opt (opt.id)}
                             <button type="button" class="step-link-chip" class:active={_linked.has(opt.id)}
                               on:click={() => toggleStepIngredientRef(i, opt.id)}
-                              title={_linked.has(opt.id) ? 'Unlink from this step' : 'Link to this step'}>
+                              title={_linked.has(opt.id) ? $i18n_('recipe_editor_ext.unlink_step') : $i18n_('recipe_editor_ext.link_step')}>
                               {#if _linked.has(opt.id)}
                                 <span class="material-symbols-rounded">check</span>
                               {/if}
@@ -1278,26 +1279,26 @@
                     <div class="step-photo-mounted">
                       <img class="step-photo-thumb" src={resolveAssetUrl(steps[i].imgUrl)} alt="" />
                       <button class="btn btn-secondary tiny" on:click={() => steps[i].imgUrl = ''}
-                        type="button" aria-label="Remove step photo" title="Remove">
+                        type="button" aria-label={$i18n_('recipe_editor_ext.remove_step_photo')} title={$i18n_('shopping_ext.remove')}>
                         <span class="material-symbols-rounded">close</span>
-                        Remove
+                        {$i18n_('shopping_ext.remove')}
                       </button>
                     </div>
                   {/if}
                 </div>
                 <div class="step-actions">
                   <button class="btn-icon small" on:click={() => openStepPhotoSheet(i)}
-                    aria-label="Add a step photo" title={steps[i].imgUrl ? 'Replace step photo' : 'Add a step photo'}>
+                    aria-label={$i18n_('recipe_editor_ct.add_step_photo_ph')} title={steps[i].imgUrl ? $i18n_('recipe_editor_ext.replace_step_photo') : $i18n_('recipe_editor_ct.add_step_photo_ph')}>
                     <span class="material-symbols-rounded">add_a_photo</span>
                   </button>
-                  <button class="btn-icon small" on:click={() => removeStep(i)} aria-label="Remove">
+                  <button class="btn-icon small" on:click={() => removeStep(i)} aria-label={$i18n_('shopping_ext.remove')}>
                     <span class="material-symbols-rounded">delete</span>
                   </button>
                 </div>
               </div>
             {/each}
             <button class="btn btn-secondary add-btn" on:click={addStep}>
-              <span class="material-symbols-rounded">add</span> Add Step
+              <span class="material-symbols-rounded">add</span> {$_('editor.add_step')}
             </button>
           </section>
           </div><!-- /.editor-grid -->
@@ -1310,9 +1311,9 @@
               mode="single"
               value={categoryName}
               options={categories.map(c => ({ name: c.name, color: c.color }))}
-              placeholder="Pick or create a category…"
+              placeholder={$_('pantry_editor_ext.pick_create_category')}
               creatable={true}
-              createLabel="Create category"
+              createLabel={$_('pantry_editor_ext.create_category')}
               on:select={onCategorySelect}
               on:create={openNewCategoryDialog}
               on:change={(e) => { if (!e.detail) onCategoryClear(); }}
@@ -1326,11 +1327,11 @@
               mode="chips"
               bind:value={tags}
               options={tagOptions}
-              placeholder={tags.length ? '' : 'dessert, baking, freezer-friendly…'}
+              placeholder={tags.length ? '' : $_('recipe_editor_ext.dessert_baking_freezer_friendly')}
               creatable={true}
-              createLabel="Create tag"
+              createLabel={$_('recipe_editor_ext.create_tag')}
             />
-            <span class="field-hint">Type to filter existing tags or create a new one.</span>
+            <span class="field-hint">{$_('recipe_editor_ext.type_filter_existing_tags_create')}</span>
           </div>
 
           <div class="field">
@@ -1339,11 +1340,11 @@
               mode="chips"
               bind:value={tools}
               options={toolOptions}
-              placeholder={tools.length ? '' : 'spatula, parchment paper, sheet tray, dutch oven…'}
+              placeholder={tools.length ? '' : $_('recipe_editor_ext.spatula_parchment_paper_sheet_tray')}
               creatable={true}
-              createLabel="Add gear"
+              createLabel={$_('recipe_editor_ext.add_gear')}
             />
-            <span class="field-hint">Tools, pans, parchment, anything you'd reach for. Type to filter or create new.</span>
+            <span class="field-hint">{$_('recipe_editor_ext.tools_pans_parchment_anything_you')}</span>
           </div>
 
           <!-- Nutrition (per serving) — collapsible. Renders inputs for the
@@ -1357,12 +1358,12 @@
             </button>
             {#if nutritionOpen}
               <p class="field-hint" style="margin: 4px 0 8px;">
-                Customize which nutrients appear here in Settings &rarr; Nutrition.
+                {$_('recipe_editor_ext.customize_which_nutrients_appear_here')}
               </p>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px">
                 <button type="button" class="btn btn-secondary" style="height:34px;font-size:12px" on:click={autoCalcNutrition}>
                   <span class="material-symbols-rounded" style="font-size:16px">auto_fix_high</span>
-                  Auto-calc from pantry
+                  {$_('recipe_editor_ext.auto_calc_pantry')}
                 </button>
                 {#if autoCalcStatus}
                   <span class="field-hint" style="font-size:11px">{autoCalcStatus}</span>
@@ -1407,25 +1408,25 @@
               <button class="vid-btn" type="button"
                 on:click={() => _videoCameraInput?.click()}
                 disabled={videoUploading}
-                title="Record with your camera">
+                title={$_('recipe_editor_ext.record_camera')}>
                 <span class="material-symbols-rounded">videocam</span>
                 <span>{$_('recipe_editor_ct.record')}</span>
               </button>
               <button class="vid-btn" type="button"
                 on:click={() => _videoFileInput?.click()}
                 disabled={videoUploading}
-                title="Upload a video file">
+                title={$_('recipe_editor_ext.upload_video_file')}>
                 <span class="material-symbols-rounded">upload</span>
                 <span>{$_('recipe_editor_ct.upload')}</span>
               </button>
               <div class="vid-url-wrap">
                 <span class="material-symbols-rounded">link</span>
                 <input class="input vid-url" type="url" bind:value={videoUrl}
-                  placeholder="Paste YouTube / Vimeo / video URL" />
+                  placeholder={$_('recipe_editor_ext.paste_youtube_vimeo_video_url')} />
               </div>
             </div>
             {#if videoUploading}
-              <p class="video-hint upload">Uploading video…</p>
+              <p class="video-hint upload">{$_('recipe_editor_ext.uploading_video')}</p>
             {:else if videoUrl}
               <div class="video-preview">
                 {#if videoUrl.startsWith('/uploads/') || videoUrl.startsWith('uploads/')}
@@ -1440,7 +1441,7 @@
                   <span class="video-hint">{$_('recipe_editor_ct.external_url')}</span>
                 {/if}
                 <button class="btn-icon small" type="button" on:click={clearVideo}
-                  aria-label="Clear video" title="Clear video">
+                  aria-label={$_('recipe_editor_ext.clear_video')} title={$_('recipe_editor_ext.clear_video')}>
                   <span class="material-symbols-rounded">close</span>
                 </button>
               </div>
@@ -1449,7 +1450,7 @@
 
           <div class="field">
             <span class="field-label">{$_('recipe.notes')}</span>
-            <RichTextEditor bind:value={notes} placeholder="Tweaks, observations, who liked it…" rows={4} />
+            <RichTextEditor bind:value={notes} placeholder={$_('recipe_editor_ext.tweaks_observations_who_liked')} rows={4} />
           </div>
 
         </div>
@@ -1465,17 +1466,17 @@
 {#if pantryPickerOpen}
   <div class="cat-modal-backdrop" on:click={closePantryPicker} use:closeOnBack={closePantryPicker}>
     <div class="cat-modal pantry-picker-modal" on:click|stopPropagation>
-      <h3 class="cat-modal-title">{pantryPickerMode === 'swap' ? 'Link to a Pantry Item' : 'Add from Pantry'}</h3>
+      <h3 class="cat-modal-title">{pantryPickerMode === 'swap' ? $_('recipe_editor_ext.link_pantry_item_2') : $_('recipe_editor_ext.add_pantry')}</h3>
       {#if pantryPickerMode === 'swap'}
-        <p class="pp-hint">Pick a Pantry item to link this ingredient to. Your typed name, quantity, and notes stay the same — the link just attaches the brand, nutrition, and stock data behind the scenes.</p>
+        <p class="pp-hint">{$_('recipe_editor_ext.pick_pantry_item_link_ingredient')}</p>
       {/if}
-      <input class="input" type="search" placeholder="Search pantry…"
+      <input class="input" type="search" placeholder={$_('pantry.search_placeholder')}
         bind:value={pantryPickerQuery} autofocus />
       <div class="pantry-picker-list">
         {#if pantryPickerLoading}
-          <Spinner block label="Loading pantry…" />
+          <Spinner block label={$_('recipe_editor_ext.loading_pantry')} />
         {:else if pantryPickerFiltered.length === 0}
-          <p class="empty">{pantryPickerRows.length === 0 ? 'Your pantry is empty.' : `No pantry items match "${pantryPickerQuery}".`}</p>
+          <p class="empty">{pantryPickerRows.length === 0 ? $_('recipe_editor_ext.pantry_empty') : `No pantry items match "${pantryPickerQuery}".`}</p>
         {:else}
           {#each pantryPickerFiltered as p (p.id)}
             <label class="pp-row" class:on={pantryPickerSelected.has(p.id)}>
@@ -1483,7 +1484,7 @@
                 on:change={() => togglePantrySelected(p.id)} />
               <span class="pp-name">{p.name}</span>
               {#if p.brand}<span class="pp-brand">{p.brand}</span>{/if}
-              {#if !p.in_stock}<span class="pp-out">Out</span>{/if}
+              {#if !p.in_stock}<span class="pp-out">{$_('recipe_editor_ext.out')}</span>{/if}
             </label>
           {/each}
         {/if}
@@ -1492,7 +1493,7 @@
         <button class="btn btn-secondary" on:click={closePantryPicker}>{$_('recipe_editor_ct.cancel')}</button>
         <button class="btn btn-primary" on:click={confirmPantryPicker}
           disabled={pantryPickerSelected.size === 0}>
-          {pantryPickerMode === 'swap' ? 'Link' : `Add ${pantryPickerSelected.size > 0 ? pantryPickerSelected.size : ''}`}
+          {pantryPickerMode === 'swap' ? $_('recipe_editor_ext.link') : `Add ${pantryPickerSelected.size > 0 ? pantryPickerSelected.size : ''}`}
         </button>
       </div>
     </div>
@@ -1518,7 +1519,7 @@
           {/each}
           <button class="swatch none" class:active={!categoryNewColor}
             on:click={() => categoryNewColor = null}
-            title="No color" aria-label="No color" type="button"></button>
+            title={$_('recipe_editor_ext.no_color')} aria-label={$_('recipe_editor_ext.no_color')} type="button"></button>
         </div>
       </label>
       <div class="cat-modal-actions">
@@ -1537,8 +1538,8 @@
   <div class="cat-modal-backdrop" on:click={closeStepPhotoSheet} use:closeOnBack={closeStepPhotoSheet}>
     <div class="cat-modal" on:click|stopPropagation>
       <header class="step-photo-modal-head">
-        <h3 class="cat-modal-title">Step {stepPhotoSheetIdx + 1} Photo</h3>
-        <button class="btn-icon" on:click={closeStepPhotoSheet} aria-label="Close" title="Close">
+        <h3 class="cat-modal-title">{$_('recipe_editor_ext.step_photo', { values: { v0: stepPhotoSheetIdx + 1 } })}</h3>
+        <button class="btn-icon" on:click={closeStepPhotoSheet} aria-label={$_('cook_diary_ext.close')} title={$_('cook_diary_ext.close')}>
           <span class="material-symbols-rounded">close</span>
         </button>
       </header>
@@ -1557,7 +1558,7 @@
      the name field the space it needs to be readable. -->
 <ActionSheet
   bind:open={ingActionOpen}
-  title={ingActionTarget?.name || 'Ingredient'}
+  title={ingActionTarget?.name || $_('recipe_editor_ext.ingredient')}
   actions={ingActions}
   on:select={onIngredientAction}
 />

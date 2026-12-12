@@ -58,13 +58,13 @@
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        showError(data.error || 'Save failed');
+        showError(data.error || $_('pantry_editor.errors.save_failed'));
         await loadSchedule();
         return;
       }
       scheduleCfg = data;
     } catch (e) {
-      showError(e?.message || 'Save failed');
+      showError(e?.message || $_('pantry_editor.errors.save_failed'));
     } finally {
       scheduleBusy = false;
     }
@@ -101,9 +101,9 @@
     const ms = Date.now() - new Date(iso).getTime();
     if (!Number.isFinite(ms) || ms < 0) return null;
     const hours = ms / 3_600_000;
-    if (hours < 1)   return `${Math.max(1, Math.round(ms / 60_000))} Min Ago`;
-    if (hours < 36)  return `${Math.round(hours)} Hr Ago`;
-    return `${Math.round(hours / 24)} Days Ago`;
+    if (hours < 1)   return $_('settings_backup_ext.min_ago', { values: { v0: Math.max(1, Math.round(ms / 60_000)) } });
+    if (hours < 36)  return $_('settings_backup_ext.hr_ago', { values: { v0: Math.round(hours) } });
+    return $_('settings_backup_ext.days_ago', { values: { v0: Math.round(hours / 24) } });
   }
   function _nextDueLabel(cfg) {
     if (!cfg || cfg.schedule === 'off') return null;
@@ -157,12 +157,12 @@
         // table doesn't get misread as "no backups yet."
         if (res.status === 403 || res.status === 401) { fullBackups = []; return; }
         const body = await res.json().catch(() => ({}));
-        showError(body?.error || `Couldn't load backups (${res.status})`);
+        showError(body?.error || $_('settings_backup_ext.couldn_t_load_backups', { values: { v0: res.status } }));
         return;
       }
       fullBackups = await res.json();
     } catch (e) {
-      showError(e?.message || "Couldn't reach the server to load backups");
+      showError(e?.message || $_('settings_backup_ext.couldn_t_reach_server_load'));
     }
   }
   export function loadLocalBackups() { /* parity stub */ }
@@ -174,17 +174,17 @@
 
   async function createFullBackup() {
     fullBackupBusy = true;
-    restoreStatus = { label: 'Creating backup…', percent: 25 };
+    restoreStatus = { label: $_('settings_backup_ext.creating_backup'), percent: 25 };
     try {
       const res = await fetch(apiUrl('/api/full-backup'), {
         method: 'POST', ..._fetchOpts({ 'Content-Type': 'application/json' }),
       });
       if (!res.ok) throw new Error((await res.json()).error || `HTTP ${res.status}`);
       const result = await res.json();
-      showSuccess(`Backup created (${fmtBytes(result.size)})`);
+      showSuccess($_('settings_backup_ext.backup_created', { values: { v0: fmtBytes(result.size) } }));
       await loadFullBackups();
     } catch (e) {
-      showError(e.message || 'Backup failed');
+      showError(e.message || $_('settings_backup_ext.backup_failed'));
     } finally {
       fullBackupBusy = false;
       restoreStatus = null;
@@ -202,8 +202,8 @@
 
   async function deleteFullBackup(filename) {
     const ok = await confirmDialog({
-      title: 'Delete backup?',
-      message: `"${filename}" will be removed from the server. This cannot be undone.`,
+      title: $_('settings_backup_ext.delete_backup_2'),
+      message: $_('settings_backup_ext.removed_server_cannot_undone', { values: { v0: filename } }),
       confirmText: 'Delete', dangerous: true,
     });
     if (!ok) return;
@@ -215,29 +215,29 @@
       showSuccess($_('backup_page.toast.deleted'));
       await loadFullBackups();
     } catch (e) {
-      showError(e.message || 'Delete failed');
+      showError(e.message || $_('cook_diary_ext.delete_failed'));
     }
   }
 
   async function restoreFullBackup(filename) {
     const ok = await confirmDialog({
-      title: 'Restore from this backup?',
-      message: 'All current CookTrace data will be REPLACED. Make sure you have a fresh backup before continuing.',
+      title: $_('settings_backup_ext.restore_backup'),
+      message: $_('settings_backup_ext.all_current_cooktrace_data_replaced'),
       confirmText: 'Restore', dangerous: true,
     });
     if (!ok) return;
     fullBackupBusy = true;
-    restoreStatus = { label: 'Restoring backup…', percent: 50 };
+    restoreStatus = { label: $_('settings_backup_ext.restoring_backup'), percent: 50 };
     try {
       const res = await fetch(apiUrl(`/api/full-backup/${encodeURIComponent(filename)}/restore`), {
         method: 'POST', ..._fetchOpts({ 'Content-Type': 'application/json' }),
       });
       if (!res.ok) throw new Error((await res.json()).error || `HTTP ${res.status}`);
-      restoreStatus = { label: 'Reloading…', percent: 100 };
+      restoreStatus = { label: $_('settings_backup_ext.reloading'), percent: 100 };
       showSuccess($_('backup_page.toast.restored_reloading'));
       setTimeout(() => window.location.reload(), 800);
     } catch (e) {
-      showError(e.message || 'Restore failed');
+      showError(e.message || $_('settings_backup_ext.restore_failed'));
       restoreStatus = null;
       fullBackupBusy = false;
     }
@@ -250,8 +250,8 @@
     const file = e.target.files?.[0];
     if (!file) return;
     const ok = await confirmDialog({
-      title: 'Restore from upload?',
-      message: 'All current CookTrace data will be REPLACED with the contents of the uploaded ZIP.',
+      title: $_('settings_backup_ext.restore_upload'),
+      message: $_('settings_backup_ext.all_current_cooktrace_data_replaced_2'),
       confirmText: 'Restore', dangerous: true,
     });
     if (!ok) {
@@ -259,7 +259,7 @@
       return;
     }
     fullBackupBusy = true;
-    restoreStatus = { label: 'Uploading + restoring…', percent: 50 };
+    restoreStatus = { label: $_('settings_backup_ext.uploading_restoring'), percent: 50 };
     try {
       const form = new FormData();
       form.append('backup', file);
@@ -268,11 +268,11 @@
         method: 'POST', body: form, ...opts,
       });
       if (!res.ok) throw new Error((await res.json()).error || `HTTP ${res.status}`);
-      restoreStatus = { label: 'Reloading…', percent: 100 };
+      restoreStatus = { label: $_('settings_backup_ext.reloading'), percent: 100 };
       showSuccess($_('backup_page.toast.restored_reloading'));
       setTimeout(() => window.location.reload(), 800);
     } catch (e) {
-      showError(e.message || 'Restore failed');
+      showError(e.message || $_('settings_backup_ext.restore_failed'));
       restoreStatus = null;
       fullBackupBusy = false;
       if (uploadInput) uploadInput.value = '';
@@ -324,8 +324,8 @@
 
   async function _confirmClearAllData() {
     const ok = await confirmDialog({
-      title: 'Clear all data?',
-      message: 'This will permanently delete all recipes, pantry items, cook diary entries, and shopping lists. Settings and credentials are kept. This cannot be undone.',
+      title: $_('settings_backup_ext.clear_all_data'),
+      message: $_('settings_backup_ext.permanently_delete_all_recipes_pantry'),
       confirmText: 'Delete All Data',
       dangerous: true,
     });
@@ -333,8 +333,8 @@
   }
   async function _confirmClearAllSettings() {
     const ok = await confirmDialog({
-      title: 'Clear all settings?',
-      message: 'This will reset all preferences, credentials, and API keys to defaults. Recipes, pantry, and other data are kept. This cannot be undone.',
+      title: $_('settings_backup_ext.clear_all_settings'),
+      message: $_('settings_backup_ext.reset_all_preferences_credentials_api'),
       confirmText: 'Clear All Settings',
       dangerous: true,
     });
@@ -374,7 +374,7 @@
           });
           await Filesystem.writeFile({ path: `exports/${fileName}`, data: b64, directory: Directory.Cache, recursive: true });
           const { uri } = await Filesystem.getUri({ path: `exports/${fileName}`, directory: Directory.Cache });
-          await Share.share({ title: 'CookTrace Backup', url: uri, dialogTitle: 'Save backup' });
+          await Share.share({ title: $_('settings_backup_ext.cooktrace_backup'), url: uri, dialogTitle: 'Save backup' });
           showSuccess($_('backup_page.toast.exported'));
           return;
         } catch (e) {
@@ -391,7 +391,7 @@
       URL.revokeObjectURL(url);
       showSuccess($_('backup_page.toast.exported'));
     } catch (e) {
-      showError(e.message || 'Export failed');
+      showError(e.message || $_('settings_backup_ext.export_failed'));
     }
   }
   function importBackup() {
@@ -411,7 +411,7 @@
       const res = await shareBlob(blob, fileName, 'CookTrace Backup');
       if (res.downloaded) showSuccess($_('backup_page.toast.backup_saved'));
     } catch (e) {
-      showError(e.message || 'Backup failed');
+      showError(e.message || $_('settings_backup_ext.backup_failed'));
     } finally {
       localBackupBusy = false;
     }
@@ -429,7 +429,7 @@
       showSuccess($_('backup_page.toast.restored_reloading'));
       setTimeout(() => window.location.reload(), 400);
     } catch (e) {
-      showError(e.message || 'Restore failed');
+      showError(e.message || $_('settings_backup_ext.restore_failed'));
     }
   }
 
@@ -459,7 +459,7 @@
       }
       showSuccess($_('backup_page.toast.imported'));
     } catch (e) {
-      showError(e.message || 'Import failed');
+      showError(e.message || $_('recipes_ext.import_failed'));
     }
   }
 </script>
@@ -471,7 +471,7 @@
     <div class="card settings-card">
       <div style="padding:12px 16px 4px">
         <p class="setting-desc" style="margin:0 0 12px">
-          A complete snapshot of everything: recipes, pantry, cook diary, shopping list, settings, and uploaded images. Saved on the server and available to download or restore at any time.
+          {$_('settings_backup_ext.complete_snapshot_everything_recipes_pantry')}
         </p>
 
         <!-- Auto Backup — admin schedules nightly / weekly / monthly
@@ -492,7 +492,7 @@
                   bind:value={scheduleCfg.schedule}
                   disabled={scheduleCfg.envLocked || scheduleBusy}
                   on:change={() => saveSchedule({ schedule: scheduleCfg.schedule })}>
-                  <option value="off">Off</option>
+                  <option value="off">{$_('settings_appearance_ext.off')}</option>
                   <option value="daily">{$_('backup_page.daily')}</option>
                   <option value="weekly">{$_('backup_page.weekly')}</option>
                   <option value="monthly">{$_('backup_page.monthly')}</option>
@@ -519,24 +519,24 @@
                 {#if scheduleCfg.lastAutoError}
                   <div class="auto-bk-status-row error">
                     <span class="material-symbols-rounded" style="font-size:16px">error</span>
-                    <span>Last auto-backup failed: {scheduleCfg.lastAutoError}</span>
+                    <span>{$_('settings_backup_ext.last_auto_backup_failed', { values: { v0: scheduleCfg.lastAutoError } })}</span>
                   </div>
                 {/if}
                 {#if scheduleCfg.lastAutoRun}
                   <div class="auto-bk-status-row">
                     <span class="material-symbols-rounded" style="font-size:16px">check_circle</span>
-                    <span>Last auto-backup: {_formatRelative(scheduleCfg.lastAutoRun)}</span>
+                    <span>{$_('settings_backup_ext.last_auto_backup', { values: { v0: _formatRelative(scheduleCfg.lastAutoRun) } })}</span>
                   </div>
                 {/if}
                 {#if _nextDueLabel(scheduleCfg)}
                   <div class="auto-bk-status-row">
                     <span class="material-symbols-rounded" style="font-size:16px">schedule</span>
-                    <span>Next: {_nextDueLabel(scheduleCfg)}</span>
+                    <span>{$_('settings_backup_ext.next', { values: { v0: _nextDueLabel(scheduleCfg) } })}</span>
                   </div>
                 {/if}
                 {#if scheduleCfg.retention}
                   <div class="auto-bk-status-row subtle">
-                    Keeps the {scheduleCfg.retention} newest backup{scheduleCfg.retention === 1 ? '' : 's'}; older archives prune automatically after each run.
+                    {$_('settings_backup_ext.keeps_newest_other_older_archives', { values: { v0: scheduleCfg.retention } })}
                   </div>
                 {/if}
               </div>
@@ -549,14 +549,14 @@
           <button class="btn btn-primary" style="height:36px;font-size:13px"
             on:click={createFullBackup} disabled={fullBackupBusy}>
             {#if fullBackupBusy}
-              <span class="material-symbols-rounded spin" style="font-size:16px">autorenew</span> Working…
+              <span class="material-symbols-rounded spin" style="font-size:16px">autorenew</span> {$_('bulk_file_import_dialog_ext.working')}
             {:else}
-              <span class="material-symbols-rounded" style="font-size:16px">add_circle</span> Create Backup
+              <span class="material-symbols-rounded" style="font-size:16px">add_circle</span> {$_('settings_backup_ext.create_backup')}
             {/if}
           </button>
           <button class="btn btn-secondary" style="height:36px;font-size:13px"
             on:click={pickUploadRestore} disabled={fullBackupBusy}>
-            <span class="material-symbols-rounded" style="font-size:16px">upload</span> Upload &amp; Restore
+            <span class="material-symbols-rounded" style="font-size:16px">upload</span> {$_('settings_backup_ext.upload_restore')}
           </button>
         </div>
         {#if restoreStatus}
@@ -590,14 +590,14 @@
             <span class="backup-col-size">{fmtBytes(bk.size)}</span>
             <div class="backup-actions">
               <button class="btn btn-secondary backup-action-btn" on:click={() => downloadFullBackup(bk.filename)}>
-                <span class="material-symbols-rounded" style="font-size:15px">download</span> Download
+                <span class="material-symbols-rounded" style="font-size:15px">download</span> {$_('settings_backup_ext.download')}
               </button>
               <button class="btn btn-secondary backup-action-btn"
                 on:click={() => restoreFullBackup(bk.filename)} disabled={fullBackupBusy}>
-                <span class="material-symbols-rounded" style="font-size:15px">restore</span> Restore
+                <span class="material-symbols-rounded" style="font-size:15px">restore</span> {$_('settings_backup_ext.restore')}
               </button>
               <button class="btn-icon" style="color:var(--danger);padding:0 4px"
-                on:click={() => deleteFullBackup(bk.filename)} title="Delete backup" aria-label="Delete backup">
+                on:click={() => deleteFullBackup(bk.filename)} title={$_('settings_backup_ext.delete_backup')} aria-label={$_('settings_backup_ext.delete_backup')}>
                 <span class="material-symbols-rounded" style="font-size:20px">delete</span>
               </button>
             </div>
@@ -606,7 +606,7 @@
       {:else}
         <div class="setting-divider"></div>
         <p style="padding:12px 16px;font-size:13px;color:var(--text-3);margin:0">
-          No backups yet — click Create Backup to get started.
+          {$_('settings_backup_ext.no_backups_yet_click_create')}
         </p>
       {/if}
     </div>
@@ -618,7 +618,7 @@
        + every image file zipped into one archive, shared via the
        Android share sheet. -->
   {#if isNative && !serverEnabled}
-    <p class="sub-label">Full Backup (Local)</p>
+    <p class="sub-label">{$_('settings_backup_ext.full_backup_local')}</p>
     <div class="card settings-card">
       <!-- Auto Backup (local mode). JS-side tick fires while the app is
            open; saves to Documents/cooktrace-backups/. Retention only
@@ -636,7 +636,7 @@
               <select class="select sel-sm"
                 value={localScheduleCfg.schedule}
                 on:change={(e) => saveLocalSchedule({ schedule: e.target.value })}>
-                <option value="off">Off</option>
+                <option value="off">{$_('settings_appearance_ext.off')}</option>
                 <option value="daily">{$_('backup_page.daily')}</option>
                 <option value="weekly">{$_('backup_page.weekly')}</option>
                 <option value="monthly">{$_('backup_page.monthly')}</option>
@@ -661,23 +661,23 @@
               {#if localScheduleCfg.lastAutoError}
                 <div class="auto-bk-status-row error">
                   <span class="material-symbols-rounded" style="font-size:16px">error</span>
-                  <span>Last auto-backup failed: {localScheduleCfg.lastAutoError}</span>
+                  <span>{$_('settings_backup_ext.last_auto_backup_failed', { values: { v0: localScheduleCfg.lastAutoError } })}</span>
                 </div>
               {/if}
               {#if localScheduleCfg.lastAutoRun}
                 <div class="auto-bk-status-row">
                   <span class="material-symbols-rounded" style="font-size:16px">check_circle</span>
-                  <span>Last auto-backup: {_formatRelative(localScheduleCfg.lastAutoRun)}</span>
+                  <span>{$_('settings_backup_ext.last_auto_backup', { values: { v0: _formatRelative(localScheduleCfg.lastAutoRun) } })}</span>
                 </div>
               {/if}
               {#if _nextDueLabel(localScheduleCfg)}
                 <div class="auto-bk-status-row">
                   <span class="material-symbols-rounded" style="font-size:16px">schedule</span>
-                  <span>Next: {_nextDueLabel(localScheduleCfg)} (fires when app is open)</span>
+                  <span>{$_('settings_backup_ext.next_fires_app_open', { values: { v0: _nextDueLabel(localScheduleCfg) } })}</span>
                 </div>
               {/if}
               <div class="auto-bk-status-row subtle">
-                Keeps the {localScheduleCfg.retention} newest auto-backup{localScheduleCfg.retention === 1 ? '' : 's'}; manual exports are never pruned.
+                {$_('settings_backup_ext.keeps_newest_auto_other_manual', { values: { v0: localScheduleCfg.retention } })}
               </div>
             </div>
           {/if}
@@ -687,8 +687,8 @@
       <button class="setting-row setting-action" on:click={exportLocalZipBackup} disabled={localBackupBusy}>
         <span class="material-symbols-rounded si" style="color:var(--accent)">{localBackupBusy ? 'progress_activity' : 'archive'}</span>
         <div>
-          <span class="setting-label">{localBackupBusy ? 'Preparing…' : 'Export Backup ZIP'}</span>
-          <div class="setting-desc">A single .zip file with every recipe, pantry item, diary entry, shopping list row, settings, and every uploaded image. Saved via the Android share sheet — pick Drive, Files, email, etc.</div>
+          <span class="setting-label">{localBackupBusy ? $_('settings_backup_ext.preparing') : $_('settings_backup_ext.export_backup_zip')}</span>
+          <div class="setting-desc">{$_('settings_backup_ext.single_zip_file_every_recipe')}</div>
         </div>
         <span class="material-symbols-rounded text-3" style="font-size:18px;flex-shrink:0">chevron_right</span>
       </button>
@@ -697,7 +697,7 @@
         <span class="material-symbols-rounded si" style="color:var(--accent)">unarchive</span>
         <div>
           <span class="setting-label">{$_('backup_page.restore_from_zip')}</span>
-          <div class="setting-desc">Restores from a previously exported .zip. Replaces every table with the snapshot's data and re-writes images to the app's storage.</div>
+          <div class="setting-desc">{$_('settings_backup_ext.restores_previously_exported_zip_replaces')}</div>
         </div>
         <span class="material-symbols-rounded text-3" style="font-size:18px;flex-shrink:0">chevron_right</span>
       </button>
@@ -712,7 +712,7 @@
       <span class="material-symbols-rounded si" style="color:var(--accent)">download</span>
       <div>
         <span class="setting-label">{$_('backup_page.export_json')}</span>
-        <div class="setting-desc">Lighter format — JSON only, no images. Useful for sharing data between accounts or quick text-based exports.</div>
+        <div class="setting-desc">{$_('settings_backup_ext.lighter_format_json_only_no')}</div>
       </div>
       <span class="material-symbols-rounded text-3" style="font-size:18px;flex-shrink:0">chevron_right</span>
     </button>
@@ -721,7 +721,7 @@
       <span class="material-symbols-rounded si" style="color:var(--accent)">upload</span>
       <div>
         <span class="setting-label">{$_('backup_page.import_json')}</span>
-        <div class="setting-desc">Restores from a previously exported JSON file. Merges with existing data — does not erase what's already here.</div>
+        <div class="setting-desc">{$_('settings_backup_ext.restores_previously_exported_json_file')}</div>
       </div>
       <span class="material-symbols-rounded text-3" style="font-size:18px;flex-shrink:0">chevron_right</span>
     </button>
@@ -735,7 +735,7 @@
       <span class="material-symbols-rounded si" style="color:var(--danger);background:color-mix(in srgb,var(--danger) 14%,transparent)">delete_forever</span>
       <div>
         <span class="setting-label" style="color:var(--danger)">{$_('backup_page.clear_all_data')}</span>
-        <div class="setting-desc">Permanently deletes all recipes, pantry items, cook diary entries, and shopping lists. Settings and credentials are kept.</div>
+        <div class="setting-desc">{$_('settings_backup_ext.permanently_deletes_all_recipes_pantry')}</div>
       </div>
       <span class="material-symbols-rounded" style="font-size:18px;color:var(--danger);flex-shrink:0">chevron_right</span>
     </button>
@@ -744,7 +744,7 @@
       <span class="material-symbols-rounded si" style="color:var(--danger);background:color-mix(in srgb,var(--danger) 14%,transparent)">manage_history</span>
       <div>
         <span class="setting-label" style="color:var(--danger)">{$_('backup_page.clear_all_settings')}</span>
-        <div class="setting-desc">Resets all preferences, credentials, and API keys to defaults. Recipes, pantry, and other data are kept.</div>
+        <div class="setting-desc">{$_('settings_backup_ext.resets_all_preferences_credentials_api')}</div>
       </div>
       <span class="material-symbols-rounded" style="font-size:18px;color:var(--danger);flex-shrink:0">chevron_right</span>
     </button>

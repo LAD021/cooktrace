@@ -421,7 +421,7 @@
       <!-- Header -->
       <div class="scanner-header">
         <span class="scanner-title">{$_('barcode_scanner.title')}</span>
-        <button class="btn-icon" on:click={close} aria-label="Close" title="Close scanner">
+        <button class="btn-icon" on:click={close} aria-label={$_('cook_diary_ext.close')} title={$_('barcode_scanner_ext.close_scanner')}>
           <span class="material-symbols-rounded">close</span>
         </button>
       </div>
@@ -440,7 +440,7 @@
           <label class="sc-label">{$_('barcode_scanner.camera')}</label>
           <select class="sc-select" bind:value={selectedCamId} on:change={onCamChange}>
             {#if cameras.length === 0}
-              <option>Loading…</option>
+              <option>{$_('pantry_editor_ext.loading')}</option>
             {:else}
               {#each cameras as cam}
                 <option value={cam.deviceId}>{cam.label}</option>
@@ -476,12 +476,12 @@
       <div class="scanner-actions">
         <button class="sc-btn" on:click={refresh}>
           <span class="material-symbols-rounded">refresh</span>
-          Refresh
+          {$_('barcode_scanner_ext.refresh')}
         </button>
         {#if torchVisible}
           <button class="sc-btn" class:sc-btn-torch={torchOn} on:click={toggleTorch}>
             <span class="material-symbols-rounded">{torchOn ? 'flash_on' : 'flash_off'}</span>
-            {torchOn ? 'Flash On' : 'Flash Off'}
+            {torchOn ? $_('barcode_scanner_ext.flash') : $_('barcode_scanner_ext.flash_off')}
           </button>
         {/if}
       </div>
@@ -491,7 +491,7 @@
         <input
           class="input"
           type="text"
-          placeholder="Or type barcode manually…"
+          placeholder={$_('barcode_scanner_ext.type_barcode_manually')}
           bind:value={manualCode}
           on:keydown={e => e.key === 'Enter' && doManual()}
         />

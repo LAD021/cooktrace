@@ -44,13 +44,14 @@
   import { portal } from '../../lib/portal.js';
 
   import { foldText } from '../../lib/search-text.js';
+  import { _ } from 'svelte-i18n';
 
   export let mode = 'single';
   export let value = mode === 'chips' ? [] : '';
   export let options = [];
-  export let placeholder = 'Type to search…';
+  export let placeholder = $_('combobox_ext.type_search');
   export let creatable = true;
-  export let createLabel = 'Create';
+  export let createLabel = $_('combobox_ext.create');
   export let maxResults = Infinity;
   export let disabled = false;
 

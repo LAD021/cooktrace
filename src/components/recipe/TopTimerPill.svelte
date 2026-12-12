@@ -155,7 +155,7 @@
         {#if t.done}
           <button type="button" class="ring-wrap no-drag ring-tap"
                   on:click|stopPropagation={() => dismissTimer(t.id)}
-                  aria-label="Dismiss timer">
+                  aria-label={$_('cook_timer_rail_ext.dismiss_timer')}>
             <svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
               <circle class="ring-track" cx="18" cy="18" r="15.5"/>
               <circle class="ring-arc"   cx="18" cy="18" r="15.5"
@@ -182,13 +182,13 @@
           class="pill-text drag-handle"
           class:linked={Number.isFinite(t.stepIndex)}
           on:click={() => jumpToStep(t.stepIndex)}
-          title={Number.isFinite(t.stepIndex) ? 'Jump to this step' : t.label}>
+          title={Number.isFinite(t.stepIndex) ? $_('top_timer_pill_ext.jump_step') : t.label}>
           {#if t.recipeName}
             <span class="pill-recipe">{t.recipeName}</span>
           {/if}
           <span class="pill-step-row">
             {#if Number.isFinite(t.stepIndex)}
-              <span class="pill-step-badge">Step {t.stepIndex + 1}</span>
+              <span class="pill-step-badge">{$_('top_timer_pill_ext.step', { values: { v0: t.stepIndex + 1 } })}</span>
             {/if}
             <span class="pill-step">{t.label}</span>
           </span>
@@ -196,11 +196,11 @@
 
         <div class="pill-actions no-drag">
           <button class="t-btn" on:click|stopPropagation={() => addOneMinute(t.id)}
-            title={t.done ? 'Snooze 1 min' : 'Add 1 min'}>
+            title={t.done ? $_('cook_timer_rail_ext.snooze_min') : $_('top_timer_pill_ext.add_min')}>
             +1
           </button>
           <button class="t-btn close" on:click|stopPropagation={() => dismissTimer(t.id)}
-            aria-label="Dismiss timer" title="Dismiss">
+            aria-label={$_('cook_timer_rail_ext.dismiss_timer')} title={$_('pantry_ext.dismiss')}>
             <span class="material-symbols-rounded">close</span>
           </button>
         </div>

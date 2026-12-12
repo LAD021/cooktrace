@@ -127,11 +127,11 @@ const _CtApiHttp = {
         // Translate common proxy + server statuses into actionable messages.
         let msg = body?.error;
         if (!msg) {
-          if (xhr.status === 413) msg = 'File too large for the server. The default cap is 512 MB; bump IMPORT_ZIP_MAX_MB or check your reverse-proxy body limits (Nginx client_max_body_size, Cloudflare upload cap, etc.).';
-          else if (xhr.status === 502) msg = 'Server returned 502 Bad Gateway. Likely the upstream timed out reading the upload; try a smaller archive or raise proxy timeouts.';
-          else if (xhr.status === 504) msg = 'Server returned 504 Gateway Timeout. The proxy gave up waiting for the upload to finish; try a smaller archive or raise proxy timeouts.';
-          else if (xhr.status === 0)  msg = 'Connection closed by the network. Likely a proxy / CDN / firewall issue.';
-          else msg = `API error ${xhr.status}`;
+          if (xhr.status === 413) msg = i18nText('api_ext.file_too_large_server_default');
+          else if (xhr.status === 502) msg = i18nText('api_ext.server_returned_bad_gateway_likely');
+          else if (xhr.status === 504) msg = i18nText('api_ext.server_returned_gateway_timeout_proxy');
+          else if (xhr.status === 0)  msg = i18nText('api_ext.connection_closed_network_likely_proxy');
+          else msg = i18nText('api_ext.api_error', { values: { v0: xhr.status } });
         }
         reject(new Error(msg));
       };
@@ -437,6 +437,7 @@ const _CtApiHttp = {
 import { CtApiNative } from './api-native.js';
 import { CtApiCached } from './api-cached.js';
 import { createOfflineApi } from './offline-api.js';
+import { i18nText } from './i18n-text.js';
 
 // The web app is the HTTP API with a copy of what it has read and a queue of
 // what it has changed behind it, so a kitchen or a shop with no signal does

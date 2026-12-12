@@ -18,7 +18,7 @@
   import Sheet from './Sheet.svelte';
 
   export let value = '';
-  export let placeholder = 'Pick an icon';
+  export let placeholder = $_('icon_picker_ext.pick_icon_2');
 
   const dispatch = createEventDispatcher();
 
@@ -138,12 +138,12 @@
 </button>
 
 {#if open}
-  <Sheet bind:open title="Pick an Icon">
+  <Sheet bind:open title={$_('icon_picker_ext.pick_icon')}>
     <div class="picker-body">
-      <input class="input" type="search" placeholder="Search icons…" bind:value={query} autofocus />
+      <input class="input" type="search" placeholder={$_('icon_picker_ext.search_icons')} bind:value={query} autofocus />
 
       {#if filtered.length === 0}
-        <p class="empty">No matches in the curated list.</p>
+        <p class="empty">{$_('icon_picker_ext.no_matches_curated_list')}</p>
       {:else}
         <div class="grid">
           {#each filtered as i (i.name)}
@@ -163,16 +163,16 @@
       <details class="custom">
         <summary>{$_('icon_picker_ct.summary')}</summary>
         <div class="custom-row">
-          <input class="input" type="text" placeholder="e.g. dining"
+          <input class="input" type="text" placeholder={$_('icon_picker_ext.e_g_dining')}
             bind:value={customName}
             on:keydown={(e) => { if (e.key === 'Enter') { e.preventDefault(); applyCustom(); } }} />
           {#if customName.trim()}
             <span class="material-symbols-rounded preview-custom">{customName.trim()}</span>
           {/if}
-          <button class="btn btn-secondary tiny" type="button" on:click={applyCustom} disabled={!customName.trim()}>Use</button>
+          <button class="btn btn-secondary tiny" type="button" on:click={applyCustom} disabled={!customName.trim()}>{$_('icon_picker_ext.use')}</button>
         </div>
         <p class="hint">
-          Browse the full set at <a href="https://fonts.google.com/icons" target="_blank" rel="noopener noreferrer">fonts.google.com/icons</a>.
+          {$_('icon_picker_ext.browse_full_set')} <a href="https://fonts.google.com/icons" target="_blank" rel="noopener noreferrer">fonts.google.com/icons</a>.
         </p>
       </details>
 

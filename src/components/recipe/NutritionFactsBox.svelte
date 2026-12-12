@@ -124,13 +124,13 @@
   <div class="title">{$_('nutrition_facts.title')}</div>
 
   {#if servingsPerContainer}
-    <div class="serving-line">{servingsPerContainer} servings per container</div>
+    <div class="serving-line">{$_('nutrition_facts_box_ext.servings_per_container', { values: { v0: servingsPerContainer } })}</div>
   {:else if !servingDescription && servings}
     <!-- Recipe context: mirror the packaged-food "Servings per
          container: N" line with the recipe-flavored equivalent so the
          label still answers both questions ("how big is this whole
          thing?" + "what does one portion equal?"). -->
-    <div class="serving-line">Servings Per Recipe: {servings}</div>
+    <div class="serving-line">{$_('nutrition_facts_box_ext.servings_per_recipe', { values: { v0: servings } })}</div>
   {/if}
   <div class="serving-line">
     <strong>{$_('nutrition_facts.serving_size')}</strong>
@@ -140,9 +140,9 @@
       {:else if recipeMassG}
         ~{recipeMassG}g
       {:else if servings}
-        1 of {servings}
+        {$_('nutrition_facts_box_ext.text', { values: { v0: servings } })}
       {:else}
-        Per serving
+        {$_('nutrition_facts_box_ext.per_serving')}
       {/if}
     </span>
   </div>
@@ -160,7 +160,7 @@
     <div class="rule mid"></div>
   {/if}
 
-  <div class="dv-header">% Daily Value*</div>
+  <div class="dv-header">{$_('nutrition_facts_box_ext.daily_value')}</div>
 
   {#each macroRows as nut (nut.id)}
     {@const v = nutrition[nut.id]}
@@ -173,14 +173,14 @@
         {#if nut.id === 'added-sugars'}
           <!-- FDA format: "Includes <qty> Added Sugars". Qty is
                embedded between "Includes" and the label. -->
-          <span class="row-name">Includes {fmt(v, nut.unit)} {nut.label}</span>
+          <span class="row-name">{$_('nutrition_facts_box_ext.includes', { values: { v0: fmt(v, nut.unit), v1: nut.label } })}</span>
         {:else}
           <span class="row-name">{nut.label}</span>
           <span class="row-value">{fmt(v, nut.unit)}</span>
         {/if}
         {#if derived}
           <span class="derived material-symbols-rounded"
-            title="Derived from {nut.id === 'sodium' ? 'salt' : 'sodium'}">calculate</span>
+            title={$_('nutrition_facts_box_ext.derived', { values: { v0: (nut.id === 'sodium' ? $_('nutrition_facts_box_ext.salt') : $_('nutrition_facts_box_ext.sodium')) } })}>calculate</span>
         {/if}
       </span>
       <span class="row-dv">{dv != null ? `${dv}%` : ''}</span>
@@ -204,9 +204,7 @@
 
   <div class="rule thick"></div>
   <p class="footnote">
-    * The % Daily Value (DV) tells you how much a nutrient in a serving
-    of food contributes to a daily diet. 2,000 calories a day is used
-    for general nutrition advice.
+    {$_('nutrition_facts_box_ext.daily_value_dv_tells_you')}
   </p>
 </div>
 {/if}

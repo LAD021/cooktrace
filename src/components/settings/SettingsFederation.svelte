@@ -78,7 +78,7 @@
         // are no-ops since the flag is already on.
         ntFederationEnabled.set(true);
         ntConnectionVerified.set(true);
-        if (!silentOk) showSuccess(`Connected to NutriTrace as ${lastConnectedUser}`);
+        if (!silentOk) showSuccess($_('settings_federation_ext.connected_nutritrace', { values: { v0: lastConnectedUser } }));
       } else {
         testStatus = 'fail';
         lastError = body.error || 'Connection failed';
@@ -108,7 +108,7 @@
   <div class="setting-row">
     <div>
       <span class="setting-label">{$_('settings_federation_ct.connect_to_nt')}</span>
-      <span class="setting-desc">Pull ingredient nutrition + log cooked meals to your NutriTrace diary automatically. Enter your NutriTrace URL and a personal access token (Settings → Profile → API Tokens on NutriTrace), then Save to test the connection.</span>
+      <span class="setting-desc">{$_('settings_federation_ext.pull_ingredient_nutrition_log_cooked')}</span>
     </div>
   </div>
 
@@ -133,12 +133,12 @@
           placeholder={$_('settings_federation_ct.access_token_ph')}
           on:input={_invalidate} />
       {/if}
-      <button class="key-toggle" on:click={() => showToken = !showToken} aria-label={showToken ? 'Hide' : 'Show'}>
+      <button class="key-toggle" on:click={() => showToken = !showToken} aria-label={showToken ? $_('settings_email_ext.hide') : $_('settings_email_ext.show')}>
         <span class="material-symbols-rounded">{showToken ? 'visibility_off' : 'visibility'}</span>
       </button>
       <button class="btn btn-primary save-btn" on:click={save}
         disabled={testing || !urlDraft.trim() || !tokenDraft.trim()}>
-        {saved ? 'Saved' : (testing ? 'Testing…' : 'Save')}
+        {saved ? $_('settings_email_ext.saved') : (testing ? $_('settings_federation_ext.testing') : $_('settings_federation_ext.save'))}
       </button>
     </div>
   </div>

@@ -72,8 +72,8 @@
   }
   async function revokeInvite(token) {
     if (!await confirmDialog({
-      title: 'Revoke invite?',
-      message: 'The link will stop working immediately. The recipient won\'t be able to use it after this.',
+      title: $_('settings_user_management_ext.revoke_invite_2'),
+      message: $_('settings_user_management_ext.link_stop_working_immediately_recipient'),
       confirmText: 'Revoke',
       dangerous: true,
     })) return;
@@ -81,7 +81,7 @@
       await NtApi.del(`/api/auth/invites/${token}`);
       await loadPendingInvites();
       showSuccess($_('settings_users_ct.toast.invite_revoked'));
-    } catch (e) { showError(e.message || 'Could not revoke invite'); }
+    } catch (e) { showError(e.message || $_('settings_user_management_ext.could_not_revoke_invite')); }
   }
 
   export async function loadData() {
@@ -141,7 +141,7 @@
         const data = await res.json().catch(() => ({}));
         const msg = data.error || `Save failed (${res.status})`;
         console.warn('[password-policy] save rejected:', msg);
-        showError(`Could not save password policy: ${msg}. Server may need to redeploy.`);
+        showError($_('settings_user_management_ext.could_not_save_password_policy', { values: { v0: msg } }));
         passwordPolicy = prev;
         return;
       }
@@ -153,7 +153,7 @@
       setTimeout(() => passwordPolicySaved = false, 2000);
     } catch (e) {
       console.warn('[password-policy] save threw:', e);
-      showError(`Could not save password policy: ${e?.message || 'network error'}`);
+      showError($_('settings_user_management_ext.could_not_save_password_policy_2', { values: { v0: e?.message || $_('settings_email_ext.network_error') } }));
       passwordPolicy = prev;
     }
   }
@@ -311,10 +311,10 @@
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) { showError(data?.error || 'Could not update user'); return; }
+      if (!res.ok) { showError(data?.error || $_('settings_user_management_ext.could_not_update_user')); return; }
       cancelEditUser();
       await loadUsers();
-      showSuccess('User updated');
+      showSuccess($_('settings_user_management_ext.user_updated'));
     } catch (e) { showError($_('settings.users.err_could_not_reach_server')); }
   }
 
@@ -435,12 +435,12 @@
         body: JSON.stringify({ email: _inviteEmailTrimmed || undefined, role: inviteRole }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) { showError(data.error || 'Failed to create invite'); return; }
+      if (!res.ok) { showError(data.error || $_('settings_user_management_ext.failed_create_invite')); return; }
       inviteResult = data;
       // Server reports sent: true only after nodemailer's SMTP handoff
       // resolves — that's the strongest delivery confirmation any app can
       // make without webhooks from the upstream provider.
-      if (data.sent) showSuccess(`Invite emailed to ${_inviteEmailTrimmed}`);
+      if (data.sent) showSuccess($_('settings_user_management_ext.invite_emailed', { values: { v0: _inviteEmailTrimmed } }));
       inviteEmail  = '';
       await loadPendingInvites();
     } catch {
@@ -477,23 +477,23 @@
                 {#if editingUserId === u.id}
                   <div class="um-user-edit">
                     <label class="um-edit-field">
-                      <span>Full name</span>
+                      <span>{$_('settings_user_management_ext.full_name')}</span>
                       <input class="input um-edit-input" type="text"
                         bind:value={editUserForm.full_name}
-                        placeholder="Full name" />
+                        placeholder={$_('settings_user_management_ext.full_name')} />
                     </label>
                     <label class="um-edit-field">
-                      <span>Email</span>
+                      <span>{$_('settings_user_management_ext.email')}</span>
                       <input class="input um-edit-input" type="email"
                         bind:value={editUserForm.email}
                         placeholder="name@example.com"
                         autocomplete="off" />
                     </label>
                     <div class="um-edit-actions">
-                      <button class="btn btn-secondary tiny" on:click={cancelEditUser}>Cancel</button>
-                      <button class="btn btn-primary tiny" on:click={() => saveEditUser(u)}>Save</button>
+                      <button class="btn btn-secondary tiny" on:click={cancelEditUser}>{$_('recipes_ext.cancel')}</button>
+                      <button class="btn btn-primary tiny" on:click={() => saveEditUser(u)}>{$_('pantry_editor_ext.save')}</button>
                     </div>
-                    <div class="um-edit-note">@{u.username} <span class="muted">(username can't be changed)</span></div>
+                    <div class="um-edit-note">@{u.username} <span class="muted">{$_('settings_user_management_ext.username_can_t_changed')}</span></div>
                   </div>
                 {:else}
                   <div class="um-user-info">
@@ -507,13 +507,13 @@
                       {:else}
                         <select class="um-role-select" value={u.role}
                           on:change={e => changeUserRole(u, e.target.value)}>
-                          <option value="user">user</option>
-                          <option value="admin">admin</option>
+                          <option value="user">{$_('settings_user_management_ext.user_2')}</option>
+                          <option value="admin">{$_('settings_user_management_ext.admin_2')}</option>
                         </select>
                       {/if}
                     </div>
                   </div>
-                  <button class="btn btn-ghost um-del-btn" title="Edit name / email"
+                  <button class="btn btn-ghost um-del-btn" title={$_('settings_user_management_ext.edit_name_email')}
                     on:click={() => startEditUser(u)}>
                     <span class="material-symbols-rounded" style="font-size:18px;color:var(--text-3)">edit</span>
                   </button>
@@ -545,7 +545,7 @@
             class:invalid={_inviteEmailTrimmed && !_inviteEmailValid}
             bind:value={inviteEmail} placeholder={$_('settings.users.email_optional')} />
           {#if _inviteEmailTrimmed && !_inviteEmailValid}
-            <p class="invite-hint">Enter a valid email address, or clear the field to generate a shareable link.</p>
+            <p class="invite-hint">{$_('settings_user_management_ext.enter_valid_email_address_clear')}</p>
           {/if}
           <div class="um-role-pair">
             <label class="um-role-label" for="invite-role-sel">{$_('settings.users.role')}</label>
@@ -566,14 +566,13 @@
               {#each pendingInvites as inv (inv.token)}
                 <div class="pending-invite-row">
                   <div class="pending-invite-info">
-                    <span class="pending-invite-email">{inv.email || 'Link-only (no email)'}</span>
+                    <span class="pending-invite-email">{inv.email || $_('settings_user_management_ext.link_only_no_email')}</span>
                     <span class="pending-invite-meta">
-                      {inv.role === 'admin' ? 'Admin' : 'User'} ·
-                      expires {new Date(inv.expires_at).toLocaleDateString()}
+                      {$_('settings_user_management_ext.expires', { values: { v0: (inv.role === 'admin' ? $_('settings_user_management_ext.admin') : $_('settings_user_management_ext.user')), v1: new Date(inv.expires_at).toLocaleDateString() } })}
                     </span>
                   </div>
                   <button class="btn-icon pending-invite-revoke" on:click={() => revokeInvite(inv.token)}
-                    aria-label="Revoke invite" title="Revoke invite">
+                    aria-label={$_('settings_user_management_ext.revoke_invite')} title={$_('settings_user_management_ext.revoke_invite')}>
                     <span class="material-symbols-rounded">close</span>
                   </button>
                 </div>
@@ -616,7 +615,7 @@
               {:else}
                 <input class="input um-pw-input" type="password" bind:value={newPassword} placeholder={$_('settings.users.password_required')} autocomplete="new-password" passwordrules="minlength: 8; required: upper; required: lower; required: digit; required: special;" />
               {/if}
-              <button class="um-pw-eye" type="button" on:click={() => newShowPass = !newShowPass} aria-label={newShowPass ? 'Hide' : 'Show'}>
+              <button class="um-pw-eye" type="button" on:click={() => newShowPass = !newShowPass} aria-label={newShowPass ? $_('settings_email_ext.hide') : $_('settings_email_ext.show')}>
                 <span class="material-symbols-rounded">{newShowPass ? 'visibility_off' : 'visibility'}</span>
               </button>
             </div>
@@ -643,34 +642,34 @@
         <div class="setting-row">
           <div>
             <span class="setting-label">{$_('settings_users_ct.require_strong_passwords')}</span>
-            <div class="setting-desc">Reject weak passwords (zxcvbn score below 3) on top of the standard 8-char + mixed-case + number + symbol rules. Affects new sign-ups, invites, and password changes. Existing passwords aren't re-checked.</div>
+            <div class="setting-desc">{$_('settings_user_management_ext.reject_weak_passwords_zxcvbn_score')}</div>
           </div>
           <Toggle checked={passwordPolicy === 'strong'} on:change={e => savePasswordPolicy(e.detail ? 'strong' : 'standard')} />
         </div>
         {#if passwordPolicySaved}
-          <p class="setting-desc" style="padding:0 16px 8px;color:var(--accent)">Saved.</p>
+          <p class="setting-desc" style="padding:0 16px 8px;color:var(--accent)">{$_('settings_user_management_ext.saved')}</p>
         {/if}
 
         <div class="setting-divider"></div>
         <div class="setting-row">
           <div>
             <span class="setting-label">{$_('settings_users_ct.session_duration')}</span>
-            <div class="setting-desc">How long users stay signed in. Applies to new logins.</div>
+            <div class="setting-desc">{$_('settings_user_management_ext.how_long_users_stay_signed')}</div>
           </div>
           <div style="display:flex;align-items:center;gap:8px">
             <div class="select-wrap" style="width:130px">
               <select class="select sel-sm" bind:value={sessionHours}>
                 <option value="0">{$_('settings_users_ct.session_never')}</option>
-                <option value="8">8 hours</option>
-                <option value="24">1 day</option>
-                <option value="168">7 days</option>
-                <option value="720">30 days</option>
-                <option value="2160">90 days</option>
-                <option value="8760">1 year</option>
+                <option value="8">{$_('settings_user_management_ext.hours')}</option>
+                <option value="24">{$_('settings_notifications_ext.day')}</option>
+                <option value="168">{$_('settings_user_management_ext.days')}</option>
+                <option value="720">{$_('settings_user_management_ext.days_2')}</option>
+                <option value="2160">{$_('settings_user_management_ext.days_3')}</option>
+                <option value="8760">{$_('settings_user_management_ext.year')}</option>
               </select>
             </div>
             <button class="btn btn-secondary" style="height:32px;font-size:12px;padding:0 12px;white-space:nowrap" on:click={saveSessionHours}>
-              {#if sessionSaved}<span class="material-symbols-rounded" style="font-size:14px">check</span>{:else}Save{/if}
+              {#if sessionSaved}<span class="material-symbols-rounded" style="font-size:14px">check</span>{:else}{$_('pantry_editor_ext.save')}{/if}
             </button>
           </div>
         </div>
@@ -680,7 +679,7 @@
           <span class="material-symbols-rounded si" style="color:var(--danger)">no_accounts</span>
           <div>
             <span class="setting-label" style="color:var(--danger)">{$_('settings_users_ct.disable_um')}</span>
-            <div class="setting-desc">Removes all user accounts and returns to single-user mode</div>
+            <div class="setting-desc">{$_('settings.users.disable_um_subtitle')}</div>
           </div>
         </button>
       {/if}
@@ -690,7 +689,7 @@
         <span class="material-symbols-rounded si" style="color:var(--accent)">group_add</span>
         <div>
           <span class="setting-label">{$_('settings_users_ct.enable_um')}</span>
-          <div class="setting-desc">Add multiple user accounts with separate data &amp; settings</div>
+          <div class="setting-desc">{$_('settings.users.enable_um_subtitle')}</div>
         </div>
         <span class="material-symbols-rounded text-3" style="font-size:18px">{showEnableUm ? 'expand_less' : 'expand_more'}</span>
       </button>
@@ -699,12 +698,12 @@
         <div class="section-body" style="padding:0 16px 16px" transition:slide={{ duration: 160 }}>
           <p class="um-section-label" style="margin-bottom:8px">{$_('settings_users_ct.create_admin_account')}</p>
           <p class="text-3 text-sm" style="margin:0 0 12px;line-height:1.5">
-            The first account is always admin. All existing food, meal, and diary data on this server will be assigned to it.
+            {$_('settings.users.create_admin_explainer')}
           </p>
           <div class="um-add-form">
             <div class="um-form-row">
-              <input class="input" style="flex:1;min-width:0" type="text" bind:value={enableAdminUser} placeholder="Username *" autocomplete="username" />
-              <input class="input" style="flex:1;min-width:0" type="text" bind:value={enableAdminName} placeholder="Full name (optional)" />
+              <input class="input" style="flex:1;min-width:0" type="text" bind:value={enableAdminUser} placeholder={$_('wizard_ext.username')} autocomplete="username" />
+              <input class="input" style="flex:1;min-width:0" type="text" bind:value={enableAdminName} placeholder={$_('settings_user_management_ext.full_name_optional')} />
             </div>
             <!-- Optional admin email — only shown when SMTP is env-locked
                  (docker-compose configured), so we know at boot the server
@@ -714,7 +713,7 @@
               <div class="um-form-row">
                 <input class="input" style="flex:1;min-width:0" type="email"
                   bind:value={enableAdminEmail}
-                  placeholder="Email (optional)"
+                  placeholder={$_('settings_user_management_ext.email_optional')}
                   autocomplete="email" />
               </div>
             {/if}
@@ -725,28 +724,28 @@
             <div class="um-form-row">
               <div style="display:flex;gap:4px;align-items:center;flex:1;min-width:0">
                 {#if enableShowPass}
-                  <input class="input" style="flex:1;min-width:0" type="text" bind:value={enableAdminPass} placeholder="Password *" autocomplete="new-password" passwordrules="minlength: 8; required: upper; required: lower; required: digit; required: special;" />
+                  <input class="input" style="flex:1;min-width:0" type="text" bind:value={enableAdminPass} placeholder={$_('wizard_ext.password')} autocomplete="new-password" passwordrules="minlength: 8; required: upper; required: lower; required: digit; required: special;" />
                 {:else}
-                  <input class="input" style="flex:1;min-width:0" type="password" bind:value={enableAdminPass} placeholder="Password *" autocomplete="new-password" passwordrules="minlength: 8; required: upper; required: lower; required: digit; required: special;" />
+                  <input class="input" style="flex:1;min-width:0" type="password" bind:value={enableAdminPass} placeholder={$_('wizard_ext.password')} autocomplete="new-password" passwordrules="minlength: 8; required: upper; required: lower; required: digit; required: special;" />
                 {/if}
-                <button class="btn-icon" on:click={() => enableShowPass = !enableShowPass} style="flex-shrink:0" aria-label={enableShowPass ? 'Hide password' : 'Show password'}>
+                <button class="btn-icon" on:click={() => enableShowPass = !enableShowPass} style="flex-shrink:0" aria-label={enableShowPass ? $_('wizard_ext.hide_password') : $_('wizard_ext.show_password')}>
                   <span class="material-symbols-rounded" style="font-size:18px">{enableShowPass ? 'visibility_off' : 'visibility'}</span>
                 </button>
               </div>
               <div style="display:flex;gap:4px;align-items:center;flex:1;min-width:0">
                 {#if enableShowPass}
-                  <input class="input" style="flex:1;min-width:0" type="text" bind:value={enableAdminConf} placeholder="Confirm *" autocomplete="new-password" passwordrules="minlength: 8; required: upper; required: lower; required: digit; required: special;" />
+                  <input class="input" style="flex:1;min-width:0" type="text" bind:value={enableAdminConf} placeholder={$_('wizard_ext.confirm')} autocomplete="new-password" passwordrules="minlength: 8; required: upper; required: lower; required: digit; required: special;" />
                 {:else}
-                  <input class="input" style="flex:1;min-width:0" type="password" bind:value={enableAdminConf} placeholder="Confirm *" autocomplete="new-password" passwordrules="minlength: 8; required: upper; required: lower; required: digit; required: special;" />
+                  <input class="input" style="flex:1;min-width:0" type="password" bind:value={enableAdminConf} placeholder={$_('wizard_ext.confirm')} autocomplete="new-password" passwordrules="minlength: 8; required: upper; required: lower; required: digit; required: special;" />
                 {/if}
-                <button class="btn-icon" on:click={() => enableShowPass = !enableShowPass} style="flex-shrink:0" aria-label={enableShowPass ? 'Hide password' : 'Show password'}>
+                <button class="btn-icon" on:click={() => enableShowPass = !enableShowPass} style="flex-shrink:0" aria-label={enableShowPass ? $_('wizard_ext.hide_password') : $_('wizard_ext.show_password')}>
                   <span class="material-symbols-rounded" style="font-size:18px">{enableShowPass ? 'visibility_off' : 'visibility'}</span>
                 </button>
               </div>
             </div>
             {#if enableUmError}<p class="um-error">{enableUmError}</p>{/if}
             <button class="btn btn-primary" style="width:100%" on:click={enableUserManagement} disabled={enableUmLoading}>
-              {enableUmLoading ? 'Enabling...' : 'Enable & Create Admin'}
+              {enableUmLoading ? $_('settings_user_management_ext.enabling') : $_('settings.users.enable_create')}
             </button>
           </div>
         </div>

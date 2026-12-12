@@ -1,3 +1,5 @@
+import { i18nText } from './i18n-text.js';
+
 /**
  * nutriments.js — canonical nutrition facts catalog (mirrors NutriTrace's
  * order so the two apps look identical to users).
@@ -29,58 +31,58 @@
 
 export const NUTRIMENTS = [
   // Energy
-  { id: 'calories',            label: 'Calories',            unit: 'kcal', category: 'energy',  default: true,  bold: true,  dv: null },
-  { id: 'kilojoules',          label: 'Kilojoules',          unit: 'kJ',   category: 'energy',  default: false, bold: false, dv: null },
+  { id: 'calories',            get label() { return i18nText('nutriments_ext.calories_2'); },            unit: 'kcal', category: 'energy',  default: true,  bold: true,  dv: null },
+  { id: 'kilojoules',          get label() { return i18nText('nutriments_ext.kilojoules'); },          unit: 'kJ',   category: 'energy',  default: false, bold: false, dv: null },
 
   // Total Fat + sub-rows
-  { id: 'fat',                 label: 'Total Fat',           unit: 'g',    category: 'macro',   default: true,  bold: true,  dv: 78,   fdaBlock: 'macros' },
-  { id: 'saturated-fat',       label: 'Saturated Fat',       unit: 'g',    category: 'macro',   default: true,  bold: false, dv: 20,   subOf: 'fat',           fdaBlock: 'macros' },
-  { id: 'trans-fat',           label: 'Trans Fat',           unit: 'g',    category: 'macro',   default: false, bold: false, dv: null, subOf: 'fat', italic: true, fdaBlock: 'macros' },
-  { id: 'polyunsaturated-fat', label: 'Polyunsaturated Fat', unit: 'g',    category: 'macro',   default: false, bold: false, dv: null, subOf: 'fat',           fdaBlock: 'macros' },
-  { id: 'monounsaturated-fat', label: 'Monounsaturated Fat', unit: 'g',    category: 'macro',   default: false, bold: false, dv: null, subOf: 'fat',           fdaBlock: 'macros' },
+  { id: 'fat',                 get label() { return i18nText('nutriments_ext.total_fat'); },           unit: 'g',    category: 'macro',   default: true,  bold: true,  dv: 78,   fdaBlock: 'macros' },
+  { id: 'saturated-fat',       get label() { return i18nText('nutriments_ext.saturated_fat'); },       unit: 'g',    category: 'macro',   default: true,  bold: false, dv: 20,   subOf: 'fat',           fdaBlock: 'macros' },
+  { id: 'trans-fat',           get label() { return i18nText('nutriments_ext.trans_fat'); },           unit: 'g',    category: 'macro',   default: false, bold: false, dv: null, subOf: 'fat', italic: true, fdaBlock: 'macros' },
+  { id: 'polyunsaturated-fat', get label() { return i18nText('nutriments_ext.polyunsaturated_fat'); }, unit: 'g',    category: 'macro',   default: false, bold: false, dv: null, subOf: 'fat',           fdaBlock: 'macros' },
+  { id: 'monounsaturated-fat', get label() { return i18nText('nutriments_ext.monounsaturated_fat'); }, unit: 'g',    category: 'macro',   default: false, bold: false, dv: null, subOf: 'fat',           fdaBlock: 'macros' },
 
   // Cholesterol & Sodium (FDA layout: ABOVE the thick rule, between
   // the fat group and the carb group). Sodium's biochemical category
   // is 'mineral' but the FDA panel groups it with macros.
-  { id: 'cholesterol',         label: 'Cholesterol',         unit: 'mg',   category: 'other',   default: false, bold: true,  dv: 300,  fdaBlock: 'macros' },
-  { id: 'sodium',              label: 'Sodium',              unit: 'mg',   category: 'mineral', default: true,  bold: true,  dv: 2300, fdaBlock: 'macros' },
-  { id: 'salt',                label: 'Salt',                unit: 'g',    category: 'macro',   default: false, bold: false, dv: null },
+  { id: 'cholesterol',         get label() { return i18nText('nutriments_ext.cholesterol'); },         unit: 'mg',   category: 'other',   default: false, bold: true,  dv: 300,  fdaBlock: 'macros' },
+  { id: 'sodium',              get label() { return i18nText('nutriments_ext.sodium'); },              unit: 'mg',   category: 'mineral', default: true,  bold: true,  dv: 2300, fdaBlock: 'macros' },
+  { id: 'salt',                get label() { return i18nText('nutriments_ext.salt'); },                unit: 'g',    category: 'macro',   default: false, bold: false, dv: null },
 
   // Total Carbohydrate + sub-rows
-  { id: 'carbohydrates',       label: 'Total Carbohydrate',  unit: 'g',    category: 'macro',   default: true,  bold: true,  dv: 275,  fdaBlock: 'macros' },
-  { id: 'fiber',               label: 'Dietary Fiber',       unit: 'g',    category: 'macro',   default: true,  bold: false, dv: 28,   subOf: 'carbohydrates', fdaBlock: 'macros' },
-  { id: 'sugars',              label: 'Total Sugars',        unit: 'g',    category: 'macro',   default: true,  bold: false, dv: null, subOf: 'carbohydrates', fdaBlock: 'macros' },
-  { id: 'added-sugars',        label: 'Added Sugars',        unit: 'g',    category: 'macro',   default: true,  bold: false, dv: 50,   subOf: 'sugars',        fdaBlock: 'macros' },
+  { id: 'carbohydrates',       get label() { return i18nText('nutriments_ext.total_carbohydrate'); },  unit: 'g',    category: 'macro',   default: true,  bold: true,  dv: 275,  fdaBlock: 'macros' },
+  { id: 'fiber',               get label() { return i18nText('nutriments_ext.dietary_fiber'); },       unit: 'g',    category: 'macro',   default: true,  bold: false, dv: 28,   subOf: 'carbohydrates', fdaBlock: 'macros' },
+  { id: 'sugars',              get label() { return i18nText('nutriments_ext.total_sugars'); },        unit: 'g',    category: 'macro',   default: true,  bold: false, dv: null, subOf: 'carbohydrates', fdaBlock: 'macros' },
+  { id: 'added-sugars',        get label() { return i18nText('nutriments_ext.added_sugars'); },        unit: 'g',    category: 'macro',   default: true,  bold: false, dv: 50,   subOf: 'sugars',        fdaBlock: 'macros' },
 
   // Protein
-  { id: 'proteins',            label: 'Protein',             unit: 'g',    category: 'macro',   default: true,  bold: true,  dv: 50,   fdaBlock: 'macros' },
+  { id: 'proteins',            get label() { return i18nText('nutriments_ext.protein'); },             unit: 'g',    category: 'macro',   default: true,  bold: true,  dv: 50,   fdaBlock: 'macros' },
 
   // Vitamins & minerals (Nutrition-Facts label order: D, Ca, Fe, K)
-  { id: 'vitamin-d',           label: 'Vitamin D',           unit: 'mcg',   category: 'vitamin', default: false, bold: false, dv: 20,   fdaBlock: 'micros' },
-  { id: 'calcium',             label: 'Calcium',             unit: 'mg',   category: 'mineral', default: false, bold: false, dv: 1300, fdaBlock: 'micros' },
-  { id: 'iron',                label: 'Iron',                unit: 'mg',   category: 'mineral', default: false, bold: false, dv: 18,   fdaBlock: 'micros' },
-  { id: 'potassium',           label: 'Potassium',           unit: 'mg',   category: 'mineral', default: false, bold: false, dv: 4700, fdaBlock: 'micros' },
+  { id: 'vitamin-d',           get label() { return i18nText('nutriments_ext.vitamin_d'); },           unit: 'mcg',   category: 'vitamin', default: false, bold: false, dv: 20,   fdaBlock: 'micros' },
+  { id: 'calcium',             get label() { return i18nText('nutriments_ext.calcium'); },             unit: 'mg',   category: 'mineral', default: false, bold: false, dv: 1300, fdaBlock: 'micros' },
+  { id: 'iron',                get label() { return i18nText('nutriments_ext.iron'); },                unit: 'mg',   category: 'mineral', default: false, bold: false, dv: 18,   fdaBlock: 'micros' },
+  { id: 'potassium',           get label() { return i18nText('nutriments_ext.potassium'); },           unit: 'mg',   category: 'mineral', default: false, bold: false, dv: 4700, fdaBlock: 'micros' },
 
   // Additional vitamins
-  { id: 'vitamin-a',           label: 'Vitamin A',           unit: 'mcg',   category: 'vitamin', default: false, bold: false, dv: 900,  fdaBlock: 'micros' },
-  { id: 'vitamin-c',           label: 'Vitamin C',           unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 90,   fdaBlock: 'micros' },
-  { id: 'vitamin-e',           label: 'Vitamin E',           unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 15,   fdaBlock: 'micros' },
-  { id: 'vitamin-k',           label: 'Vitamin K',           unit: 'mcg',   category: 'vitamin', default: false, bold: false, dv: 120,  fdaBlock: 'micros' },
-  { id: 'b1',                  label: 'Vitamin B1 (Thiamin)',unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 1.2,  fdaBlock: 'micros' },
-  { id: 'b2',                  label: 'Vitamin B2 (Riboflavin)', unit: 'mg', category: 'vitamin', default: false, bold: false, dv: 1.3, fdaBlock: 'micros' },
-  { id: 'b3',                  label: 'Vitamin B3 (Niacin)', unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 16,   fdaBlock: 'micros' },
-  { id: 'b6',                  label: 'Vitamin B6',          unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 1.7,  fdaBlock: 'micros' },
-  { id: 'b9',                  label: 'Folate (B9)',         unit: 'mcg',   category: 'vitamin', default: false, bold: false, dv: 400,  fdaBlock: 'micros' },
-  { id: 'b12',                 label: 'Vitamin B12',         unit: 'mcg',   category: 'vitamin', default: false, bold: false, dv: 2.4,  fdaBlock: 'micros' },
+  { id: 'vitamin-a',           get label() { return i18nText('nutriments_ext.vitamin'); },           unit: 'mcg',   category: 'vitamin', default: false, bold: false, dv: 900,  fdaBlock: 'micros' },
+  { id: 'vitamin-c',           get label() { return i18nText('nutriments_ext.vitamin_c'); },           unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 90,   fdaBlock: 'micros' },
+  { id: 'vitamin-e',           get label() { return i18nText('nutriments_ext.vitamin_e'); },           unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 15,   fdaBlock: 'micros' },
+  { id: 'vitamin-k',           get label() { return i18nText('nutriments_ext.vitamin_k'); },           unit: 'mcg',   category: 'vitamin', default: false, bold: false, dv: 120,  fdaBlock: 'micros' },
+  { id: 'b1',                  get label() { return i18nText('nutriments_ext.vitamin_b1_thiamin'); },unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 1.2,  fdaBlock: 'micros' },
+  { id: 'b2',                  get label() { return i18nText('nutriments_ext.vitamin_b2_riboflavin'); }, unit: 'mg', category: 'vitamin', default: false, bold: false, dv: 1.3, fdaBlock: 'micros' },
+  { id: 'b3',                  get label() { return i18nText('nutriments_ext.vitamin_b3_niacin'); }, unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 16,   fdaBlock: 'micros' },
+  { id: 'b6',                  get label() { return i18nText('nutriments_ext.vitamin_b6'); },          unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 1.7,  fdaBlock: 'micros' },
+  { id: 'b9',                  get label() { return i18nText('nutriments_ext.folate_b9'); },         unit: 'mcg',   category: 'vitamin', default: false, bold: false, dv: 400,  fdaBlock: 'micros' },
+  { id: 'b12',                 get label() { return i18nText('nutriments_ext.vitamin_b12'); },         unit: 'mcg',   category: 'vitamin', default: false, bold: false, dv: 2.4,  fdaBlock: 'micros' },
 
   // Minerals
-  { id: 'magnesium',           label: 'Magnesium',           unit: 'mg',   category: 'mineral', default: false, bold: false, dv: 420,  fdaBlock: 'micros' },
-  { id: 'zinc',                label: 'Zinc',                unit: 'mg',   category: 'mineral', default: false, bold: false, dv: 11,   fdaBlock: 'micros' },
-  { id: 'phosphorus',          label: 'Phosphorus',          unit: 'mg',   category: 'mineral', default: false, bold: false, dv: 1250, fdaBlock: 'micros' },
+  { id: 'magnesium',           get label() { return i18nText('nutriments_ext.magnesium'); },           unit: 'mg',   category: 'mineral', default: false, bold: false, dv: 420,  fdaBlock: 'micros' },
+  { id: 'zinc',                get label() { return i18nText('nutriments_ext.zinc'); },                unit: 'mg',   category: 'mineral', default: false, bold: false, dv: 11,   fdaBlock: 'micros' },
+  { id: 'phosphorus',          get label() { return i18nText('nutriments_ext.phosphorus'); },          unit: 'mg',   category: 'mineral', default: false, bold: false, dv: 1250, fdaBlock: 'micros' },
 
   // Other (no FDA-standard position, render in the micros block when present)
-  { id: 'caffeine',            label: 'Caffeine',            unit: 'mg',   category: 'other',   default: false, bold: false, dv: null, fdaBlock: 'micros' },
-  { id: 'alcohol',             label: 'Alcohol',             unit: 'g',    category: 'other',   default: false, bold: false, dv: null, fdaBlock: 'micros' },
+  { id: 'caffeine',            get label() { return i18nText('nutriments_ext.caffeine'); },            unit: 'mg',   category: 'other',   default: false, bold: false, dv: null, fdaBlock: 'micros' },
+  { id: 'alcohol',             get label() { return i18nText('nutriments_ext.alcohol'); },             unit: 'g',    category: 'other',   default: false, bold: false, dv: null, fdaBlock: 'micros' },
 ];
 
 /** Just the IDs of default-visible nutriments — used as the visibleNutriments setting default. */
@@ -159,7 +161,7 @@ export function displayEnergy(kcal, unit) {
 
 /** "Calories" or "Energy" — the row label used in the Nutrition Facts box. */
 export function energyLabel(unit) {
-  return unit === 'kJ' ? 'Energy' : 'Calories';
+  return unit === 'kJ' ? i18nText('nutriments_ext.energy') : i18nText('nutriments_ext.calories');
 }
 
 /** "kcal" or "kJ" — the unit suffix shown next to the value. */

@@ -1,3 +1,5 @@
+import { i18nText } from './i18n-text.js';
+
 /**
  * format.js — date / time / number formatting that respects user settings.
  *
@@ -60,17 +62,17 @@ export function formatUpdated(input, fmt = 'natural') {
     // Mirror relative-time.js's friendly form for short ranges. Rather
     // than re-importing, recompute the small subset we need here.
     const sec = (Date.now() - d.getTime()) / 1000;
-    if (sec < 60) return 'Just Now';
+    if (sec < 60) return i18nText('format_ext.just_now');
     if (sec < 3600) {
       const m = Math.round(sec / 60);
-      return m === 1 ? 'A Minute Ago' : `${m} Minutes Ago`;
+      return m === 1 ? i18nText('format_ext.minute_ago') : i18nText('format_ext.minutes_ago', { values: { v0: m } });
     }
     if (sec < 86400) {
       const h = Math.round(sec / 3600);
-      return h === 1 ? 'An Hour Ago' : `${h} Hours Ago`;
+      return h === 1 ? i18nText('format_ext.hour_ago') : i18nText('format_ext.hours_ago', { values: { v0: h } });
     }
     const days = Math.round(sec / 86400);
-    return days === 1 ? 'Yesterday' : `${days} Days Ago`;
+    return days === 1 ? i18nText('format_ext.yesterday') : i18nText('format_ext.days_ago', { values: { v0: days } });
   }
   return formatDate(d, fmt);
 }

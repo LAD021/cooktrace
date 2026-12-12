@@ -199,7 +199,7 @@
       saveFailures = data.failed || [];
       phase = 'done';
       if (savedRecipes.length > 0) {
-        showSuccess(`Imported ${savedRecipes.length} recipes`);
+        showSuccess($_('import_url_dialog_ext.imported_recipes', { values: { v0: savedRecipes.length } }));
       }
     } catch (e) {
       phase = 'error';
@@ -218,42 +218,41 @@
     <div class="modal" on:click|stopPropagation>
       <header class="head">
         <h3>{$_('import_url_dialog.title')}</h3>
-        <button class="btn-icon" on:click={close} aria-label="Close" title="Close">
+        <button class="btn-icon" on:click={close} aria-label={$_('cook_diary_ext.close')} title={$_('cook_diary_ext.close')}>
           <span class="material-symbols-rounded">close</span>
         </button>
       </header>
 
       {#if phase === 'input'}
         <p class="hint">
-          Paste one URL for a quick single import, or many URLs (one per line)
-          to scrape them all and pick which to save. Up to 100 URLs per batch.
+          {$_('import_url_dialog_ext.paste_one_url_quick_single')}
         </p>
         <textarea
           class="url-area"
           placeholder={"https://example.com/recipe-1\nhttps://example.com/recipe-2\n…"}
           bind:value={urlText}
           rows="6"></textarea>
-        <p class="counter">{urlCount === 0 ? 'No URLs detected' : urlCount === 1 ? '1 URL detected (will save directly)' : `${urlCount} URLs detected (will show a picker)`}</p>
+        <p class="counter">{urlCount === 0 ? $_('import_url_dialog_ext.no_urls_detected') : urlCount === 1 ? $_('import_url_dialog_ext.url_detected_save_directly') : `${urlCount} URLs detected (will show a picker)`}</p>
         <div class="opts">
           <label class="opt-row">
             <input type="checkbox" bind:checked={addToPantry} />
             <span>
               <span class="opt-label">{$_('import_url_dialog.link_to_pantry')}</span>
-              <span class="opt-desc">Matches imported names to your existing Pantry items and creates new rows for any that don't exist. Off = ingredients save as plain text only.</span>
+              <span class="opt-desc">{$_('import_url_dialog_ext.matches_imported_names_existing_pantry')}</span>
             </span>
           </label>
           <label class="opt-row">
             <input type="checkbox" bind:checked={applyTags} />
             <span>
               <span class="opt-label">{$_('import_url_dialog.apply_tags')}</span>
-              <span class="opt-desc">Off by default. Tags from food blogs are usually noisy.</span>
+              <span class="opt-desc">{$_('import_url_dialog_ext.off_default_tags_food_blogs')}</span>
             </span>
           </label>
           <label class="opt-row">
             <input type="checkbox" bind:checked={importCategories} />
             <span>
               <span class="opt-label">{$_('import_url_dialog.import_source_category')}</span>
-              <span class="opt-desc">Carries the recipe's category from the source page; auto-creates one if it doesn't already exist in your catalog.</span>
+              <span class="opt-desc">{$_('import_url_dialog_ext.carries_recipe_s_category_source')}</span>
             </span>
           </label>
         </div>
@@ -261,22 +260,22 @@
           <button class="btn btn-secondary" on:click={close}>{$_('import_url_dialog.cancel')}</button>
           <button class="btn btn-primary" on:click={submit} disabled={urlCount === 0}>
             <span class="material-symbols-rounded">{urlCount > 1 ? 'travel_explore' : 'download'}</span>
-            {urlCount > 1 ? `Scrape ${urlCount} URLs` : 'Import'}
+            {urlCount > 1 ? `Scrape ${urlCount} URLs` : $_('recipes_ext.import')}
           </button>
         </footer>
 
       {:else if phase === 'busy' || phase === 'saving'}
         <div class="state busy">
           <span class="material-symbols-rounded spin">progress_activity</span>
-          <p class="progress">{progressLine || 'Working…'}</p>
+          <p class="progress">{progressLine || $_('bulk_file_import_dialog_ext.working')}</p>
         </div>
 
       {:else if phase === 'scanned'}
         <div class="scan-summary">
           <div class="summary-row">
-            <span class="summary-stat clean">{cleanCount} scraped</span>
-            {#if errorCount}<span class="summary-stat error">{errorCount} failed</span>{/if}
-            <span class="summary-meta">{selected.size} selected</span>
+            <span class="summary-stat clean">{$_('import_url_dialog_ext.scraped_2', { values: { v0: cleanCount } })}</span>
+            {#if errorCount}<span class="summary-stat error">{$_('import_url_dialog_ext.failed', { values: { v0: errorCount } })}</span>{/if}
+            <span class="summary-meta">{$_('bulk_file_import_dialog_ext.selected', { values: { v0: selected.size } })}</span>
           </div>
           <div class="summary-actions">
             <button class="link-btn" on:click={_selectAll}>{$_('import_url_dialog.select_all')}</button>
@@ -297,8 +296,8 @@
                     <span class="confidence-pill low">{$_('import_url_dialog.failed')}</span>
                     <span class="row-msg">{item.error}</span>
                   {:else}
-                    <span class="confidence-pill high">Scraped ({item.tier || 'standard'})</span>
-                    <span class="row-msg">{item.ingredientCount}&nbsp;ing &middot; {item.stepCount}&nbsp;steps</span>
+                    <span class="confidence-pill high">{$_('import_url_dialog_ext.scraped', { values: { v0: item.tier || 'standard' } })}</span>
+                    <span class="row-msg">{$_('bulk_file_import_dialog_ext.ing_steps', { values: { v0: item.ingredientCount, v1: item.stepCount } })}</span>
                   {/if}
                 </div>
                 <div class="row-url" title={item.url}>{item.url}</div>
@@ -310,24 +309,24 @@
           <button class="btn btn-secondary" on:click={close}>{$_('import_url_dialog.cancel')}</button>
           <button class="btn btn-primary" on:click={commit} disabled={selected.size === 0}>
             <span class="material-symbols-rounded">save</span>
-            Save {selected.size || ''} Recipes
+            {$_('import_url_dialog_ext.save_recipes', { values: { v0: selected.size || '' } })}
           </button>
         </footer>
 
       {:else if phase === 'done'}
         <div class="state done">
           <span class="material-symbols-rounded done-icon">check_circle</span>
-          <h4>Imported {savedRecipes.length} recipes</h4>
+          <h4>{$_('import_url_dialog_ext.imported_recipes', { values: { v0: savedRecipes.length } })}</h4>
           {#if saveFailures.length}
-            <p class="muted">{saveFailures.length} could not be saved.</p>
+            <p class="muted">{$_('import_url_dialog_ext.could_not_saved', { values: { v0: saveFailures.length } })}</p>
           {:else}
-            <p>Saved to your library.</p>
+            <p>{$_('import_url_dialog_ext.saved_library')}</p>
           {/if}
         </div>
         <footer class="actions">
           <button class="btn btn-primary" on:click={() => { open = false; dispatch('close'); push('/recipes'); }}>
             <span class="material-symbols-rounded">open_in_new</span>
-            Open Recipes
+            {$_('bulk_file_import_dialog_ext.open_recipes')}
           </button>
         </footer>
 

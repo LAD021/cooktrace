@@ -1,5 +1,6 @@
 <script>
   import { createEventDispatcher } from 'svelte';
+  import { _ } from 'svelte-i18n';
 
   /** Current rating, 0..5 (or null = unrated). */
   export let value = null;
@@ -31,7 +32,7 @@
   class:read-only={readOnly}
   on:mouseleave={() => (hover = null)}
   role={readOnly ? 'img' : 'radiogroup'}
-  aria-label={readOnly ? `Rated ${value || 0} out of 5` : 'Rating'}
+  aria-label={readOnly ? $_('star_rating_ext.rated_out_of_5', { values: { v0: value || 0 } }) : $_('star_rating_ext.rating')}
 >
   {#each [1, 2, 3, 4, 5] as n}
     <button
@@ -43,7 +44,7 @@
       on:click={() => pick(n)}
       on:mouseenter={() => { if (!readOnly) hover = n; }}
       on:animationend={() => { if (popping === n) popping = null; }}
-      aria-label={`${n} ${n === 1 ? 'star' : 'stars'}`}
+      aria-label={$_('star_rating_ext.n_stars', { values: { v0: n } })}
       aria-pressed={value === n}
       tabindex={readOnly ? -1 : 0}
     >

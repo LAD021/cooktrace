@@ -19,6 +19,7 @@
  */
 
 import { foldText } from './search-text.js';
+import { i18nText } from './i18n-text.js';
 
 /**
  * Display name with context awareness.
@@ -45,10 +46,10 @@ export function displayVariantName(variant, parent, opts = {}) {
       : variant.name;
   }
   if (nested) {
-    return variant.brand || variant.name || 'Variant';
+    return variant.brand || variant.name || i18nText('pantry-variants_ext.variant');
   }
   if (parentName && variant.brand) return parentName + ' (' + variant.brand + ')';
-  return variant.name || parentName || 'Variant';
+  return variant.name || parentName || i18nText('pantry-variants_ext.variant');
 }
 
 /**

@@ -220,8 +220,8 @@
 
   async function pushAll() {
     const ok = await confirmDialog({
-      title: 'Push all local data?',
-      message: 'Marks every recipe, pantry item, diary entry, and shopping list row as pending and sends it to the server. Use this once when first connecting a server to an existing local-mode library.',
+      title: $_('settings_server_connection_ext.push_all_local_data'),
+      message: $_('settings_server_connection_ext.marks_every_recipe_pantry_item'),
       confirmText: 'Push All',
     });
     if (!ok) return;
@@ -239,8 +239,8 @@
   // or multi-user installs).
   async function logOut() {
     const ok = await confirmDialog({
-      title: 'Log out of server?',
-      message: 'Signs you out of the server account. Your phone stays connected to the same server — sign back in next time you open the app.',
+      title: $_('settings_server_connection_ext.log_out_server'),
+      message: $_('settings_server_connection_ext.signs_you_out_server_account'),
       confirmText: 'Log Out',
     });
     if (!ok) return;
@@ -256,8 +256,8 @@
   // local. Reloads into local-only experience.
   async function disconnect() {
     const ok = await confirmDialog({
-      title: 'Disconnect and use locally?',
-      message: 'Stops syncing with this server. Your phone keeps everything it has now; future changes stay on this device until you reconnect.',
+      title: $_('settings_server_connection_ext.disconnect_use_locally_2'),
+      message: $_('settings_server_connection_ext.stops_syncing_server_phone_keeps'),
       confirmText: 'Disconnect',
       dangerous: true,
     });
@@ -301,27 +301,27 @@
       <div class="row sync-row" title={lastSyncTitle}>
         <div class="state-body">
           <div class="row-label">{$_('settings_server_conn.last_synced')}</div>
-          <div class="row-value">{lastSyncDisplay}{$syncState.syncing ? ' · syncing…' : ''}</div>
+          <div class="row-value">{lastSyncDisplay}{$syncState.syncing ? ' ' + $_('settings_server_connection_ext.syncing') : ''}</div>
           {#if $syncState.error}<div class="state-error">{$syncState.error}</div>{/if}
         </div>
         <button class="btn btn-secondary small" on:click={syncNow} disabled={busy || $syncState.syncing}>
           <span class="material-symbols-rounded" class:spin={$syncState.syncing}>{$syncState.syncing ? 'autorenew' : 'sync'}</span>
-          {$syncState.syncing ? 'Syncing…' : 'Sync now'}
+          {$syncState.syncing ? $_('settings_server_connection_ext.syncing_2') : $_('settings_server_connection_ext.sync_now')}
         </button>
       </div>
 
       <div class="row actions">
         <button class="btn btn-secondary" on:click={pushAll} disabled={busy}>
           <span class="material-symbols-rounded">upload</span>
-          Push All
+          {$_('settings_server_connection_ext.push_all')}
         </button>
         <button class="btn btn-secondary" on:click={logOut} disabled={busy}>
           <span class="material-symbols-rounded">logout</span>
-          Log Out
+          {$_('common.log_out')}
         </button>
         <button class="btn btn-secondary danger" on:click={disconnect} disabled={busy}>
           <span class="material-symbols-rounded">link_off</span>
-          Disconnect &amp; Use Locally
+          {$_('settings_server_connection_ext.disconnect_use_locally')}
         </button>
       </div>
     {:else}
@@ -330,7 +330,7 @@
         <span class="material-symbols-rounded state-icon">smartphone</span>
         <div class="state-body">
           <div class="state-title">{$_('settings_server_conn.state_local')}</div>
-          <div class="state-sub">All data stays on this device. Connect to a CookTrace server below to sync.</div>
+          <div class="state-sub">{$_('settings_server_connection_ext.all_data_stays_device_connect')}</div>
         </div>
       </div>
 
@@ -357,14 +357,14 @@
             {:else}
               <input class="input" type="password" placeholder={$_('settings_server_conn.password_ph')} bind:value={password} />
             {/if}
-            <button type="button" class="pw-toggle" on:click={() => showPw = !showPw} aria-label={showPw ? 'Hide password' : 'Show password'}>
+            <button type="button" class="pw-toggle" on:click={() => showPw = !showPw} aria-label={showPw ? $_('wizard_ext.hide_password') : $_('wizard_ext.show_password')}>
               <span class="material-symbols-rounded">{showPw ? 'visibility_off' : 'visibility'}</span>
             </button>
           </div>
         </label>
         <div class="form-actions">
           <button class="btn btn-primary" on:click={connect} disabled={busy}>
-            {busy ? 'Connecting…' : 'Connect to Server'}
+            {busy ? $_('settings_server_connection_ext.connecting') : $_('native_setup_ct.connect_to_server')}
           </button>
         </div>
       </div>
@@ -378,18 +378,18 @@
     <div class="merge-dialog">
       <h3 class="merge-title">{$_('settings_server_conn.sync_options')}</h3>
       <p class="merge-sub">
-        You have data on this phone. How should it be handled when connecting?
+        {$_('settings_server_connection_ext.you_have_data_phone_how')}
       </p>
       {#if localCounts && localCounts.total > 0}
         <div class="merge-counts">
-          <div class="merge-counts-title">On this phone:</div>
+          <div class="merge-counts-title">{$_('settings_server_connection_ext.phone')}</div>
           <div class="merge-counts-grid">
-            {#if localCounts.recipes  > 0}<div><strong>{localCounts.recipes}</strong> {localCounts.recipes === 1 ? 'recipe' : 'recipes'}</div>{/if}
-            {#if localCounts.pantry   > 0}<div><strong>{localCounts.pantry}</strong> pantry {localCounts.pantry === 1 ? 'item' : 'items'}</div>{/if}
-            {#if localCounts.diary    > 0}<div><strong>{localCounts.diary}</strong> diary {localCounts.diary === 1 ? 'entry' : 'entries'}</div>{/if}
-            {#if localCounts.shopping > 0}<div><strong>{localCounts.shopping}</strong> shopping {localCounts.shopping === 1 ? 'item' : 'items'}</div>{/if}
-            {#if localCounts.categories > 0}<div><strong>{localCounts.categories}</strong> {localCounts.categories === 1 ? 'category' : 'categories'}</div>{/if}
-            {#if localCounts.settings > 0}<div><strong>{localCounts.settings}</strong> settings</div>{/if}
+            {#if localCounts.recipes  > 0}<div><strong>{localCounts.recipes}</strong> {localCounts.recipes === 1 ? $_('recipes_ext.recipe') : $_('recipes_ext.recipes')}</div>{/if}
+            {#if localCounts.pantry   > 0}<div><strong>{localCounts.pantry}</strong> {$_('settings_server_connection_ext.pantry', { values: { v0: (localCounts.pantry === 1 ? $_('settings_server_connection_ext.item') : $_('settings_server_connection_ext.items')) } })}</div>{/if}
+            {#if localCounts.diary    > 0}<div><strong>{localCounts.diary}</strong> {$_('settings_server_connection_ext.diary', { values: { v0: (localCounts.diary === 1 ? $_('settings_server_connection_ext.entry') : $_('settings_server_connection_ext.entries')) } })}</div>{/if}
+            {#if localCounts.shopping > 0}<div><strong>{localCounts.shopping}</strong> {$_('settings_server_connection_ext.shopping', { values: { v0: (localCounts.shopping === 1 ? $_('settings_server_connection_ext.item') : $_('settings_server_connection_ext.items')) } })}</div>{/if}
+            {#if localCounts.categories > 0}<div><strong>{localCounts.categories}</strong> {localCounts.categories === 1 ? $_('settings_server_connection_ext.category') : $_('settings_server_connection_ext.categories')}</div>{/if}
+            {#if localCounts.settings > 0}<div><strong>{localCounts.settings}</strong> {$_('settings_server_connection_ext.settings')}</div>{/if}
           </div>
         </div>
       {/if}
@@ -398,21 +398,21 @@
           <span class="material-symbols-rounded merge-icon">cloud_upload</span>
           <div>
             <div class="merge-option-title">{$_('settings_server_conn.upload_phone_to_server')}</div>
-            <div class="merge-option-desc">Send this phone's data to the server. Existing server data stays.</div>
+            <div class="merge-option-desc">{$_('settings_server_connection_ext.send_phone_s_data_server')}</div>
           </div>
         </button>
         <button class="merge-option" on:click={() => _mergeAndConnect('download')}>
           <span class="material-symbols-rounded merge-icon">cloud_download</span>
           <div>
             <div class="merge-option-title">{$_('settings_server_conn.download_server_to_phone')}</div>
-            <div class="merge-option-desc">Replace this phone's data with everything from the server. Local data is discarded.</div>
+            <div class="merge-option-desc">{$_('settings_server_connection_ext.replace_phone_s_data_everything')}</div>
           </div>
         </button>
         <button class="merge-option" on:click={() => _mergeAndConnect('merge')}>
           <span class="material-symbols-rounded merge-icon">sync</span>
           <div>
             <div class="merge-option-title">{$_('settings_server_conn.merge_both')}</div>
-            <div class="merge-option-desc">Upload phone data AND pull server data. Nothing is lost, but duplicates are possible.</div>
+            <div class="merge-option-desc">{$_('settings_server_connection_ext.upload_phone_data_pull_server')}</div>
           </div>
         </button>
         <button class="btn btn-secondary merge-cancel" on:click={cancelMerge}>{$_('settings_server_conn.cancel')}</button>
@@ -423,8 +423,8 @@
   <div class="merge-overlay" use:portal use:closeOnBack={() => {}} transition:fade={{ duration: 150 }}>
     <div class="merge-dialog merge-syncing">
       <span class="material-symbols-rounded sync-spin">sync</span>
-      <p class="syncing-title">Syncing…</p>
-      <p class="syncing-sub">{mergeProgress || 'Preparing…'}</p>
+      <p class="syncing-title">{$_('settings_server_connection_ext.syncing_2')}</p>
+      <p class="syncing-sub">{mergeProgress || $_('settings_backup_ext.preparing')}</p>
       {#if mergeProgressPct > 0}
         <div class="merge-progress-bar">
           <div class="merge-progress-fill" style="width:{mergeProgressPct}%"></div>
@@ -436,27 +436,27 @@
   <div class="merge-overlay" use:portal use:closeOnBack={() => {}} transition:fade={{ duration: 150 }}>
     <div class="merge-dialog">
       <h3 class="merge-title">
-        {migrationSummary.errors.length === 0 ? 'Upload complete' : 'Upload finished with issues'}
+        {migrationSummary.errors.length === 0 ? $_('settings_server_connection_ext.upload_complete') : $_('settings_server_connection_ext.upload_finished_issues')}
       </h3>
       <p class="merge-sub">
-        {migrationSummary.totalSuccess} of {migrationSummary.total} {migrationSummary.total === 1 ? 'item' : 'items'} uploaded successfully.
+        {$_('settings_server_connection_ext.other_uploaded_successfully', { values: { v0: migrationSummary.totalSuccess, v1: migrationSummary.total } })}
       </p>
       <div class="merge-counts">
-        <div class="merge-counts-title">Uploaded to server:</div>
+        <div class="merge-counts-title">{$_('settings_server_connection_ext.uploaded_server')}</div>
         <div class="merge-counts-grid">
-          {#if migrationSummary.success.recipes  > 0}<div><strong>{migrationSummary.success.recipes}</strong> {migrationSummary.success.recipes === 1 ? 'recipe' : 'recipes'}</div>{/if}
-          {#if migrationSummary.success.pantry   > 0}<div><strong>{migrationSummary.success.pantry}</strong> pantry {migrationSummary.success.pantry === 1 ? 'item' : 'items'}</div>{/if}
-          {#if migrationSummary.success.diary    > 0}<div><strong>{migrationSummary.success.diary}</strong> diary {migrationSummary.success.diary === 1 ? 'entry' : 'entries'}</div>{/if}
-          {#if migrationSummary.success.shopping > 0}<div><strong>{migrationSummary.success.shopping}</strong> shopping {migrationSummary.success.shopping === 1 ? 'item' : 'items'}</div>{/if}
-          {#if migrationSummary.success.categories > 0}<div><strong>{migrationSummary.success.categories}</strong> {migrationSummary.success.categories === 1 ? 'category' : 'categories'}</div>{/if}
-          {#if migrationSummary.success.settings > 0}<div><strong>{migrationSummary.success.settings}</strong> settings</div>{/if}
+          {#if migrationSummary.success.recipes  > 0}<div><strong>{migrationSummary.success.recipes}</strong> {migrationSummary.success.recipes === 1 ? $_('recipes_ext.recipe') : $_('recipes_ext.recipes')}</div>{/if}
+          {#if migrationSummary.success.pantry   > 0}<div><strong>{migrationSummary.success.pantry}</strong> {$_('settings_server_connection_ext.pantry', { values: { v0: (migrationSummary.success.pantry === 1 ? $_('settings_server_connection_ext.item') : $_('settings_server_connection_ext.items')) } })}</div>{/if}
+          {#if migrationSummary.success.diary    > 0}<div><strong>{migrationSummary.success.diary}</strong> {$_('settings_server_connection_ext.diary', { values: { v0: (migrationSummary.success.diary === 1 ? $_('settings_server_connection_ext.entry') : $_('settings_server_connection_ext.entries')) } })}</div>{/if}
+          {#if migrationSummary.success.shopping > 0}<div><strong>{migrationSummary.success.shopping}</strong> {$_('settings_server_connection_ext.shopping', { values: { v0: (migrationSummary.success.shopping === 1 ? $_('settings_server_connection_ext.item') : $_('settings_server_connection_ext.items')) } })}</div>{/if}
+          {#if migrationSummary.success.categories > 0}<div><strong>{migrationSummary.success.categories}</strong> {migrationSummary.success.categories === 1 ? $_('settings_server_connection_ext.category') : $_('settings_server_connection_ext.categories')}</div>{/if}
+          {#if migrationSummary.success.settings > 0}<div><strong>{migrationSummary.success.settings}</strong> {$_('settings_server_connection_ext.settings')}</div>{/if}
         </div>
       </div>
       {#if migrationSummary.errors.length > 0}
         <div class="merge-errors">
           <div class="merge-counts-title err">
-            {migrationSummary.errors.length} {migrationSummary.errors.length === 1 ? 'error' : 'errors'}
-            {#if migrationSummary.errors.length > 5}(showing first 5){/if}
+            {migrationSummary.errors.length} {migrationSummary.errors.length === 1 ? $_('settings_server_connection_ext.error') : $_('settings_server_connection_ext.errors')}
+            {#if migrationSummary.errors.length > 5}{$_('settings_server_connection_ext.showing_first')}{/if}
           </div>
           <ul class="merge-errors-list">
             {#each migrationSummary.errors.slice(0, 5) as err}

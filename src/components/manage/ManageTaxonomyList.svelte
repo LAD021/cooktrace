@@ -66,7 +66,7 @@
   async function load() {
     loading = true;
     try { items = await loadFn(); }
-    catch (e) { showError(e.message || 'Could not load'); items = []; }
+    catch (e) { showError(e.message || $_('manage_taxonomy_list_ext.could_not_load')); items = []; }
     finally { loading = false; }
   }
   onMount(load);
@@ -87,8 +87,8 @@
     const existing = items.find(i => i.name.toLowerCase() === next.toLowerCase() && i.name !== item.name);
     if (existing) {
       const ok = await confirmDialog({
-        title: `Merge "${item.name}" into "${existing.name}"?`,
-        message: `Every recipe currently using "${item.name}" will use "${existing.name}" instead.`,
+        title: $_('manage_taxonomy_list_ext.merge_into', { values: { v0: item.name, v1: existing.name } }),
+        message: $_('manage_taxonomy_list_ext.every_recipe_currently_using_use', { values: { v0: item.name, v1: existing.name } }),
         confirmText: 'Merge',
       });
       if (!ok) return;
@@ -97,14 +97,14 @@
       const res = await renameFn(item.name, next);
       cancelEdit();
       await load();
-      showSuccess(`Updated ${res?.modified ?? 0} recipe${res?.modified === 1 ? '' : 's'}`);
-    } catch (e) { showError(e.message || 'Could not rename'); }
+      showSuccess($_('manage_taxonomy_list_ext.updated_recipe', { values: { v0: res?.modified ?? 0, v1: res?.modified === 1 ? '' : 's' } }));
+    } catch (e) { showError(e.message || $_('manage_taxonomy_list_ext.could_not_rename')); }
   }
 
   async function remove(item) {
     const ok = await confirmDialog({
-      title: `Delete "${item.name}"?`,
-      message: `This removes the value from ${item.count} recipe${item.count === 1 ? '' : 's'}. The recipes themselves stay.`,
+      title: $_('cookbook_view_ext.delete', { values: { v0: item.name } }),
+      message: $_('manage_taxonomy_list_ext.removes_value_other_recipes_themselves', { values: { v0: item.count } }),
       confirmText: 'Delete',
       dangerous: true,
     });
@@ -112,8 +112,8 @@
     try {
       const res = await deleteFn(item.name);
       await load();
-      showSuccess(`Removed from ${res?.modified ?? 0} recipe${res?.modified === 1 ? '' : 's'}`);
-    } catch (e) { showError(e.message || 'Could not delete'); }
+      showSuccess($_('manage_taxonomy_list_ext.removed_recipe', { values: { v0: res?.modified ?? 0, v1: res?.modified === 1 ? '' : 's' } }));
+    } catch (e) { showError(e.message || $_('recipe_view_ext.could_not_delete')); }
   }
 </script>
 
@@ -124,37 +124,37 @@
   </header>
 
   {#if loading}
-    <Spinner block label="Loading…" />
+    <Spinner block label={$_('pantry_editor_ext.loading')} />
   {:else}
     <div class="meta-row">
-      <span class="meta">{total} {total === 1 ? 'item' : 'items'}</span>
-      <span class="meta accent-meta">{usedTotal} {usedTotal === 1 ? 'use' : 'uses'} across recipes</span>
+      <span class="meta">{total} {total === 1 ? $_('manage_pantry_categories_ext.item') : $_('manage_pantry_categories_ext.items')}</span>
+      <span class="meta accent-meta">{$_('manage_taxonomy_list_ext.other_across_recipes', { values: { v0: usedTotal } })}</span>
       {#if unusedCount > 0}
         <button type="button" class="unused-chip" class:active={unusedOnly}
           on:click={() => unusedOnly = !unusedOnly}
-          title={unusedOnly ? 'Show all items' : 'Show only items no recipe uses'}>
+          title={unusedOnly ? $_('manage_taxonomy_list_ext.show_all_items') : $_('manage_taxonomy_list_ext.show_only_items_no_recipe')}>
           <span class="material-symbols-rounded">filter_alt</span>
-          {unusedCount} unused
+          {$_('manage_taxonomy_list_ext.unused', { values: { v0: unusedCount } })}
         </button>
       {/if}
       {#if items.length > 1}
         <div class="sort-wrap">
-          <label class="sort-label" for="sort-{title}">Sort</label>
+          <label class="sort-label" for="sort-{title}">{$_('cookbook_view_ext.sort')}</label>
           <select id="sort-{title}" class="sort-select" bind:value={sortMode}>
             <option value="name">A-Z</option>
-            <option value="most">Most used</option>
-            <option value="least">Least used</option>
+            <option value="most">{$_('manage_taxonomy_list_ext.most_used')}</option>
+            <option value="least">{$_('manage_taxonomy_list_ext.least_used')}</option>
           </select>
         </div>
       {/if}
     </div>
     {#if items.length > 0}
-      <input class="input filter" type="search" placeholder="Filter…" bind:value={filter} />
+      <input class="input filter" type="search" placeholder={$_('manage_cookbooks_ext.filter')} bind:value={filter} />
     {/if}
     {#if items.length === 0}
-      <p class="empty">Nothing here yet — values appear once you add them to a recipe.</p>
+      <p class="empty">{$_('manage_taxonomy_list_ext.nothing_here_yet_values_appear')}</p>
     {:else if filtered.length === 0}
-      <p class="empty">No items match "{filter}".</p>
+      <p class="empty">{$_('manage_cookbooks_ext.no_items_match', { values: { v0: filter } })}</p>
     {:else}
       <ul class="row-list">
         {#each filtered as it (it.name)}
@@ -174,12 +174,12 @@
               </div>
             {:else}
               <span class="row-name">{it.name}</span>
-              <span class="row-count">{it.count} {it.count === 1 ? 'use' : 'uses'}</span>
+              <span class="row-count">{it.count} {it.count === 1 ? $_('manage_taxonomy_list_ext.use') : $_('manage_taxonomy_list_ext.uses')}</span>
               <div class="row-actions">
-                <button class="btn-icon small" on:click={() => startEdit(it)} aria-label="Rename" title="Rename">
+                <button class="btn-icon small" on:click={() => startEdit(it)} aria-label={$_('manage_taxonomy_list_ext.rename')} title={$_('manage_taxonomy_list_ext.rename')}>
                   <span class="material-symbols-rounded">edit</span>
                 </button>
-                <button class="btn-icon small danger" on:click={() => remove(it)} aria-label="Delete" title="Delete">
+                <button class="btn-icon small danger" on:click={() => remove(it)} aria-label={$_('pantry_view_ext.delete')} title={$_('pantry_view_ext.delete')}>
                   <span class="material-symbols-rounded">delete</span>
                 </button>
               </div>

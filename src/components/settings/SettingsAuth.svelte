@@ -128,7 +128,7 @@
     },
     {
       id: 'custom',
-      name: 'Custom / Generic OIDC',
+      name: $_('settings_auth_ext.custom_generic_oidc'),
       icon: 'badge',
       defaults: {
         scope: 'openid profile email',
@@ -267,8 +267,8 @@
         body: JSON.stringify(body),
       });
       const data = await r.json();
-      if (!r.ok) { showError(data?.error || 'Save failed'); return; }
-      showSuccess(isEdit ? 'Provider updated' : 'Provider created');
+      if (!r.ok) { showError(data?.error || $_('pantry_editor.errors.save_failed')); return; }
+      showSuccess(isEdit ? $_('settings_auth_ext.provider_updated') : $_('settings_auth_ext.provider_created'));
       oidcEditing = null;
       await loadData();
     } catch (e) {
@@ -292,7 +292,7 @@
   }
 
   async function deleteProvider(p) {
-    if (!confirm(`Delete provider "${p.display_name || p.issuer_url}"? Linked users will lose this sign-in option.`)) return;
+    if (!confirm($_('settings_auth_ext.delete_provider_linked_users_lose', { values: { v0: p.display_name || p.issuer_url } }))) return;
     oidcBusy = true;
     try {
       const r = await fetch(apiUrl(`/api/admin/oidc/providers/${p.id}`), {
@@ -300,7 +300,7 @@
       });
       if (!r.ok) {
         const data = await r.json().catch(() => ({}));
-        showError(data?.error || 'Delete failed'); return;
+        showError(data?.error || $_('cook_diary_ext.delete_failed')); return;
       }
       showSuccess($_('settings_auth_extra.toast.provider_deleted'));
       await loadData();
@@ -314,16 +314,16 @@
       showError($_('settings_auth_extra.toast.need_active_provider'));
       return;
     }
-    if (!next && !confirm('Disable password login? Users without an OIDC link will not be able to sign in until you re-enable it. RECOVERY_TOKEN will still work.')) return;
+    if (!next && !confirm($_('settings_auth_ext.disable_password_login_users_without'))) return;
     try {
       const r = await fetch(apiUrl('/api/admin/oidc/password-login'), {
         method: 'PUT', credentials: 'include', headers: _csrfHeaders(),
         body: JSON.stringify({ enabled: next }),
       });
       const data = await r.json();
-      if (!r.ok) { showError(data?.error || 'Save failed'); return; }
+      if (!r.ok) { showError(data?.error || $_('pantry_editor.errors.save_failed')); return; }
       enablePasswordLogin = !!data.enable_email_password_login;
-      showSuccess(enablePasswordLogin ? 'Password login enabled' : 'Password login disabled');
+      showSuccess(enablePasswordLogin ? $_('settings_auth_ext.password_login_enabled') : $_('settings_auth_ext.password_login_disabled'));
     } catch { showError($_('settings_auth_extra.toast.cant_reach_server')); }
   }
 
@@ -343,7 +343,7 @@
       <div class="setting-row">
         <div>
           <span class="setting-label">{$_('settings_auth_extra.user_mgmt_required')}</span>
-          <div class="setting-desc">Single Sign-On is scoped to user accounts, so User Management has to be enabled first. Set it up in <strong>Settings → User Management</strong>, then come back here.</div>
+          <div class="setting-desc">{$_('settings_auth_ext.single_sign_scoped_user_accounts')} <strong>{$_('settings_auth_ext.settings_user_management')}</strong>{$_('settings_auth_ext.then_come_back_here')}</div>
         </div>
       </div>
     </div>
@@ -352,7 +352,7 @@
       <div class="setting-row">
         <div>
           <span class="setting-label">{$_('settings_auth_extra.admin_only')}</span>
-          <div class="setting-desc">Only admins can configure identity providers. If you need this access, ask the admin of this CookTrace instance to promote your account.</div>
+          <div class="setting-desc">{$_('settings_auth_ext.only_admins_can_configure_identity')}</div>
         </div>
       </div>
     </div>
@@ -361,11 +361,11 @@
       <div class="setting-row" style="display:flex;flex-direction:column;align-items:stretch;gap:10px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
           <div>
-            <span class="setting-label">OIDC Providers (Single Sign-On)</span>
-            <div class="setting-desc">Authentik, Keycloak, Pocket ID, Authelia, Auth0, Google, etc. Users sign in with their existing identity provider.</div>
+            <span class="setting-label">{$_('settings_auth_ext.oidc_providers_single_sign')}</span>
+            <div class="setting-desc">{$_('settings_auth_ext.authentik_keycloak_pocket_id_authelia')}</div>
           </div>
           <button class="btn btn-secondary" style="height:32px;font-size:12px;padding:0 12px;white-space:nowrap" on:click={startCreateProvider}>
-            + Add Provider
+            {$_('settings_auth_ext.add_provider')}
           </button>
         </div>
 
@@ -376,27 +376,27 @@
               <span class="oidc-name">
                 {p.display_name || p.issuer_url}
                 {#if p.env_locked}
-                  <span class="env-lock-badge" title="Configured via environment variables — edit your .env / docker-compose to change">
+                  <span class="env-lock-badge" title={$_('settings_auth_ext.configured_via_environment_variables_edit')}>
                     <span class="material-symbols-rounded" style="font-size:12px">lock</span>
                     env
                   </span>
                 {/if}
               </span>
-              <span class="text-3 text-sm">{p.issuer_url} · link {p.auto_link_verified_email ? 'on' : 'off'} · register {p.auto_register_new_users ? 'on' : 'off'}{!p.is_active ? ' · disabled' : ''}</span>
+              <span class="text-3 text-sm">{$_('settings_auth_ext.link_register', { values: { v0: p.issuer_url, v1: (p.auto_link_verified_email ? $_('settings_auth_ext.text') : $_('settings_auth_ext.off')), v2: (p.auto_register_new_users ? $_('settings_auth_ext.text') : $_('settings_auth_ext.off')), v3: !p.is_active ? ' ' + $_('settings_auth_ext.disabled') : '' } })}</span>
             </div>
             <div class="oidc-actions">
-              <button class="btn-icon" title="Test discovery" on:click={() => testProvider(p.id)} disabled={oidcBusy}>
+              <button class="btn-icon" title={$_('settings_auth_ext.test_discovery')} on:click={() => testProvider(p.id)} disabled={oidcBusy}>
                 <span class="material-symbols-rounded">network_check</span>
               </button>
               {#if p.env_locked}
-                <button class="btn-icon" title="Configured via environment — read-only" disabled>
+                <button class="btn-icon" title={$_('settings_auth_ext.configured_via_environment_read_only')} disabled>
                   <span class="material-symbols-rounded" style="opacity:0.4">lock</span>
                 </button>
               {:else}
-                <button class="btn-icon" title="Edit" on:click={() => startEditProvider(p)} disabled={oidcBusy}>
+                <button class="btn-icon" title={$_('pantry_view_ext.edit')} on:click={() => startEditProvider(p)} disabled={oidcBusy}>
                   <span class="material-symbols-rounded">edit</span>
                 </button>
-                <button class="btn-icon" title="Delete" on:click={() => deleteProvider(p)} disabled={oidcBusy}>
+                <button class="btn-icon" title={$_('pantry_view_ext.delete')} on:click={() => deleteProvider(p)} disabled={oidcBusy}>
                   <span class="material-symbols-rounded" style="color:var(--danger)">delete</span>
                 </button>
               {/if}
@@ -405,7 +405,7 @@
         {/each}
 
         {#if !oidcProviders.length}
-          <p class="text-3 text-sm" style="margin:0">No providers configured yet. Click <strong>+ Add provider</strong> to set one up, or define them in your <code>.env</code> using the <code>OIDC_*</code> variables (see README).</p>
+          <p class="text-3 text-sm" style="margin:0">{$_('settings_auth_ext.no_providers_configured_yet_click')} <strong>{$_('settings_auth_ext.add_provider_2')}</strong> {$_('settings_auth_ext.set_one_up_define_them')} <code>.env</code> {$_('settings_auth_ext.using')} <code>OIDC_*</code> {$_('settings_auth_ext.variables_see_readme')}</p>
         {/if}
 
         {#if oidcTestResult}
@@ -459,29 +459,29 @@
               <input class="input" bind:value={oidcEditing.display_name} placeholder={oidcPreset.defaults.display_name || 'Authentik / Pocket ID / Google'} />
             </div>
             <div class="form-group">
-              <label class="form-label">Issuer URL *</label>
+              <label class="form-label">{$_('settings_auth_ext.issuer_url')}</label>
               <input class="input" bind:value={oidcEditing.issuer_url} placeholder={oidcPreset.issuer_hint} autocomplete="url" />
             </div>
             <div class="form-group">
-              <label class="form-label">Client ID *</label>
+              <label class="form-label">{$_('settings_auth_ext.client_id')}</label>
               <input class="input" bind:value={oidcEditing.client_id} autocomplete="off" />
             </div>
             <div class="form-group">
-              <label class="form-label">Client Secret {oidcEditing.id ? '(leave blank to keep existing)' : '*'}</label>
+              <label class="form-label">{$_('settings_auth_ext.client_secret', { values: { v0: oidcEditing.id ? $_('settings_auth_ext.leave_blank_keep_existing') : '*' } })}</label>
               <input class="input" type="password" bind:value={oidcEditing.client_secret} autocomplete="off" />
             </div>
             <div class="form-group">
-              <label class="form-label">Redirect URIs *</label>
+              <label class="form-label">{$_('settings_auth_ext.redirect_uris')}</label>
               {#each oidcEditing.redirect_uris as uri, i}
                 <div style="display:flex;gap:6px;margin-bottom:4px">
                   <input class="input" style="flex:1" bind:value={oidcEditing.redirect_uris[i]} placeholder="https://cooktrace.app/api/auth/oidc/callback/{oidcEditing.id || ':providerId'}" />
                   {#if oidcEditing.redirect_uris.length > 1}
-                    <button class="btn-icon" on:click={() => removeRedirectUri(i)} title="Remove"><span class="material-symbols-rounded">close</span></button>
+                    <button class="btn-icon" on:click={() => removeRedirectUri(i)} title={$_('shopping_ext.remove')}><span class="material-symbols-rounded">close</span></button>
                   {/if}
                 </div>
               {/each}
-              <button class="btn btn-ghost btn-sm" type="button" on:click={addRedirectUri}>+ Add Redirect URI</button>
-              <div class="text-3 text-sm" style="margin-top:4px">Must match exactly what your IdP has configured. The path is <code>/api/auth/oidc/callback/&lt;provider-id&gt;</code> under your CookTrace base URL.</div>
+              <button class="btn btn-ghost btn-sm" type="button" on:click={addRedirectUri}>{$_('settings_auth_ext.add_redirect_uri')}</button>
+              <div class="text-3 text-sm" style="margin-top:4px">{$_('settings_auth_ext.must_match_exactly_what_idp')} <code>/api/auth/oidc/callback/&lt;provider-id&gt;</code> {$_('settings_auth_ext.under_cooktrace_base_url')}</div>
             </div>
             <div class="form-group">
               <label class="form-label">{$_('settings_auth_extra.scope')}</label>
@@ -490,54 +490,54 @@
             <div class="form-group">
               <label class="form-label">{$_('settings_auth_extra.token_endpoint_auth_method')}</label>
               <select class="select" bind:value={oidcEditing.token_endpoint_auth_method}>
-                <option value="client_secret_post">client_secret_post (default)</option>
+                <option value="client_secret_post">{$_('settings_auth_ext.client_secret_post_default')}</option>
                 <option value="client_secret_basic">client_secret_basic</option>
-                <option value="none">none (PKCE-only public client)</option>
+                <option value="none">{$_('settings_auth_ext.none_pkce_only_public_client')}</option>
               </select>
             </div>
             <div class="setting-row" style="padding:0">
               <div>
-                <span class="setting-label">Auto-Link Existing Users (Verified Email)</span>
+                <span class="setting-label">{$_('settings_auth_ext.auto_link_existing_users_verified')}</span>
                 <div class="setting-desc">{@html $_('settings_auth_extra.auto_link_desc_html')}</div>
               </div>
               <Toggle checked={!!oidcEditing.auto_link_verified_email} on:change={e => oidcEditing.auto_link_verified_email = e.detail ? 1 : 0} />
             </div>
             <div class="setting-row" style="padding:0">
               <div>
-                <span class="setting-label">Auto-Register New Users</span>
-                <div class="setting-desc">Allow anyone with an account at this IdP to create a brand-new CookTrace account on first sign-in. OFF = admin must invite first. Leave OFF for shared IdPs (Google, work SSO) unless you actually want blanket onboarding.</div>
+                <span class="setting-label">{$_('settings_auth_ext.auto_register_new_users')}</span>
+                <div class="setting-desc">{$_('settings_auth_ext.allow_anyone_account_idp_create')}</div>
               </div>
               <Toggle checked={!!oidcEditing.auto_register_new_users} on:change={e => oidcEditing.auto_register_new_users = e.detail ? 1 : 0} />
             </div>
             <div class="setting-row" style="padding:0">
               <div>
                 <span class="setting-label">{$_('settings_auth_extra.provider_active')}</span>
-                <div class="setting-desc">Inactive providers won't show on the Login page.</div>
+                <div class="setting-desc">{$_('settings_auth_ext.inactive_providers_won_t_show')}</div>
               </div>
               <Toggle checked={!!oidcEditing.is_active} on:change={e => oidcEditing.is_active = e.detail ? 1 : 0} />
             </div>
             {#if !oidcPreset.hides?.includes('admin_group_claim')}
               <div class="form-group">
-                <label class="form-label">Admin Group Claim (Optional)</label>
+                <label class="form-label">{$_('settings_auth_ext.admin_group_claim_optional')}</label>
                 <input class="input" bind:value={oidcEditing.admin_group_claim} placeholder="groups" />
-                <div class="text-3 text-sm">Name of the claim that lists user groups. Common: <code>groups</code>.</div>
+                <div class="text-3 text-sm">{$_('settings_auth_ext.name_claim_lists_user_groups')} <code>groups</code>.</div>
               </div>
             {/if}
             {#if !oidcPreset.hides?.includes('admin_group_value')}
               <div class="form-group">
-                <label class="form-label">Admin Group Value (Optional)</label>
+                <label class="form-label">{$_('settings_auth_ext.admin_group_value_optional')}</label>
                 <input class="input" bind:value={oidcEditing.admin_group_value} placeholder={$_('settings_auth_extra.admin_group_value_ph')} />
-                <div class="text-3 text-sm">If a user's groups claim contains this value, they're set to admin on each login.</div>
+                <div class="text-3 text-sm">{$_('settings_auth_ext.if_user_s_groups_claim')}</div>
               </div>
             {/if}
             <div class="form-group">
-              <label class="form-label">Logo URL (Optional)</label>
+              <label class="form-label">{$_('settings_auth_ext.logo_url_optional')}</label>
               <input class="input" bind:value={oidcEditing.logo_url} placeholder="https://…/authentik.png" />
             </div>
             <div style="display:flex;gap:8px;margin-top:8px">
               <button class="btn btn-ghost" style="flex:1" on:click={cancelProviderEdit}>{$_('settings_auth_extra.cancel')}</button>
               <button class="btn btn-primary" style="flex:1" on:click={saveProvider} disabled={oidcBusy}>
-                {oidcBusy ? 'Saving…' : (oidcEditing.id ? 'Save Changes' : 'Create Provider')}
+                {oidcBusy ? $_('cook_diary_ext.saving') : (oidcEditing.id ? 'Save Changes' : 'Create Provider')}
               </button>
             </div>
           </div>
@@ -549,7 +549,7 @@
         <div>
           <span class="setting-label">{$_('settings_auth_extra.allow_password_login')}</span>
           <div class="setting-desc">
-            When off, users sign in only via OIDC. Recovery still works via the <code>RECOVERY_TOKEN</code> env var.
+            {$_('settings_auth_ext.off_users_sign_only_via')} <code>RECOVERY_TOKEN</code> {$_('settings_auth_ext.env_var')}
             {#if passwordLoginEnvLocked}
               {@html $_('settings_auth_extra.env_locked_html')}
             {/if}

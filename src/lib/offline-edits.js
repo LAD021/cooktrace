@@ -18,6 +18,7 @@
  */
 
 import { SYNC_FIELDS } from './sync-fields.js';
+import { i18nText } from './i18n-text.js';
 
 /** Was this the server being unreachable, rather than a real answer? */
 export function isOfflineError(err) {

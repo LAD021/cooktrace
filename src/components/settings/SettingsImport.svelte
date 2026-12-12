@@ -129,7 +129,7 @@
       // Default: every recipe ticked.
       selected = new Set((res.recipes || []).map(r => r.idx));
     } catch (err) {
-      showError(err.message || 'Could not read this zip');
+      showError(err.message || $_('settings_import_ext.could_not_read_zip'));
       pickedFile = null;
     } finally {
       scanning = false;
@@ -191,7 +191,7 @@
         showError($_('settings_import_ct.summary_failed', { values: { count: summary.failed.length } }));
       }
     } catch (err) {
-      showError(err.message || 'Import failed');
+      showError(err.message || $_('recipes_ext.import_failed'));
     } finally {
       committing = false;
       phase = 'idle';
@@ -224,10 +224,10 @@
       <button class="btn btn-primary" disabled={scanning} on:click={() => fileInput?.click()}>
         {#if scanning}
           <span class="material-symbols-rounded spin">progress_activity</span>
-          {phase === 'uploading' ? `Uploading ${uploadPercent}%` : 'Scanning…'}
+          {phase === 'uploading' ? `Uploading ${uploadPercent}%` : $_('pantry_item_sheet_ext.scanning')}
         {:else}
           <span class="material-symbols-rounded">upload_file</span>
-          Choose File
+          {$_('settings_import_ext.choose_file')}
         {/if}
       </button>
     </div>
@@ -238,12 +238,12 @@
       <div class="progress-row">
         <div class="progress-label">
           {#if phase === 'uploading'}
-            Uploading <strong>{uploadPercent}%</strong>
+            {$_('settings_import_ext.uploading')} <strong>{uploadPercent}%</strong>
             <span class="muted">· {_fmtBytes(uploadLoaded)} / {_fmtBytes(uploadTotal)}</span>
           {:else}
             <span class="material-symbols-rounded spin">progress_activity</span>
-            Scanning archive on the server
-            <span class="muted">· this can take a moment for big backups</span>
+            {$_('settings_import_ext.scanning_archive_server')}
+            <span class="muted">{$_('settings_import_ext.can_take_moment_big_backups')}</span>
           {/if}
         </div>
         <div class="progress-track">
@@ -269,10 +269,10 @@
       <div class="picker-head">
         <div>
           <div class="picker-title">
-            Found {manifest.count} {manifest.count === 1 ? 'recipe' : 'recipes'}
+            {$_('settings_import_ext.found_other', { values: { v0: manifest.count } })}
           </div>
           <div class="picker-sub">
-            <strong>{selected.size}</strong> selected · {pickedFile?.name}
+            <strong>{selected.size}</strong> {$_('settings_import_ext.selected', { values: { v0: pickedFile?.name } })}
           </div>
         </div>
         <div class="picker-bulk">
@@ -296,7 +296,7 @@
               {:else if r.img_url}
                 <img src={resolveAssetUrl(r.img_url)} alt="" class="thumb" />
               {:else if r.has_image_asset}
-                <span class="thumb thumb-stub" title="Image included in archive">
+                <span class="thumb thumb-stub" title={$_('settings_import_ext.image_included_archive')}>
                   <span class="material-symbols-rounded">image</span>
                 </span>
               {:else}
@@ -309,13 +309,13 @@
                 <span class="row-meta">
                   <span class="badge">{sourceLabel(r.source)}</span>
                   {#if r.ingredient_count > 0}
-                    <span class="muted">{r.ingredient_count} ing</span>
+                    <span class="muted">{$_('settings_import_ext.ing', { values: { v0: r.ingredient_count } })}</span>
                   {/if}
                   {#if r.step_count > 0}
-                    <span class="muted">· {r.step_count} steps</span>
+                    <span class="muted">{$_('settings_import_ext.steps', { values: { v0: r.step_count } })}</span>
                   {/if}
                   {#if r.has_image_asset}
-                    <span class="muted">· img</span>
+                    <span class="muted">{$_('settings_import_ext.img')}</span>
                   {/if}
                 </span>
               </span>
@@ -331,7 +331,7 @@
         </label>
         <label class="opt">
           <input type="checkbox" bind:checked={addToPantry} />
-          <span>Link ingredients to your Pantry (matches existing, creates new)</span>
+          <span>{$_('settings_import_ext.link_ingredients_pantry_matches_existing')}</span>
         </label>
         <label class="opt">
           <input type="checkbox" bind:checked={applyTags} />
@@ -339,12 +339,12 @@
         </label>
         <label class="opt">
           <input type="checkbox" bind:checked={importCategories} />
-          <span>Import the source's categories (auto-creates new ones in your catalog)</span>
+          <span>{$_('settings_import_ext.import_source_s_categories_auto')}</span>
         </label>
         {#if hasTimelineInZip}
           <label class="opt">
             <input type="checkbox" bind:checked={importTimeline} />
-            <span>Bring Mealie cook history into the Diary ({totalTimelineEvents} event{totalTimelineEvents === 1 ? '' : 's'} found)</span>
+            <span>{$_('settings_import_ext.bring_mealie_cook_history_into', { values: { v0: totalTimelineEvents } })}</span>
           </label>
         {/if}
         <div class="opt opt-row">
@@ -357,7 +357,7 @@
         </div>
         {#if dedup === 'skip' && hasTimelineInZip}
           <p class="opt-hint">
-            Cook history still lands on existing recipes when they're skipped — only the recipe row itself is left alone.
+            {$_('settings_import_ext.cook_history_still_lands_existing')}
           </p>
         {/if}
       </div>
@@ -366,12 +366,12 @@
         <div class="progress-row">
           <div class="progress-label">
             {#if phase === 'uploading'}
-              Uploading <strong>{uploadPercent}%</strong>
+              {$_('settings_import_ext.uploading')} <strong>{uploadPercent}%</strong>
               <span class="muted">· {_fmtBytes(uploadLoaded)} / {_fmtBytes(uploadTotal)}</span>
             {:else}
               <span class="material-symbols-rounded spin">progress_activity</span>
-              Writing recipes
-              <span class="muted">· this is the slow part for image-heavy archives</span>
+              {$_('settings_import_ext.writing_recipes')}
+              <span class="muted">{$_('settings_import_ext.slow_part_image_heavy_archives')}</span>
             {/if}
           </div>
           <div class="progress-track">
@@ -392,9 +392,9 @@
         >
           {#if committing}
             <span class="material-symbols-rounded spin">progress_activity</span>
-            {phase === 'uploading' ? `Uploading ${uploadPercent}%` : 'Importing…'}
+            {phase === 'uploading' ? `Uploading ${uploadPercent}%` : $_('recipes_ext.importing')}
           {:else}
-            Import {selected.size} {selected.size === 1 ? 'Recipe' : 'Recipes'}
+            {$_('settings_import_ext.import_other', { values: { v0: selected.size } })}
           {/if}
         </button>
       </div>

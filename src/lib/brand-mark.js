@@ -1,3 +1,5 @@
+import { i18nText } from './i18n-text.js';
+
 /**
  * brand-mark.js — inline SVG fragment of the CookTrace mark for use
  * inside share cards (recipe + shopping). Simplified vs the app icon

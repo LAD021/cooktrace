@@ -1,3 +1,5 @@
+import { i18nText } from './i18n-text.js';
+
 /**
  * pantry-categories.js — canonical category list for pantry items.
  *
@@ -8,33 +10,33 @@
  * unset (null) and the row sorts under "Uncategorized".
  */
 export const PANTRY_CATEGORIES = [
-  { id: 'produce',   label: 'Produce',          icon: 'eco' },
-  { id: 'meat',      label: 'Meat',             icon: 'restaurant' },
-  { id: 'poultry',   label: 'Poultry',          icon: 'egg_alt' },
-  { id: 'seafood',   label: 'Seafood',          icon: 'set_meal' },
-  { id: 'dairy',     label: 'Dairy & eggs',     icon: 'local_drink' },
-  { id: 'grain',     label: 'Grains & pasta',   icon: 'grain' },
-  { id: 'baking',    label: 'Baking',           icon: 'cake' },
-  { id: 'spice',     label: 'Spices & herbs',   icon: 'local_florist' },
-  { id: 'condiment', label: 'Condiments',       icon: 'lunch_dining' },
-  { id: 'oil',       label: 'Oils & vinegar',   icon: 'opacity' },
-  { id: 'canned',    label: 'Canned & jarred',  icon: 'inventory_2' },
-  { id: 'frozen',    label: 'Frozen',           icon: 'ac_unit' },
-  { id: 'beverage',  label: 'Beverages',        icon: 'local_cafe' },
-  { id: 'snack',     label: 'Snacks',           icon: 'cookie' },
-  { id: 'other',     label: 'Other',            icon: 'kitchen' },
+  { id: 'produce',   get label() { return i18nText('pantry-categories_ext.produce'); },          icon: 'eco' },
+  { id: 'meat',      get label() { return i18nText('pantry-categories_ext.meat'); },             icon: 'restaurant' },
+  { id: 'poultry',   get label() { return i18nText('pantry-categories_ext.poultry'); },          icon: 'egg_alt' },
+  { id: 'seafood',   get label() { return i18nText('pantry-categories_ext.seafood'); },          icon: 'set_meal' },
+  { id: 'dairy',     get label() { return i18nText('pantry-categories_ext.dairy_eggs'); },     icon: 'local_drink' },
+  { id: 'grain',     get label() { return i18nText('pantry-categories_ext.grains_pasta'); },   icon: 'grain' },
+  { id: 'baking',    get label() { return i18nText('pantry-categories_ext.baking'); },           icon: 'cake' },
+  { id: 'spice',     get label() { return i18nText('pantry-categories_ext.spices_herbs'); },   icon: 'local_florist' },
+  { id: 'condiment', get label() { return i18nText('pantry-categories_ext.condiments'); },       icon: 'lunch_dining' },
+  { id: 'oil',       get label() { return i18nText('pantry-categories_ext.oils_vinegar'); },   icon: 'opacity' },
+  { id: 'canned',    get label() { return i18nText('pantry-categories_ext.canned_jarred'); },  icon: 'inventory_2' },
+  { id: 'frozen',    get label() { return i18nText('pantry-categories_ext.frozen'); },           icon: 'ac_unit' },
+  { id: 'beverage',  get label() { return i18nText('pantry-categories_ext.beverages'); },        icon: 'local_cafe' },
+  { id: 'snack',     get label() { return i18nText('pantry-categories_ext.snacks'); },           icon: 'cookie' },
+  { id: 'other',     get label() { return i18nText('pantry-categories_ext.other'); },            icon: 'kitchen' },
 ];
 
 const _byId = new Map(PANTRY_CATEGORIES.map(c => [c.id, c]));
 
 export function categoryLabel(id) {
-  if (!id) return 'Uncategorized';
+  if (!id) return i18nText('pantry_ext.uncategorized_2');
   // Server hydrate now returns the joined category as an object
   // ({ id, name, slug, icon, color }) instead of a slug string. Be
   // defensive so callers passing either shape keep working. Without
   // this, an object id misses the Map lookup and the caller renders
   // `[object Object]` as the label.
-  if (typeof id === 'object') return id.name || id.label || 'Uncategorized';
+  if (typeof id === 'object') return id.name || id.label || i18nText('pantry-categories_ext.uncategorized');
   return _byId.get(id)?.label || id;
 }
 

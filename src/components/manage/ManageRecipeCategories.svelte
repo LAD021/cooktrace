@@ -39,7 +39,7 @@
   async function load() {
     loading = true;
     try { categories = await NtApi.getRecipeCategories(); }
-    catch (e) { showError(e.message || 'Could not load categories'); categories = []; }
+    catch (e) { showError(e.message || $_('manage_recipe_categories_ext.could_not_load_categories')); categories = []; }
     finally { loading = false; }
   }
   onMount(load);
@@ -55,13 +55,13 @@
       categories = categories.map(x => x.id === c.id ? updated : x);
       cancelEdit();
       showSuccess($_('manage_recipe_cats.toast.saved'));
-    } catch (e) { showError(e.message || 'Could not save'); }
+    } catch (e) { showError(e.message || $_('recipe_view_ext.could_not_save')); }
   }
 
   async function remove(c) {
     const ok = await confirmDialog({
-      title: `Delete "${c.name}"?`,
-      message: 'Recipes in this category keep their data — they just lose the category label.',
+      title: $_('cookbook_view_ext.delete', { values: { v0: c.name } }),
+      message: $_('manage_recipe_categories_ext.recipes_category_keep_their_data'),
       confirmText: 'Delete',
       dangerous: true,
     });
@@ -69,7 +69,7 @@
     try {
       await NtApi.deleteRecipeCategory(c.id);
       categories = categories.filter(x => x.id !== c.id);
-    } catch (e) { showError(e.message || 'Could not delete'); }
+    } catch (e) { showError(e.message || $_('recipe_view_ext.could_not_delete')); }
   }
 
   // ── Drag-and-drop reorder ───────────────────────────────────────
@@ -110,7 +110,7 @@
     next.splice(insertAt, 0, moved);
     categories = next;
     try { await NtApi.reorderRecipeCategories(next.map(c => c.id)); }
-    catch (err) { showError(err.message || 'Could not save order'); }
+    catch (err) { showError(err.message || $_('shopping_ext.could_not_save_order')); }
   }
   function _onDragEnd() { draggingId = null; dragOverId = null; }
 
@@ -124,7 +124,7 @@
       newName = '';
       newColor = SWATCHES[0];
       showSuccess($_('manage_recipe_cats.toast.category_added'));
-    } catch (e) { showError(e.message || 'Could not add'); }
+    } catch (e) { showError(e.message || $_('recipes_ext.could_not_add')); }
     finally { creating = false; }
   }
 </script>
@@ -132,17 +132,17 @@
 <div class="mgr">
   <header class="mgr-head">
     <h2>{$_('manage_recipe_cats.title')}</h2>
-    <p class="mgr-desc">One category per recipe. Used for the badge above each recipe title and for filtering on the Recipes page.</p>
+    <p class="mgr-desc">{$_('manage_recipe_categories_ext.one_category_per_recipe_used')}</p>
   </header>
 
   {#if loading}
-    <Spinner block label="Loading…" />
+    <Spinner block label={$_('pantry_editor_ext.loading')} />
   {:else if categories.length === 0}
-    <p class="empty">No categories yet. Add one below.</p>
+    <p class="empty">{$_('manage_pantry_categories_ext.no_categories_yet_add_one')}</p>
   {:else}
-    <input class="input filter" type="search" placeholder="Filter…" bind:value={filter} />
+    <input class="input filter" type="search" placeholder={$_('manage_cookbooks_ext.filter')} bind:value={filter} />
     {#if filteredEmpty}
-      <p class="empty">No items match "{filter}".</p>
+      <p class="empty">{$_('manage_cookbooks_ext.no_items_match', { values: { v0: filter } })}</p>
     {:else}
     <ul class="row-list">
       {#each filtered as c (c.id)}
@@ -156,7 +156,7 @@
           on:drop={(e) => _onDrop(c, e)}
           on:dragend={_onDragEnd}>
           {#if editingId === null}
-            <span class="grip" title="Drag to reorder" aria-hidden="true">
+            <span class="grip" title={$_('shopping_ext.drag_reorder')} aria-hidden="true">
               <span class="material-symbols-rounded">drag_indicator</span>
             </span>
           {/if}
@@ -172,7 +172,7 @@
                 {/each}
                 <button class="swatch none" class:active={!editColor}
                   on:click={() => editColor = null}
-                  aria-label="No color" type="button"></button>
+                  aria-label={$_('recipe_editor_ext.no_color')} type="button"></button>
               </div>
               <div class="row-actions">
                 <button class="btn btn-secondary tiny" on:click={cancelEdit}>{$_('manage_recipe_cats.cancel')}</button>
@@ -187,20 +187,20 @@
                 <button type="button" class="usage-pill linked"
                   title={`View the ${c.recipe_count} recipe${c.recipe_count === 1 ? '' : 's'} in this category`}
                   on:click={() => push(`/recipes?category=${c.slug}`)}>
-                  {c.recipe_count} {c.recipe_count === 1 ? 'recipe' : 'recipes'}
+                  {c.recipe_count} {c.recipe_count === 1 ? $_('recipes_ext.recipe') : $_('recipes_ext.recipes')}
                 </button>
               {:else}
-                <span class="usage-pill zero" title="No recipes use this category">
-                  {c.recipe_count} recipes
+                <span class="usage-pill zero" title={$_('manage_recipe_categories_ext.no_recipes_use_category')}>
+                  {$_('manage_recipe_categories_ext.recipes', { values: { v0: c.recipe_count } })}
                 </span>
               {/if}
             {/if}
             <span class="row-meta">/{c.slug}</span>
             <div class="row-actions">
-              <button class="btn-icon small" on:click={() => startEdit(c)} aria-label="Edit" title="Edit">
+              <button class="btn-icon small" on:click={() => startEdit(c)} aria-label={$_('pantry_view_ext.edit')} title={$_('pantry_view_ext.edit')}>
                 <span class="material-symbols-rounded">edit</span>
               </button>
-              <button class="btn-icon small danger" on:click={() => remove(c)} aria-label="Delete" title="Delete">
+              <button class="btn-icon small danger" on:click={() => remove(c)} aria-label={$_('pantry_view_ext.delete')} title={$_('pantry_view_ext.delete')}>
                 <span class="material-symbols-rounded">delete</span>
               </button>
             </div>
@@ -212,7 +212,7 @@
   {/if}
 
   <div class="add-row">
-    <input class="input" placeholder="New category name…" bind:value={newName}
+    <input class="input" placeholder={$_('manage_pantry_categories_ext.new_category_name')} bind:value={newName}
       on:keydown={(e) => { if (e.key === 'Enter') create(); }} />
     <div class="swatches">
       {#each SWATCHES as sw}
@@ -223,7 +223,7 @@
       {/each}
     </div>
     <button class="btn btn-primary" on:click={create} disabled={creating || !newName.trim()}>
-      {creating ? 'Adding…' : 'Add'}
+      {creating ? $_('recipes_ext.adding') : $_('recipes_ext.add')}
     </button>
   </div>
 </div>

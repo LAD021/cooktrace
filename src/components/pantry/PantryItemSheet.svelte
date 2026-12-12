@@ -310,7 +310,7 @@
       variantPickerOpen = false;
       variantPickerQuery = '';
       await _loadVariantContext();
-      showSuccess(parentId ? 'Added as a variant' : 'Detached from parent');
+      showSuccess(parentId ? $_('pantry_item_sheet_ext.added_variant') : $_('pantry_item_sheet_ext.detached_parent'));
       dispatch('changed', { item: updated });
       // Variant relationship moved; the parent (if any) and any sibling
       // rows in the host list won't be patched by the targeted `changed`
@@ -318,16 +318,16 @@
       // new hierarchy.
       dispatch('refresh');
     } catch (e) {
-      showError(e?.message || 'Could not update variant link');
+      showError(e?.message || $_('pantry_item_sheet_ext.could_not_update_variant_link'));
     }
   }
 
   async function _detachVariant() {
     const parent = variantContext.parentName || 'parent';
     const ok = await confirmDialog({
-      title: 'Detach from ' + parent + '?',
-      body: 'This variant becomes a standalone pantry item. Recipes that link to ' + parent + ' will no longer see this item as one of its variants.',
-      confirm: 'Detach',
+      title: $_('pantry_item_sheet_ext.detach_from_parent', { values: { v0: parent } }),
+      body: $_('pantry_item_sheet_ext.detach_becomes_standalone', { values: { v0: parent } }),
+      confirm: $_('pantry_item_sheet_ext.detach_2'),
     });
     if (!ok) return;
     await _setGenericParent(null);
@@ -377,7 +377,7 @@
       // Surface the underlying error so logcat / DevTools show what failed
       // when the toast isn't specific enough for triage.
       console.error('[pantry] _addNewVariant failed:', e);
-      showError(e?.message || 'Could not add variant');
+      showError(e?.message || $_('pantry_item_sheet_ext.could_not_add_variant'));
     }
   }
 
@@ -460,7 +460,7 @@
       if (updatedChild?.id) dispatch('changed', { item: updatedChild });
       dispatch('refresh');
     } catch (e) {
-      showError(e?.message || 'Could not link variant');
+      showError(e?.message || $_('pantry_item_sheet_ext.could_not_link_variant'));
     }
   }
 
@@ -477,10 +477,10 @@
         nutrition_source_variant_id: variantId,
       });
       item = updated;
-      showSuccess(variantId ? 'Pulling nutrition from variant' : 'Nutrition set to manual');
+      showSuccess(variantId ? $_('pantry_item_sheet_ext.pulling_nutrition_variant') : $_('pantry_item_sheet_ext.nutrition_set_manual'));
       dispatch('changed', { item: updated });
     } catch (e) {
-      showError(e?.message || 'Could not update nutrition source');
+      showError(e?.message || $_('pantry_item_sheet_ext.could_not_update_nutrition_source'));
     }
   }
 
@@ -589,7 +589,7 @@
       draft = { ...draft };
       comboCategoryRef?.acceptCreated(c.name);
       categoryNewOpen = false;
-    } catch (err) { showError(err.message || 'Could not create category'); }
+    } catch (err) { showError(err.message || $_('pantry_editor_ext.could_not_create_category')); }
   }
 
   // ── Barcode + OFF ──────────────────────────────────────────────────
@@ -619,7 +619,7 @@
       draft = { ...draft };
       downloadSuccess = true;
       setTimeout(() => downloadSuccess = false, 2000);
-    } catch (e) { showError(e.message || 'OFF lookup failed'); }
+    } catch (e) { showError(e.message || $_('pantry_editor.errors.off_lookup_failed')); }
     finally { downloading = false; }
   }
 
@@ -672,7 +672,7 @@
           offVerified = !!found;
         } catch { offVerified = false; }
       }, 3000);
-    } catch (e) { showError(e.message || 'Share to OFF failed'); }
+    } catch (e) { showError(e.message || $_('pantry_editor_ext.share_off_failed')); }
     finally { contributing = false; }
   }
 
@@ -762,7 +762,7 @@
         editing = false;
         draft = null;
       }
-    } catch (e) { showError(e.message || 'Save failed'); }
+    } catch (e) { showError(e.message || $_('pantry_editor.errors.save_failed')); }
     finally { saving = false; }
   }
 
@@ -784,8 +784,8 @@
       return;
     }
     const ok = await confirmDialog({
-      title: 'Remove from pantry?',
-      message: `"${item.name}" will be removed. Recipes referencing it stay; this just drops it from your library.`,
+      title: $_('pantry_ext.remove_pantry'),
+      message: $_('pantry_ext.removed_recipes_referencing_stay_just', { values: { v0: item.name } }),
       confirmText: 'Remove', dangerous: true,
     });
     if (!ok) return;
@@ -796,7 +796,7 @@
     if (!item || itemId == null) return;
     try {
       await NtApi.deletePantryItem(itemId, { cascade });
-      showSuccess(cascade ? 'Removed item + variants' : 'Removed');
+      showSuccess(cascade ? $_('pantry_item_sheet_ext.removed_item_variants') : $_('pantry_item_sheet_ext.removed'));
       const id = itemId;
       open = false;
       dispatch('deleted', { id });
@@ -806,7 +806,7 @@
       // 'deleted' event for the parent — refetch to keep the list
       // consistent with the new state.
       if (isGeneric && variantContext.children.length > 0) dispatch('refresh');
-    } catch (e) { showError(e.message || 'Delete failed'); }
+    } catch (e) { showError(e.message || $_('cook_diary_ext.delete_failed')); }
   }
 
   async function _confirmVariantDelete() {
@@ -841,18 +841,18 @@
     {#if item && !loading && !loadError}
       {#if editing}
         <button class="btn-icon danger" on:click={cancelEdit} disabled={saving}
-          aria-label="Cancel" title="Cancel">
+          aria-label={$_('recipes_ext.cancel')} title={$_('recipes_ext.cancel')}>
           <span class="material-symbols-rounded">undo</span>
         </button>
         <button class="btn-icon success" on:click={saveEdit} disabled={saving || imgUploading}
-          aria-label={saving ? 'Saving' : 'Save'} title={saving ? 'Saving…' : 'Save'}>
+          aria-label={saving ? $_('pantry_item_sheet_ext.saving') : $_('pantry_editor_ext.save')} title={saving ? $_('cook_diary_ext.saving') : $_('pantry_editor_ext.save')}>
           <span class="material-symbols-rounded">{saving ? 'progress_activity' : 'check'}</span>
         </button>
       {:else}
-        <button class="btn-icon" on:click={_startEdit} aria-label="Edit" title="Edit">
+        <button class="btn-icon" on:click={_startEdit} aria-label={$_('pantry_view_ext.edit')} title={$_('pantry_view_ext.edit')}>
           <span class="material-symbols-rounded">edit</span>
         </button>
-        <button class="btn-icon danger" on:click={deleteItem} aria-label="Delete" title="Delete">
+        <button class="btn-icon danger" on:click={deleteItem} aria-label={$_('pantry_view_ext.delete')} title={$_('pantry_view_ext.delete')}>
           <span class="material-symbols-rounded">delete</span>
         </button>
       {/if}
@@ -926,9 +926,9 @@
                   mode="single"
                   value={categoryName}
                   options={pantryCategories.map(c => ({ name: c.name, icon: c.icon, color: c.color }))}
-                  placeholder="Pick or create…"
+                  placeholder={$_('pantry_item_sheet_ext.pick_create')}
                   creatable={true}
-                  createLabel="Create category"
+                  createLabel={$_('pantry_editor_ext.create_category')}
                   on:select={onPantryCategorySelect}
                   on:create={openNewPantryCategoryDialog}
                   on:change={(e) => {
@@ -941,7 +941,7 @@
                 <div class="barcode-wrap">
                   <input class="input barcode-input" type="text" inputmode="numeric"
                     bind:value={draft.barcode} placeholder="optional" />
-                  <button type="button" class="barcode-scan-inline" aria-label="Scan barcode" title="Scan barcode"
+                  <button type="button" class="barcode-scan-inline" aria-label={$_('pantry_ext.scan_barcode')} title={$_('pantry_ext.scan_barcode')}
                     on:click={() => editorScannerOpen = true}>
                     <span class="material-symbols-rounded">barcode_scanner</span>
                   </button>
@@ -951,17 +951,17 @@
                 <div class="off-actions">
                   <button type="button" class="btn btn-secondary off-btn"
                     on:click={shareOrViewOnOFF} disabled={contributing}
-                    title={offProductExists ? 'Open this product on Open Food Facts' : !draft.name ? 'Name required' : 'Submit this item to OFF (requires OFF account in Settings)'}>
+                    title={offProductExists ? $_('pantry_editor_ext.open_product_open_food_facts') : !draft.name ? $_('diary.activity.errors.name_required') : $_('pantry_editor_ext.submit_item_off_requires_off')}>
                     <span class="material-symbols-rounded off-btn-ico">
                       {offProductExists ? 'open_in_new' : 'upload'}
                     </span>
-                    {contributing ? 'Uploading…' : offSuccess ? 'Submitted!' : offProductExists ? 'View on OFF' : 'Share to OFF'}
+                    {contributing ? $_('pantry_editor_ext.uploading') : offSuccess ? $_('pantry_editor_ext.submitted') : offProductExists ? $_('pantry_editor_ext.view_off') : $_('pantry_editor.actions.share_to_off')}
                   </button>
                   <button type="button" class="btn btn-secondary off-btn"
                     on:click={downloadFromOFF} disabled={downloading}
-                    title="Pull data from Open Food Facts">
+                    title={$_('pantry_editor_ext.pull_data_open_food_facts')}>
                     <span class="material-symbols-rounded off-btn-ico">download</span>
-                    {downloading ? 'Loading…' : downloadSuccess ? 'Updated!' : 'Refresh from OFF'}
+                    {downloading ? $_('pantry_editor_ext.loading') : downloadSuccess ? $_('pantry_editor_ext.updated') : $_('pantry_editor.actions.refresh_off')}
                   </button>
                 </div>
                 {#if offSuccess}
@@ -969,17 +969,17 @@
                     {#if offVerified === null}
                       <span class="off-verify-checking">
                         <span class="material-symbols-rounded off-verify-ico">hourglass_top</span>
-                        Verifying on Open Food Facts…
+                        {$_('pantry_editor_ext.verifying_open_food_facts')}
                       </span>
                     {:else if offVerified}
                       <span class="off-verify-ok">
                         <span class="material-symbols-rounded off-verify-ico">check_circle</span>
-                        Confirmed live on Open Food Facts
+                        {$_('pantry_editor_ext.confirmed_live_open_food_facts')}
                       </span>
                     {:else}
                       <span class="off-verify-pending">
                         <span class="material-symbols-rounded off-verify-ico">schedule</span>
-                        Submitted, may take a few minutes to appear
+                        {$_('pantry_editor_ext.submitted_may_take_few_minutes')}
                       </span>
                     {/if}
                   </div>
@@ -1002,7 +1002,7 @@
                 {/if}
                 <span class="pill" class:in={isInStock} class:out={!isInStock}>
                   <span class="material-symbols-rounded">{isInStock ? 'check_circle' : 'remove_shopping_cart'}</span>
-                  {isInStock ? 'In Stock' : 'Out of Stock'}
+                  {isInStock ? $_('pantry.filters.in_stock') : $_('pantry_item_sheet_ext.out_stock')}
                 </span>
               </div>
             {/if}
@@ -1056,8 +1056,8 @@
                        layout so users switching between the two apps
                        find the affordance in the same place. -->
                   <button type="button" class="btn-icon link-btn" class:linked
-                    title={linked ? 'All fields scale proportionally' : 'Fields are independent'}
-                    aria-label="Toggle proportional scaling"
+                    title={linked ? $_('pantry_item_sheet_ext.all_fields_scale_proportionally') : $_('pantry_item_sheet_ext.fields_independent')}
+                    aria-label={$_('pantry_editor_ext.toggle_proportional_scaling')}
                     on:click={() => linked = !linked}>
                     <span class="material-symbols-rounded">{linked ? 'link' : 'link_off'}</span>
                   </button>
@@ -1091,12 +1091,12 @@
                          and copy so users switching between the two apps
                          see the identical control. -->
                     <button class="scan-label-btn" on:click={scanLabel} disabled={scanningLabel}
-                      title="Take a photo of the nutrition label to fill these fields"
-                      aria-label="Scan nutrition label">
+                      title={$_('pantry_item_sheet_ext.take_photo_nutrition_label_fill')}
+                      aria-label={$_('pantry_item_sheet_ext.scan_nutrition_label')}>
                       <span class="material-symbols-rounded scan-icon" class:spin={scanningLabel}>
                         {scanningLabel ? 'progress_activity' : 'document_scanner'}
                       </span>
-                      <span>{scanningLabel ? 'Scanning…' : 'Scan Label'}</span>
+                      <span>{scanningLabel ? $_('pantry_item_sheet_ext.scanning') : $_('pantry_item_sheet_ext.scan_label')}</span>
                     </button>
                   {/if}
                 </div>
@@ -1114,7 +1114,7 @@
                       {n.label}
                       {#if derived}
                         <span class="material-symbols-rounded derived-badge"
-                          title={n.id === 'sodium' ? 'Auto-calculated from salt' : 'Auto-calculated from sodium'}>calculate</span>
+                          title={n.id === 'sodium' ? $_('pantry_item_sheet_ext.auto_calculated_salt') : $_('pantry_item_sheet_ext.auto_calculated_sodium')}>calculate</span>
                       {/if}
                     </span>
                     <span class="nutrient-input">
@@ -1134,7 +1134,7 @@
                    rather than NT's inline "Show all / Show less". -->
               <button class="btn btn-ghost all-nutrients-btn"
                 on:click={() => allNutrientsOpen = true}>
-                Edit All Nutrients
+                {$_('pantry_item_sheet_ext.edit_all_nutrients')}
               </button>
             </div>
           {/if}
@@ -1150,13 +1150,13 @@
         {:else}
           <div class="field full expires-hint-row">
             <span class="material-symbols-rounded">event</span>
-            <span>Expiry is tracked per variant. Open any variant to set its date.</span>
+            <span>{$_('pantry_item_sheet_ext.expiry_tracked_per_variant_open')}</span>
           </div>
         {/if}
         <label class="field full">
           <span class="field-label">{$_('recipe.notes')}</span>
           <textarea class="input" rows="3" bind:value={draft.notes}
-            placeholder="Where you bought it, what works well, etc."></textarea>
+            placeholder={$_('pantry_item_sheet_ext.where_you_bought_what_works')}></textarea>
         </label>
       {:else}
         {#if isGeneric}
@@ -1165,7 +1165,7 @@
             <div class="expires-row" class:warn={earliest.status === 'warn'} class:past={earliest.status === 'past'}>
               <span class="material-symbols-rounded">{earliest.status === 'past' ? 'event_busy' : 'event'}</span>
               <span class="expires-label">
-                Earliest variant: {_displayVariantName(earliest.kid, item, { nested: false })} on {_formatExpiry(earliest.kid.expires_on)}{earliest.status === 'past' ? ' (already expired)' : ''}
+                {$_('pantry_item_sheet_ext.earliest_variant', { values: { v0: _displayVariantName(earliest.kid, item, { nested: false }), v1: _formatExpiry(earliest.kid.expires_on), v2: earliest.status === 'past' ? ' ' + $_('pantry_item_sheet_ext.already_expired') : '' } })}
               </span>
             </div>
           {/if}
@@ -1173,7 +1173,7 @@
           {@const expiryStatus = _expiryStatus(item.expires_on)}
           <div class="expires-row" class:warn={expiryStatus === 'warn'} class:past={expiryStatus === 'past'}>
             <span class="material-symbols-rounded">{expiryStatus === 'past' ? 'event_busy' : 'event'}</span>
-            <span class="expires-label">Expires {_formatExpiry(item.expires_on)}{expiryStatus === 'past' ? ' (already expired)' : ''}</span>
+            <span class="expires-label">{$_('pantry_item_sheet_ext.expires', { values: { v0: _formatExpiry(item.expires_on), v1: expiryStatus === 'past' ? ' ' + $_('pantry_item_sheet_ext.already_expired') : '' } })}</span>
           </div>
         {/if}
         {#if item.notes}
@@ -1195,18 +1195,18 @@
 
           {#if isVariant}
             <p class="variants-note">
-              This item is a variant of <strong>{variantContext.parentName || 'a generic pantry item'}</strong>. Recipes that link to the generic see this item as one of its variants.
+              {$_('pantry_item_sheet_ext.item_variant')} <strong>{variantContext.parentName || $_('pantry_item_sheet_ext.generic_pantry_item')}</strong>{$_('pantry_item_sheet_ext.recipes_link_generic_see_item')}
             </p>
             <div class="variants-actions">
               <button class="btn btn-secondary" on:click={_detachVariant}>
                 <span class="material-symbols-rounded">link_off</span>
-                Detach from {variantContext.parentName || 'Parent'}
+                {$_('pantry_item_sheet_ext.detach', { values: { v0: variantContext.parentName || $_('pantry_item_sheet_ext.parent') } })}
               </button>
             </div>
 
           {:else if isGeneric}
             <p class="variants-note">
-              This is a generic item with {variantContext.children.length} variant{variantContext.children.length === 1 ? '' : 's'}. Each variant is its own pantry row (own barcode, photo, stock) but recipes can link to the generic to match any of them.
+              {$_('pantry_item_sheet_ext.generic_item_other_each_variant', { values: { v0: variantContext.children.length } })}
             </p>
             <ul class="variant-list">
               {#each variantContext.children as v (v.id)}
@@ -1215,7 +1215,7 @@
                   <span class="material-symbols-rounded variant-row-icon">label</span>
                   <span class="variant-row-name">{_displayVariantName(v, item, { nested: true })}</span>
                   {#if !v.in_stock}
-                    <span class="variant-row-chip variant-row-chip-out" title="Out of stock">Out</span>
+                    <span class="variant-row-chip variant-row-chip-out" title={$_('pantry_ext.out_stock')}>{$_('recipe_editor_ext.out')}</span>
                   {/if}
                   {#if v.expires_on}
                     <span class="variant-row-chip"
@@ -1234,14 +1234,14 @@
               <div class="nutrition-source">
                 <div class="nutrition-source-head">{$_('pantry_sheet_extra.recipe_nutrition_source')}</div>
                 <p class="nutrition-source-hint">
-                  Which numbers should recipes use when an ingredient links to this generic? Variants still keep their own nutrition for their own detail view; this just picks which one feeds the recipe math.
+                  {$_('pantry_item_sheet_ext.which_numbers_should_recipes_use')}
                 </p>
                 <label class="nutrition-source-row">
                   <input type="radio" name="nutrition-source"
                     checked={item.nutrition_source_variant_id == null}
                     on:change={() => _setNutritionSource(null)} />
                   <span class="nutrition-source-label">
-                    <span class="nutrition-source-title">Manual (this item's own nutrition)</span>
+                    <span class="nutrition-source-title">{$_('pantry_item_sheet_ext.manual_item_s_own_nutrition')}</span>
                   </span>
                 </label>
                 {#each variantContext.children as v (v.id)}
@@ -1250,7 +1250,7 @@
                       checked={item.nutrition_source_variant_id === v.id}
                       on:change={() => _setNutritionSource(v.id)} />
                     <span class="nutrition-source-label">
-                      <span class="nutrition-source-title">Pull from {_displayVariantName(v, item, { nested: false })}</span>
+                      <span class="nutrition-source-title">{$_('pantry_item_sheet_ext.pull', { values: { v0: _displayVariantName(v, item, { nested: false }) } })}</span>
                     </span>
                   </label>
                 {/each}
@@ -1260,10 +1260,10 @@
               <div class="variant-add-card">
                 <div class="variant-add-head">{$_('pantry_sheet_extra.add_a_variant')}</div>
                 <p class="variant-add-hint">
-                  Type a brand or store. If you already have a matching pantry item, you'll be able to attach it directly. Otherwise a brand-new variant gets created.
+                  {$_('pantry_item_sheet_ext.type_brand_store_if_you')}
                 </p>
                 <div class="variant-add">
-                  <input class="input" type="text" placeholder="Brand or store (e.g. Greenwise)"
+                  <input class="input" type="text" placeholder={$_('pantry_item_sheet_ext.brand_store_e_g_greenwise')}
                     bind:value={newVariantBrand}
                     on:keydown={e => { if (e.key === 'Enter') _addNewVariant(); }} />
                   {#if addVariantSuggestions.length}
@@ -1279,23 +1279,23 @@
                       {/each}
                     </ul>
                   {:else if newVariantBrand.trim()}
-                    <p class="variant-add-empty">No matching pantry items, this will create a new variant.</p>
+                    <p class="variant-add-empty">{$_('pantry_item_sheet_ext.no_matching_pantry_items_create')}</p>
                   {/if}
                   {#if newVariantNameOverride}
                     <input class="input variant-add-name" type="text"
-                      placeholder="Override name (e.g. 2% Milk)"
+                      placeholder={$_('pantry_item_sheet_ext.override_name_e_g_milk')}
                       bind:value={newVariantName}
                       on:keydown={e => { if (e.key === 'Enter') _addNewVariant(); }} />
                   {/if}
                   <div class="variant-add-actions">
                     {#if !newVariantNameOverride}
                       <button class="btn-link variant-name-toggle" on:click={() => { newVariantNameOverride = true; }}>
-                        Use a different name
+                        {$_('pantry_item_sheet_ext.use_different_name')}
                       </button>
                     {/if}
                     <span class="variant-add-spacer"></span>
                     <button class="btn btn-secondary" on:click={() => { addingVariantRow = false; newVariantBrand = ''; newVariantName = ''; newVariantNameOverride = false; }}>{$_('pantry_sheet_extra.cancel')}</button>
-                    <button class="btn btn-primary" on:click={_addNewVariant} disabled={!newVariantBrand.trim() && !(newVariantNameOverride && newVariantName.trim())}>{#if newVariantBrand.trim()}Create "{newVariantBrand.trim()}"{:else if newVariantNameOverride && newVariantName.trim()}Create "{newVariantName.trim()}"{:else}Create Variant{/if}</button>
+                    <button class="btn btn-primary" on:click={_addNewVariant} disabled={!newVariantBrand.trim() && !(newVariantNameOverride && newVariantName.trim())}>{#if newVariantBrand.trim()}{$_('pantry_item_sheet_ext.create', { values: { v0: newVariantBrand.trim() } })}{:else if newVariantNameOverride && newVariantName.trim()}{$_('pantry_item_sheet_ext.create', { values: { v0: newVariantName.trim() } })}{:else}{$_('pantry_item_sheet_ext.create_variant')}{/if}</button>
                   </div>
                 </div>
               </div>
@@ -1303,23 +1303,23 @@
               <div class="variants-actions">
                 <button class="btn btn-primary" on:click={() => { addingVariantRow = true; newVariantBrand = ''; newVariantName = ''; newVariantNameOverride = false; }}>
                   <span class="material-symbols-rounded">add</span>
-                  Add Variant
+                  {$_('pantry_item_sheet_ext.add_variant')}
                 </button>
               </div>
             {/if}
 
           {:else}
             <p class="variants-note">
-              Flat pantry item. Add a variant under this entry (different brands of milk all share the recipe match), or move this item under an existing generic.
+              {$_('pantry_item_sheet_ext.flat_pantry_item_add_variant')}
             </p>
             {#if addingVariantRow}
               <div class="variant-add-card">
                 <div class="variant-add-head">{$_('pantry_sheet_extra.add_a_variant')}</div>
                 <p class="variant-add-hint">
-                  Type a brand or store. If you already have a matching pantry item, you'll be able to attach it directly. Otherwise a brand-new variant gets created.
+                  {$_('pantry_item_sheet_ext.type_brand_store_if_you')}
                 </p>
                 <div class="variant-add">
-                  <input class="input" type="text" placeholder="Brand or store (e.g. Greenwise)"
+                  <input class="input" type="text" placeholder={$_('pantry_item_sheet_ext.brand_store_e_g_greenwise')}
                     bind:value={newVariantBrand}
                     on:keydown={e => { if (e.key === 'Enter') _addNewVariant(); }} />
                   {#if addVariantSuggestions.length}
@@ -1335,40 +1335,40 @@
                       {/each}
                     </ul>
                   {:else if newVariantBrand.trim()}
-                    <p class="variant-add-empty">No matching pantry items, this will create a new variant.</p>
+                    <p class="variant-add-empty">{$_('pantry_item_sheet_ext.no_matching_pantry_items_create')}</p>
                   {/if}
                   {#if newVariantNameOverride}
                     <input class="input variant-add-name" type="text"
-                      placeholder="Override name (e.g. 2% Milk)"
+                      placeholder={$_('pantry_item_sheet_ext.override_name_e_g_milk')}
                       bind:value={newVariantName}
                       on:keydown={e => { if (e.key === 'Enter') _addNewVariant(); }} />
                   {/if}
                   <div class="variant-add-actions">
                     {#if !newVariantNameOverride}
                       <button class="btn-link variant-name-toggle" on:click={() => { newVariantNameOverride = true; }}>
-                        Use a different name
+                        {$_('pantry_item_sheet_ext.use_different_name')}
                       </button>
                     {/if}
                     <span class="variant-add-spacer"></span>
                     <button class="btn btn-secondary" on:click={() => { addingVariantRow = false; newVariantBrand = ''; newVariantName = ''; newVariantNameOverride = false; }}>{$_('pantry_sheet_extra.cancel')}</button>
-                    <button class="btn btn-primary" on:click={_addNewVariant} disabled={!newVariantBrand.trim() && !(newVariantNameOverride && newVariantName.trim())}>{#if newVariantBrand.trim()}Create "{newVariantBrand.trim()}"{:else if newVariantNameOverride && newVariantName.trim()}Create "{newVariantName.trim()}"{:else}Create Variant{/if}</button>
+                    <button class="btn btn-primary" on:click={_addNewVariant} disabled={!newVariantBrand.trim() && !(newVariantNameOverride && newVariantName.trim())}>{#if newVariantBrand.trim()}{$_('pantry_item_sheet_ext.create', { values: { v0: newVariantBrand.trim() } })}{:else if newVariantNameOverride && newVariantName.trim()}{$_('pantry_item_sheet_ext.create', { values: { v0: newVariantName.trim() } })}{:else}{$_('pantry_item_sheet_ext.create_variant')}{/if}</button>
                   </div>
                 </div>
               </div>
               {#if item.expires_on}
                 <p class="variants-note variants-hint">
-                  Promoting this to a generic will move the existing expiry date ({_formatExpiry(item.expires_on)}) to the new variant, where it belongs to the actual product.
+                  {$_('pantry_item_sheet_ext.promoting_generic_move_existing_expiry', { values: { v0: _formatExpiry(item.expires_on) } })}
                 </p>
               {/if}
             {:else}
               <div class="variants-actions">
                 <button class="btn btn-primary" on:click={() => { addingVariantRow = true; newVariantBrand = ''; newVariantName = ''; newVariantNameOverride = false; }}>
                   <span class="material-symbols-rounded">add</span>
-                  Add Variant
+                  {$_('pantry_item_sheet_ext.add_variant')}
                 </button>
                 <button class="btn btn-secondary" on:click={() => _openPicker('set-parent')}>
                   <span class="material-symbols-rounded">subdirectory_arrow_right</span>
-                  Make a Variant of...
+                  {$_('pantry_item_sheet_ext.make_variant')}
                 </button>
               </div>
             {/if}
@@ -1385,9 +1385,9 @@
 
 <!-- Full-nutrient sub-sheet (stacked on top of the main sheet). -->
 {#if editing && draft}
-  <Sheet bind:open={allNutrientsOpen} title="All Nutrients" height="full">
+  <Sheet bind:open={allNutrientsOpen} title={$_('pantry_item_sheet_ext.all_nutrients')} height="full">
     <p class="all-nutrients-hint">
-      Enter values for any nutrient. Your global "visible nutriments" setting (in Settings → Nutrition) is unchanged, these are stored just for this pantry item. Leave a field blank to skip it.
+      {$_('pantry_item_sheet_ext.enter_values_any_nutrient_global')}
     </p>
     <div class="all-nutrients-grid">
       {#each NUTRIMENTS as n}
@@ -1413,11 +1413,11 @@
 {/if}
 
 <!-- New-category dialog (stacked over the sheet). -->
-<Sheet bind:open={categoryNewOpen} title="New Pantry Category" height="auto">
+<Sheet bind:open={categoryNewOpen} title={$_('pantry_item_sheet_ext.new_pantry_category')} height="auto">
   <div class="newcat-body">
     <label class="field-label">{$_('pantry_sheet_extra.name')}</label>
     <input class="input" type="text" bind:value={categoryNewName} placeholder={$_('pantry_sheet_extra.cat_new_name_ph')} />
-    <label class="field-label" style="margin-top:10px">Icon (Material Symbols name)</label>
+    <label class="field-label" style="margin-top:10px">{$_('pantry_item_sheet_ext.icon_material_symbols_name')}</label>
     <input class="input" type="text" bind:value={categoryNewIcon} placeholder="kitchen" />
     <p class="field-hint">{@html $_('pantry_sheet_extra.cat_field_hint_html')}</p>
     <div class="newcat-actions">
@@ -1430,14 +1430,14 @@
 <!-- Variant picker (Issue #4). Stacked over the main sheet. Reused for
      both "Make this a variant of..." (set-parent) and the generic's
      "Link an Existing Item" (add-existing-child) flow. -->
-<Sheet bind:open={variantPickerOpen} title={variantPickerMode === 'set-parent' ? 'Make a Variant of...' : 'Link an Existing Item'} height="auto">
+<Sheet bind:open={variantPickerOpen} title={variantPickerMode === 'set-parent' ? $_('pantry_item_sheet_ext.make_variant') : $_('pantry_item_sheet_ext.link_existing_item')} height="auto">
   <div class="variant-picker-body">
     <p class="field-hint">
       {variantPickerMode === 'set-parent'
-        ? 'Pick the generic pantry item this should become a variant of. Only items that are not already a variant of something else are listed.'
-        : 'Pick a pantry item to attach as a variant of this generic. The picked item keeps its own data (barcode, photo, stock).'}
+        ? $_('pantry_item_sheet_ext.pick_generic_pantry_item_should')
+        : $_('pantry_item_sheet_ext.pick_pantry_item_attach_variant')}
     </p>
-    <input class="input" type="search" placeholder="Search pantry..."
+    <input class="input" type="search" placeholder={$_('pantry_item_sheet_ext.search_pantry')}
       bind:value={variantPickerQuery} autofocus />
     <ul class="variant-picker-list">
       {#each variantPickerResults as r (r.id)}
@@ -1448,7 +1448,7 @@
           </button>
         </li>
       {:else}
-        <li class="variant-picker-empty">No matching pantry items.</li>
+        <li class="variant-picker-empty">{$_('pantry_item_sheet_ext.no_matching_pantry_items')}</li>
       {/each}
     </ul>
     <div class="variant-picker-actions">
@@ -1467,14 +1467,14 @@
   <Dialog
     bind:open={deleteWithVariantsOpen}
     title={`Remove "${item.name}"?`}
-    confirmText="Remove"
-    cancelText="Cancel"
+    confirmText={$_('shopping_ext.remove')}
+    cancelText={$_('recipes_ext.cancel')}
     dangerous={true}
     on:confirm={_confirmVariantDelete}
     on:cancel={() => deleteWithVariantsOpen = false}
   >
     <p class="variant-delete-msg">
-      This item has {variantContext.children.length} variant{variantContext.children.length === 1 ? '' : 's'}. What should happen to {variantContext.children.length === 1 ? 'it' : 'them'}?
+      {$_('pantry_item_sheet_ext.item_has_other_what_should', { values: { v0: variantContext.children.length, v1: (variantContext.children.length === 1 ? $_('pantry_item_sheet_ext.text') : $_('pantry_item_sheet_ext.them')) } })}
     </p>
     <label class="variant-delete-row">
       <input type="radio" name="variant-delete-mode"
@@ -1482,7 +1482,7 @@
         on:change={() => deleteCascade = false} />
       <span class="variant-delete-label">
         <span class="variant-delete-title">{$_('pantry_sheet_extra.keep_standalone')}</span>
-        <span class="variant-delete-hint">The variants stay in your pantry as their own rows. Recommended.</span>
+        <span class="variant-delete-hint">{$_('pantry_item_sheet_ext.variants_stay_pantry_their_own')}</span>
       </span>
     </label>
     <label class="variant-delete-row">
@@ -1491,7 +1491,7 @@
         on:change={() => deleteCascade = true} />
       <span class="variant-delete-label">
         <span class="variant-delete-title">{$_('pantry_sheet_extra.remove_variants_too')}</span>
-        <span class="variant-delete-hint">All {variantContext.children.length} variant{variantContext.children.length === 1 ? '' : 's'} get removed alongside this item.</span>
+        <span class="variant-delete-hint">{$_('pantry_item_sheet_ext.all_other_get_removed_alongside', { values: { v0: variantContext.children.length } })}</span>
       </span>
     </label>
   </Dialog>

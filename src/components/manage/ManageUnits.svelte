@@ -76,7 +76,7 @@
       custom = res.custom || [];
       usage = res.usage || {};
     } catch (e) {
-      showError(e.message || 'Could not load units');
+      showError(e.message || $_('manage_units_ext.could_not_load_units'));
       disabled = new Set();
       custom = [];
       usage = {};
@@ -95,7 +95,7 @@
       disabled = updated;
       refreshUnitsOverlay();
     } catch (e) {
-      showError(e.message || 'Could not save');
+      showError(e.message || $_('recipe_view_ext.could_not_save'));
     }
   }
 
@@ -104,11 +104,11 @@
     const full = (newFull.trim() || abbr);
     if (!abbr) return;
     if (BUILTIN_ABBRS.has(abbr)) {
-      showError(`"${abbr}" is already a built-in unit. Pick a different abbreviation.`);
+      showError($_('manage_units_ext.already_built_unit_pick_different', { values: { v0: abbr } }));
       return;
     }
     if (custom.some(c => c.abbr.toLowerCase() === abbr.toLowerCase())) {
-      showError(`Custom unit "${abbr}" already exists.`);
+      showError($_('manage_units_ext.custom_unit_already_exists', { values: { v0: abbr } }));
       return;
     }
     creating = true;
@@ -120,7 +120,7 @@
       refreshUnitsOverlay();
       showSuccess($_('manage_units.toast.unit_added'));
     } catch (e) {
-      showError(e.message || 'Could not create');
+      showError(e.message || $_('manage_cookbooks_ext.could_not_create'));
     } finally {
       creating = false;
     }
@@ -146,14 +146,14 @@
       refreshUnitsOverlay();
       showSuccess($_('manage_units.toast.saved'));
     } catch (e) {
-      showError(e.message || 'Could not save');
+      showError(e.message || $_('recipe_view_ext.could_not_save'));
     }
   }
 
   async function removeCustom(u) {
     const ok = await confirmDialog({
-      title: `Delete "${u.abbr}"?`,
-      message: 'Recipes already using this unit keep the abbreviation as free text.',
+      title: $_('cookbook_view_ext.delete', { values: { v0: u.abbr } }),
+      message: $_('manage_units_ext.recipes_already_using_unit_keep'),
       confirmText: 'Delete',
       dangerous: true,
     });
@@ -163,15 +163,15 @@
       custom = custom.filter(x => x.id !== u.id);
       refreshUnitsOverlay();
     } catch (e) {
-      showError(e.message || 'Could not delete');
+      showError(e.message || $_('recipe_view_ext.could_not_delete'));
     }
   }
 
   async function resetAll() {
     if (disabled.size === 0) return;
     const ok = await confirmDialog({
-      title: 'Re-enable all built-in units?',
-      message: 'Restores every hidden built-in. Your custom units stay.',
+      title: $_('manage_units_ext.re_enable_all_built_units'),
+      message: $_('manage_units_ext.restores_every_hidden_built_custom'),
       confirmText: 'Re-enable',
     });
     if (!ok) return;
@@ -188,27 +188,25 @@
   <header class="mgr-head">
     <h2>{$_('manage_units.title')}</h2>
     <p class="mgr-desc">
-      All cooking units available in recipe + pantry editors. Toggle a built-in
-      to hide it from your pickers, or add custom units. Hiding is non-destructive,
-      recipes already using the unit keep working as free text.
+      {$_('manage_units_ext.all_cooking_units_available_recipe')}
     </p>
   </header>
 
   {#if loading}
-    <Spinner block label="Loading…" />
+    <Spinner block label={$_('pantry_editor_ext.loading')} />
   {:else}
     <div class="meta-row">
-      <span class="meta">{BUILTIN_ABBRS.size} built-ins · {disabled.size} hidden</span>
-      <span class="meta">{custom.length} custom</span>
+      <span class="meta">{$_('manage_units_ext.built_ins_hidden', { values: { v0: BUILTIN_ABBRS.size, v1: disabled.size } })}</span>
+      <span class="meta">{$_('manage_units_ext.custom', { values: { v0: custom.length } })}</span>
       {#if disabled.size > 0}
         <button class="btn btn-secondary tiny reset-btn" on:click={resetAll}>{$_('manage_units.restore_all')}</button>
       {/if}
     </div>
 
-    <input class="input filter" type="search" placeholder="Filter units by abbreviation or name…" bind:value={filter} />
+    <input class="input filter" type="search" placeholder={$_('manage_units_ext.filter_units_abbreviation_name')} bind:value={filter} />
 
     {#if filteredEmpty}
-      <p class="empty">No units match "{filter}".</p>
+      <p class="empty">{$_('manage_units_ext.no_units_match', { values: { v0: filter } })}</p>
     {/if}
 
     {#each filteredGroups as group (group.label)}
@@ -219,14 +217,14 @@
             {@const isOff = disabled.has(u.abbr)}
             {@const uses = _uses(u.abbr)}
             <li class="row" class:off={isOff}>
-              <span class="badge">Built-in</span>
+              <span class="badge">{$_('manage_units_ext.built')}</span>
               <span class="abbr">{u.abbr}</span>
               <span class="full">{u.full}</span>
               <span class="usage-pill" class:zero={uses === 0}
-                title={uses === 0 ? 'Not used in any recipe' : `Used in ${uses} ingredient${uses === 1 ? '' : 's'}`}>
-                {uses} {uses === 1 ? 'use' : 'uses'}
+                title={uses === 0 ? $_('manage_units_ext.not_used_any_recipe') : `Used in ${uses} ingredient${uses === 1 ? '' : 's'}`}>
+                {uses} {uses === 1 ? $_('manage_taxonomy_list_ext.use') : $_('manage_taxonomy_list_ext.uses')}
               </span>
-              <label class="switch" title={isOff ? 'Hidden from pickers' : 'Visible in pickers'}>
+              <label class="switch" title={isOff ? $_('manage_units_ext.hidden_pickers') : $_('manage_units_ext.visible_pickers')}>
                 <input type="checkbox" checked={!isOff} on:change={() => toggleBuiltin(u.abbr)} />
                 <span class="track"><span class="thumb"></span></span>
               </label>
@@ -240,7 +238,7 @@
     <section class="grp">
       <h3 class="grp-title">{$_('manage_units.custom_group')}</h3>
       {#if custom.length === 0}
-        <p class="empty">No custom units yet.</p>
+        <p class="empty">{$_('manage_units_ext.no_custom_units_yet')}</p>
       {:else}
         <ul class="row-list">
           {#each filteredCustom as u (u.id)}
@@ -248,7 +246,7 @@
               {#if editingId === u.id}
                 <div class="edit-form">
                   <input class="input edit-input abbr-input" bind:value={editAbbr} placeholder="abbr" />
-                  <input class="input edit-input full-input" bind:value={editFull} placeholder="full name" />
+                  <input class="input edit-input full-input" bind:value={editFull} placeholder={$_('manage_units_ext.full_name')} />
                   <select class="input edit-input cat-input" bind:value={editCategory}>
                     {#each CATEGORY_OPTIONS as cat}<option>{cat}</option>{/each}
                   </select>
@@ -264,14 +262,14 @@
                 <span class="full">{u.full_name}</span>
                 {#if u.category}<span class="cat-tag">{u.category}</span>{/if}
                 <span class="usage-pill" class:zero={uses === 0}
-                  title={uses === 0 ? 'Not used in any recipe' : `Used in ${uses} ingredient${uses === 1 ? '' : 's'}`}>
-                  {uses} {uses === 1 ? 'use' : 'uses'}
+                  title={uses === 0 ? $_('manage_units_ext.not_used_any_recipe') : `Used in ${uses} ingredient${uses === 1 ? '' : 's'}`}>
+                  {uses} {uses === 1 ? $_('manage_taxonomy_list_ext.use') : $_('manage_taxonomy_list_ext.uses')}
                 </span>
                 <div class="row-actions">
-                  <button class="btn-icon small" on:click={() => startEdit(u)} aria-label="Edit" title="Edit">
+                  <button class="btn-icon small" on:click={() => startEdit(u)} aria-label={$_('pantry_view_ext.edit')} title={$_('pantry_view_ext.edit')}>
                     <span class="material-symbols-rounded">edit</span>
                   </button>
-                  <button class="btn-icon small danger" on:click={() => removeCustom(u)} aria-label="Delete" title="Delete">
+                  <button class="btn-icon small danger" on:click={() => removeCustom(u)} aria-label={$_('pantry_view_ext.delete')} title={$_('pantry_view_ext.delete')}>
                     <span class="material-symbols-rounded">delete</span>
                   </button>
                 </div>
@@ -282,14 +280,14 @@
       {/if}
 
       <div class="add-row">
-        <input class="input abbr-input" placeholder="abbr (e.g. head)" bind:value={newAbbr}
+        <input class="input abbr-input" placeholder={$_('manage_units_ext.abbr_e_g_head')} bind:value={newAbbr}
           on:keydown={(e) => { if (e.key === 'Enter') createCustom(); }} />
-        <input class="input full-input" placeholder="full name (optional)" bind:value={newFull} />
+        <input class="input full-input" placeholder={$_('manage_units_ext.full_name_optional')} bind:value={newFull} />
         <select class="input cat-input" bind:value={newCategory}>
           {#each CATEGORY_OPTIONS as cat}<option>{cat}</option>{/each}
         </select>
         <button class="btn btn-primary" on:click={createCustom} disabled={creating || !newAbbr.trim()}>
-          {creating ? 'Adding…' : 'Add'}
+          {creating ? $_('recipes_ext.adding') : $_('recipes_ext.add')}
         </button>
       </div>
     </section>

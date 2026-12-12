@@ -25,11 +25,11 @@
 
   // Group for the UI.
   const CATEGORY_LABELS = {
-    energy:  'Energy',
-    macro:   'Macros',
-    mineral: 'Minerals',
-    vitamin: 'Vitamins',
-    other:   'Other',
+    energy:  $_('nutriments_ext.energy'),
+    macro:   $_('settings_nutrition_ext.macros'),
+    mineral: $_('settings_nutrition_ext.minerals'),
+    vitamin: $_('settings_nutrition_ext.vitamins'),
+    other:   $_('settings_nutrition_ext.other'),
   };
   $: groups = Object.entries(CATEGORY_LABELS).map(([cat, label]) => ({
     label,
@@ -41,7 +41,7 @@
   <div class="setting-row stack">
     <div>
       <span class="setting-label">{$_('settings_nutrition_ct.visibility')}</span>
-      <span class="setting-desc">Pick which nutrients show up in the Nutrition Facts box on every recipe. Hidden nutrients can still be entered in the editor but won't display.</span>
+      <span class="setting-desc">{$_('settings_nutrition_ext.pick_which_nutrients_show_up')}</span>
     </div>
     <div class="actions-row">
       <button class="seg" on:click={resetToDefaults}>{$_('settings_nutrition_ct.defaults')}</button>

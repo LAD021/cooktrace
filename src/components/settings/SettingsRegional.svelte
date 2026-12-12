@@ -14,7 +14,7 @@
     <div class="setting-row">
       <div>
         <span class="setting-label">{$_('settings_page.regional.language')}</span>
-        <div class="setting-desc">UI language. A translation may lag one or two releases behind English; missing strings fall back to English.</div>
+        <div class="setting-desc">{$_('settings_page.regional.language_desc')}</div>
       </div>
       <div class="select-wrap" style="width:160px">
         <select class="select sel-sm" value={$language} on:change={e => language.set(e.target.value)}>
@@ -41,8 +41,8 @@
       <span class="setting-label">{$_('settings_page.regional.time_format')}</span>
       <div class="select-wrap" style="width:160px">
         <select class="select sel-sm" value={$timeFormat} on:change={e => timeFormat.set(e.target.value)}>
-          <option value="12h">12-hour (AM/PM)</option>
-          <option value="24h">24-hour</option>
+          <option value="12h">{$_('settings_regional_ext.hour_am_pm')}</option>
+          <option value="24h">{$_('settings_regional_ext.hour')}</option>
         </select>
       </div>
     </div>
@@ -50,7 +50,7 @@
     <div class="setting-row">
       <div>
         <span class="setting-label">{$_('settings_page.regional.measurement_system')}</span>
-        <div class="setting-desc">Imperial uses cups, oz, lb, °F. Metric uses ml, g, kg, °C.</div>
+        <div class="setting-desc">{$_('settings_regional_ext.imperial_uses_cups_oz_lb')}</div>
       </div>
       <div class="select-wrap" style="width:130px">
         <select class="select sel-sm" value={$measurementSystem} on:change={e => measurementSystem.set(e.target.value)}>
@@ -63,12 +63,12 @@
     <div class="setting-row">
       <div>
         <span class="setting-label">{$_('settings_page.regional.energy')}</span>
-        <div class="setting-desc">Most countries (US / UK / EU / Canada) use kilocalories; Australia and New Zealand use kilojoules. Independent from your measurement-system choice.</div>
+        <div class="setting-desc">{$_('settings_regional_ext.most_countries_us_uk_eu')}</div>
       </div>
       <div class="select-wrap" style="width:160px">
         <select class="select sel-sm" value={$energyUnit} on:change={e => energyUnit.set(e.target.value)}>
-          <option value="kcal">Calories (kcal)</option>
-          <option value="kJ">Kilojoules (kJ)</option>
+          <option value="kcal">{$_('settings_regional_ext.calories_kcal')}</option>
+          <option value="kJ">{$_('settings_regional_ext.kilojoules_kj')}</option>
         </select>
       </div>
     </div>

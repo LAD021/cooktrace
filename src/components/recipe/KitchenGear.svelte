@@ -18,9 +18,10 @@
    * mount, mirroring how ingredient + step checks work.
    */
   import { createEventDispatcher } from 'svelte';
+  import { _ } from 'svelte-i18n';
 
   export let items = [];
-  export let title = 'Kitchen Gear';
+  export let title = $_('recipe.kitchen_gear');
   export let compact = false;
   /** Active cook session — checks only mutate while true. */
   export let cookMode = false;
@@ -44,7 +45,7 @@
           <button
             class="check-btn"
             on:click={() => toggle(idx)}
-            aria-label={checked.has(idx) ? 'Mark as not gathered' : 'Mark as gathered'}
+            aria-label={checked.has(idx) ? $_('recipe_view_ext.mark_not_gathered') : $_('recipe_view_ext.mark_gathered')}
           >
             <span class="material-symbols-rounded">{checked.has(idx) ? 'check_box' : 'check_box_outline_blank'}</span>
           </button>

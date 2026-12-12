@@ -255,7 +255,7 @@
       items = [...items, created];
       addName = ''; addNameTyped = ''; addQty = '';
     } catch (e) {
-      showError(e.message || 'Could not add');
+      showError(e.message || $_('recipes_ext.could_not_add'));
     } finally {
       addBusy = false;
     }
@@ -267,7 +267,7 @@
     items = items.map(i => ids.has(i.id) ? { ...i, checked: next } : i);
     try { await Promise.all([...ids].map(id => NtApi.toggleShoppingChecked(id, next))); }
     catch (e) {
-      showError(e.message || 'Could not update');
+      showError(e.message || $_('cook_diary_ext.could_not_update'));
       await load();
     }
   }
@@ -280,7 +280,7 @@
     try {
       await Promise.all(targets.map(r => NtApi.toggleShoppingChecked(r.id, next)));
     } catch (e) {
-      showError(e.message || 'Could not update all items');
+      showError(e.message || $_('shopping_ext.could_not_update_all_items'));
       await load();
     }
   }
@@ -291,7 +291,7 @@
     try { for (const id of ids) await NtApi.deleteShoppingItem(id); }
     catch (e) {
       await load();
-      showError(e.message || 'Delete failed');
+      showError(e.message || $_('cook_diary_ext.delete_failed'));
     }
   }
 
@@ -299,8 +299,8 @@
     const n = g.rows.length;
     if (n === 0) return;
     const ok = await confirmDialog({
-      title: `Remove ${n} ${n === 1 ? 'item' : 'items'}${g.title ? ` from ${g.title}` : ''}?`,
-      message: 'They\'ll be removed from your shopping list.',
+      title: $_('shopping_ext.remove_other', { values: { v0: n, v1: g.title ? ` from ${g.title}` : '' } }),
+      message: $_('shopping_ext.they_ll_removed_shopping_list'),
       confirmText: 'Remove',
       dangerous: true,
     });
@@ -313,9 +313,9 @@
       } else {
         for (const id of removedIds) await NtApi.deleteShoppingItem(id);
       }
-      showSuccess(`Removed ${n} ${n === 1 ? 'item' : 'items'}`);
+      showSuccess($_('pantry_ext.removed_other', { values: { v0: n } }));
     } catch (e) {
-      showError(e.message || 'Remove failed');
+      showError(e.message || $_('shopping_ext.remove_failed'));
       await load();
     }
   }
@@ -408,7 +408,7 @@
       items = items.filter(i => !i.checked);
     } catch (e) {
       clearBusy = false;
-      showError(e.message || 'Clear failed');
+      showError(e.message || $_('shopping_ext.clear_failed'));
       return;
     }
     const picks = restockRows.filter(r => r.enabled);
@@ -451,7 +451,7 @@
           for (const d of done) await NtApi.updatePantryItem(d.id, d.prev);
           showSuccess($_('shopping_page.toast.restock_undone'));
         } catch (e) {
-          showError(e.message || 'Could not undo');
+          showError(e.message || $_('shopping_ext.could_not_undo'));
         }
         loadPantry();
       },
@@ -466,7 +466,7 @@
   let rowActionOpen = false;
   let rowActionItem = null;
   $: ROW_ACTIONS = [
-    { label: 'Edit',                             icon: 'edit',     value: 'edit' },
+    { label: $_('pantry_ext.edit'),                             icon: 'edit',     value: 'edit' },
     { label: $_('routes.shopping.change_aisle'), icon: 'category', value: 'aisle' },
     { label: $_('routes.shopping.delete'),       icon: 'delete',   value: 'delete', dangerous: true },
   ];
@@ -537,7 +537,7 @@
         for (const id of ids) await NtApi.updateShoppingItem(id, nameUnit);
       }
     } catch (e) {
-      showError(e.message || 'Could not save');
+      showError(e.message || $_('recipe_view_ext.could_not_save'));
       await load();
     }
   }
@@ -555,7 +555,7 @@
     items = items.map(i => ids.has(i.id) ? { ...i, aisle: nextTrim } : i);
     try { for (const id of ids) await NtApi.updateShoppingItem(id, { aisle: nextTrim }); }
     catch (e) {
-      showError(e.message || 'Could not update');
+      showError(e.message || $_('cook_diary_ext.could_not_update'));
       await load();
     }
   }
@@ -655,7 +655,7 @@
         }
       }
     } catch (err) {
-      showError(err.message || 'Could not save order');
+      showError(err.message || $_('shopping_ext.could_not_save_order'));
       await load();
     }
   }
@@ -671,8 +671,8 @@
   // ── Share list ───────────────────────────────────────────────
   let shareSheetOpen = false;
   const SHARE_ACTIONS = [
-    { label: 'Share as Image',     icon: 'image',    value: 'image' },
-    { label: 'Share as Text',      icon: 'text_snippet', value: 'text'  },
+    { label: $_('shopping_ext.share_image'),     icon: 'image',    value: 'image' },
+    { label: $_('shopping_ext.share_text'),      icon: 'text_snippet', value: 'text'  },
   ];
   function openShareSheet() {
     if (items.length === 0) {
@@ -696,7 +696,7 @@
       if (res.downloaded) showSuccess($_('shopping_page.toast.saved_image'));
       else if (res.canceled) { /* silent */ }
     } catch (e) {
-      showError(e.message || 'Could not share');
+      showError(e.message || $_('recipes_ext.could_not_share'));
     }
   }
   async function shareAsText() {
@@ -705,7 +705,7 @@
       const res = await shareText(text, 'Shopping List');
       if (res.copied) showSuccess($_('shopping_page.toast.copied'));
     } catch (e) {
-      showError(e.message || 'Could not share');
+      showError(e.message || $_('recipes_ext.could_not_share'));
     }
   }
 
@@ -716,8 +716,8 @@
   // way unlabeled header icons never could.
   let addSourceOpen = false;
   $: ADD_SOURCE_ACTIONS = [
-    { label: 'Add from Recipe',        icon: 'menu_book',       value: 'recipe' },
-    { label: 'Add from Planned Cooks', icon: 'event_available', value: 'plan'   },
+    { label: $_('shopping_page.add_from_recipe'),        icon: 'menu_book',       value: 'recipe' },
+    { label: $_('shopping_page.add_from_planned'), icon: 'event_available', value: 'plan'   },
   ];
   function onAddSourceSelect(ev) {
     const v = ev.detail?.value;
@@ -757,12 +757,12 @@
           showSuccess($_('shopping_page.toast.already_in_pantry'));
         }
       } else {
-        showSuccess(`Added ${result.added} ${result.added === 1 ? 'item' : 'items'} from ${result.planned_cooks} planned ${result.planned_cooks === 1 ? 'cook' : 'cooks'}`);
+        showSuccess($_('shopping_ext.added_other_planned', { values: { v0: result.added, v1: result.planned_cooks, v2: (result.planned_cooks === 1 ? $_('cook_diary_ext.cook') : $_('cook_diary_ext.cooks')) } }));
       }
       planImportOpen = false;
       await load();
     } catch (e) {
-      showError(e.message || 'Could not import');
+      showError(e.message || $_('shopping_ext.could_not_import'));
     } finally {
       planBusy = false;
     }
@@ -775,11 +775,11 @@
     pickerBusy = true;
     try {
       const result = await NtApi.shopFromRecipe(r.id, { only_missing: pickerOnlyMissing });
-      showSuccess(`Added ${result.added} ${result.added === 1 ? 'item' : 'items'} from "${r.name}"`);
+      showSuccess($_('shopping_ext.added_other', { values: { v0: result.added, v1: r.name } }));
       pickerOpen = false;
       await load();
     } catch (e) {
-      showError(e.message || 'Could not add');
+      showError(e.message || $_('recipes_ext.could_not_add'));
     } finally {
       pickerBusy = false;
     }
@@ -791,10 +791,10 @@
 <div class="page-shell">
   <header class="page-header" class:banner-gradient={$bannerStyle === 'gradient'} class:banner-animated={$bannerStyle === 'animated'}>
     <h1>{$_('routes.shopping.title')}</h1>
-    <button class="btn-icon header-action header-action-2" on:click={openShareSheet} aria-label="Share List" title="Share List">
+    <button class="btn-icon header-action header-action-2" on:click={openShareSheet} aria-label={$_('shopping_ext.share_list')} title={$_('shopping_ext.share_list')}>
       <span class="material-symbols-rounded">share</span>
     </button>
-    <button class="btn-icon header-action" on:click={() => addSourceOpen = true} aria-label="Add from Recipe or Planned Cooks" title="Add from Recipe or Planned Cooks">
+    <button class="btn-icon header-action" on:click={() => addSourceOpen = true} aria-label={$_('shopping_ext.add_recipe_planned_cooks')} title={$_('shopping_ext.add_recipe_planned_cooks')}>
       <span class="material-symbols-rounded">add</span>
     </button>
   </header>
@@ -834,7 +834,7 @@
           maxResults={50}
           placeholder={$_('routes.shopping.add_placeholder')}
           creatable={true}
-          createLabel="Add"
+          createLabel={$_('shopping_ext.add')}
           on:create={() => quickAdd()}
         />
       </div>
@@ -845,19 +845,19 @@
         step="0.01"
         bind:value={addQty}
         placeholder="qty"
-        aria-label="Quantity (optional)"
+        aria-label={$_('shopping_ext.quantity_optional')}
       />
       <button class="btn btn-primary qa-add" on:click={quickAdd} disabled={addBusy || !effectiveName}>
         <span class="material-symbols-rounded">add</span>
-        <span>Add</span>
+        <span>{$_('recipes_ext.add')}</span>
       </button>
     </div>
 
     {#if items.length > 0}
       <div class="status-row">
         <span class="status-text">
-          <strong>{uncheckedCount}</strong> remaining
-          {#if checkedCount > 0}· {checkedCount} checked{/if}
+          <strong>{uncheckedCount}</strong> {$_('shopping_ext.remaining')}
+          {#if checkedCount > 0}{$_('shopping_ext.checked', { values: { v0: checkedCount } })}{/if}
         </span>
         <div class="status-actions">
           {#if $shoppingCheckedBehavior === 'hide' && checkedCount > 0}
@@ -869,7 +869,7 @@
           {#if checkedCount > 0}
             <button class="btn btn-secondary tiny" on:click={clearChecked}>
               <span class="material-symbols-rounded">delete_sweep</span>
-              Clear Checked
+              {$_('shopping_ext.clear_checked')}
             </button>
           {/if}
         </div>
@@ -879,7 +879,7 @@
            viewport, satisfying and always in view. -->
       <div class="shopping-progress" role="progressbar"
         aria-valuemin="0" aria-valuemax={displayRows.length} aria-valuenow={checkedCount}
-        aria-label="Shopping progress">
+        aria-label={$_('shopping_ext.shopping_progress')}>
         <div class="shopping-progress-fill"
           style="width: {displayRows.length > 0 ? (checkedCount / displayRows.length) * 100 : 0}%"></div>
       </div>
@@ -923,7 +923,7 @@
               <button class="group-toggle" type="button"
                 on:click={() => toggleCollapsed(g.key, allChecked)}
                 aria-expanded={!isCollapsed}
-                title={isCollapsed ? 'Expand section' : 'Collapse section'}>
+                title={isCollapsed ? $_('shopping_ext.expand_section') : $_('shopping_ext.collapse_section')}>
                 <span class="material-symbols-rounded chev" class:rotated={!isCollapsed}>chevron_right</span>
                 <span class="group-title-stack">
                   {#if g.recipeId != null}
@@ -940,21 +940,21 @@
               {#if g.recipeId != null}
                 <button class="group-link" type="button"
                   on:click|stopPropagation={() => push(`/recipes/${g.recipeId}`)}
-                  title="Open recipe" aria-label="Open recipe">
+                  title={$_('cook_diary_ext.open_recipe')} aria-label={$_('cook_diary_ext.open_recipe')}>
                   <span class="material-symbols-rounded">open_in_new</span>
                 </button>
               {/if}
               <button class="group-action" type="button"
                 on:click|stopPropagation={() => toggleGroupChecked(g, !allChecked)}
-                title={allChecked ? 'Uncheck all in this group' : 'Check all in this group'}
-                aria-label={allChecked ? 'Uncheck all in this group' : 'Check all in this group'}>
+                title={allChecked ? $_('shopping_ext.uncheck_all_group') : $_('shopping_ext.check_all_group')}
+                aria-label={allChecked ? $_('shopping_ext.uncheck_all_group') : $_('shopping_ext.check_all_group')}>
                 <span class="material-symbols-rounded">{allChecked ? 'check_box' : 'select_all'}</span>
-                <span class="ga-label">{allChecked ? 'Uncheck All' : 'Check All'}</span>
+                <span class="ga-label">{allChecked ? $_('shopping_ext.uncheck_all') : $_('shopping_ext.check_all')}</span>
               </button>
               <button class="group-action danger" type="button"
                 on:click|stopPropagation={() => clearGroup(g)}
-                title="Remove all items in this group"
-                aria-label="Remove all items in this group">
+                title={$_('shopping_ext.remove_all_items_group')}
+                aria-label={$_('shopping_ext.remove_all_items_group')}>
                 <span class="material-symbols-rounded">delete</span>
               </button>
             </header>
@@ -976,10 +976,10 @@
                   <li class="row row-shadow" aria-hidden="true">&nbsp;</li>
                 {:else}
                 <li class="row" class:done={it.checked} use:longpress on:longpress={() => onRowLongPress(it)}>
-                  <span class="drag-handle" use:dragHandle aria-label="Drag to reorder" title="Drag to reorder">
+                  <span class="drag-handle" use:dragHandle aria-label={$_('shopping_ext.drag_reorder')} title={$_('shopping_ext.drag_reorder')}>
                     <span class="material-symbols-rounded">drag_indicator</span>
                   </span>
-                  <button class="check" on:click={() => toggleCheck(it)} aria-label={it.checked ? 'Uncheck' : 'Check'}>
+                  <button class="check" on:click={() => toggleCheck(it)} aria-label={it.checked ? $_('shopping_ext.uncheck') : $_('shopping_ext.check')}>
                     <span class="material-symbols-rounded">{it.checked ? 'check_box' : 'check_box_outline_blank'}</span>
                   </button>
                   <div class="row-body">
@@ -988,11 +988,11 @@
                       <span class="row-qty">{it.quantity ?? ''}{it.quantity != null && it.unit ? ' ' : ''}{it.unit ?? ''}</span>
                     {/if}
                     {#if $shoppingGroupBy !== 'aisle' && it.aisle}
-                      <span class="row-aisle-pill" title="Aisle">{it.aisle}</span>
+                      <span class="row-aisle-pill" title={$_('shopping_ext.aisle')}>{it.aisle}</span>
                     {/if}
                     {#if $shoppingGroupBy === 'aisle'}
                       {#each (it.recipe_names || (it.recipe_name ? [it.recipe_name] : [])) as rn}
-                        <span class="row-recipe-pill" title="Recipe">
+                        <span class="row-recipe-pill" title={$_('cook_diary_ext.recipe')}>
                           <span class="material-symbols-rounded">menu_book</span>{rn}
                         </span>
                       {/each}
@@ -1003,7 +1003,7 @@
                           title={$_('routes.shopping.change_aisle')}>
                     <span class="material-symbols-rounded">category</span>
                   </button>
-                  <button class="btn-icon small danger" on:click={() => remove(it)} aria-label="Remove"><span class="material-symbols-rounded">close</span></button>
+                  <button class="btn-icon small danger" on:click={() => remove(it)} aria-label={$_('shopping_ext.remove')}><span class="material-symbols-rounded">close</span></button>
                 </li>
                 {/if}
               {/each}
@@ -1019,7 +1019,7 @@
 <!-- Share action sheet — image or plain text. -->
 <ActionSheet
   bind:open={shareSheetOpen}
-  title="Share Shopping List"
+  title={$_('shopping_ext.share_shopping_list')}
   actions={SHARE_ACTIONS}
   on:select={onShareSelect}
 />
@@ -1086,7 +1086,7 @@
 <!-- Header + button action sheet — pick a bulk-add source. -->
 <ActionSheet
   bind:open={addSourceOpen}
-  title="Add to Shopping List"
+  title={$_('shopping_ext.add_shopping_list')}
   actions={ADD_SOURCE_ACTIONS}
   on:select={onAddSourceSelect}
 />
@@ -1099,7 +1099,7 @@
     <div class="modal modal-edit" on:click|stopPropagation>
       <header class="modal-header">
         <h2>{$_('shopping_page.edit_item')}</h2>
-        <button class="btn-icon" on:click={() => { editSheetOpen = false; editTarget = null; }} aria-label="Close"><span class="material-symbols-rounded">close</span></button>
+        <button class="btn-icon" on:click={() => { editSheetOpen = false; editTarget = null; }} aria-label={$_('cook_diary_ext.close')}><span class="material-symbols-rounded">close</span></button>
       </header>
       <div class="modal-body">
         <label class="field">
@@ -1135,7 +1135,7 @@
     <div class="modal modal-aisle" on:click|stopPropagation>
       <header class="modal-header">
         <h2>{$_('routes.shopping.change_aisle')}</h2>
-        <button class="btn-icon" on:click={() => { aisleSheetOpen = false; aisleTarget = null; }} aria-label="Close"><span class="material-symbols-rounded">close</span></button>
+        <button class="btn-icon" on:click={() => { aisleSheetOpen = false; aisleTarget = null; }} aria-label={$_('cook_diary_ext.close')}><span class="material-symbols-rounded">close</span></button>
       </header>
       <div class="modal-body">
         <p class="aisle-help">{$_('routes.shopping.aisle_help')}</p>
@@ -1170,13 +1170,13 @@
     <div class="modal" on:click|stopPropagation>
       <header class="modal-header">
         <h2>{$_('shopping_page.add_from_recipe')}</h2>
-        <button class="btn-icon" on:click={() => pickerOpen = false} aria-label="Close"><span class="material-symbols-rounded">close</span></button>
+        <button class="btn-icon" on:click={() => pickerOpen = false} aria-label={$_('cook_diary_ext.close')}><span class="material-symbols-rounded">close</span></button>
       </header>
       <div class="modal-body">
-        <input class="input" type="search" placeholder="Search recipes…" bind:value={pickerSearch} />
+        <input class="input" type="search" placeholder={$_('routes.recipes.search_placeholder')} bind:value={pickerSearch} />
         <label class="check-row">
           <input type="checkbox" bind:checked={pickerOnlyMissing} />
-          <span>Only add items I don't have in pantry</span>
+          <span>{$_('shopping_ext.only_add_items_i_don')}</span>
         </label>
         <div class="recipe-picker">
           {#each filteredPickerRecipes as r (r.id)}
@@ -1189,13 +1189,13 @@
               <div class="recipe-meta">
                 <span class="recipe-name">{r.name}</span>
                 {#if r.pantry_match}
-                  <span class="recipe-match">{r.pantry_match.have}/{r.pantry_match.need} in pantry</span>
+                  <span class="recipe-match">{$_('shopping_ext.pantry', { values: { v0: r.pantry_match.have, v1: r.pantry_match.need } })}</span>
                 {/if}
               </div>
               <span class="material-symbols-rounded chev">add</span>
             </button>
           {:else}
-            <p class="empty-line">No recipes match.</p>
+            <p class="empty-line">{$_('cook_diary_ext.no_recipes_match')}</p>
           {/each}
         </div>
       </div>
@@ -1210,10 +1210,10 @@
     <div class="modal modal-plan" on:click|stopPropagation>
       <header class="modal-header">
         <h2>{$_('shopping_page.add_from_planned')}</h2>
-        <button class="btn-icon" on:click={() => planImportOpen = false} aria-label="Close"><span class="material-symbols-rounded">close</span></button>
+        <button class="btn-icon" on:click={() => planImportOpen = false} aria-label={$_('cook_diary_ext.close')}><span class="material-symbols-rounded">close</span></button>
       </header>
       <div class="modal-body">
-        <p class="plan-help">Pull ingredients from every planned cook in this window and dedupe them into one list.</p>
+        <p class="plan-help">{$_('shopping_ext.pull_ingredients_every_planned_cook')}</p>
         <div class="plan-dates">
           <label class="field">
             <span class="field-label">{$_('shopping_page.from')}</span>
@@ -1226,13 +1226,13 @@
         </div>
         <label class="check-row">
           <input type="checkbox" bind:checked={planOnlyMissing} />
-          <span>Only add items I don't have in pantry</span>
+          <span>{$_('shopping_ext.only_add_items_i_don')}</span>
         </label>
       </div>
       <footer class="modal-footer">
         <button class="btn btn-secondary" on:click={() => planImportOpen = false} disabled={planBusy}>{$_('shopping_page.cancel')}</button>
         <button class="btn btn-primary" on:click={runPlanImport} disabled={planBusy || !planFrom || !planTo}>
-          {planBusy ? 'Adding…' : 'Add to List'}
+          {planBusy ? $_('recipes_ext.adding') : $_('shopping_ext.add_list')}
         </button>
       </footer>
     </div>

@@ -18,6 +18,7 @@
  */
 
 import JSZip from 'jszip';
+import { i18nText } from './i18n-text.js';
 import {
   extractRecipeFromHtml,
   normaliseSchemaOrgRecipe,
@@ -45,7 +46,7 @@ export function importRecipeFromText(text, hint = null) {
     return r;
   }
   return {
-    name: 'Pasted recipe',
+    name: i18nText('recipe-importers-client_ext.pasted_recipe'),
     description: null,
     imgUrl: null,
     servings: null,

@@ -25,18 +25,18 @@
 
   // Section catalog. Order matches the rail.
   const SECTIONS = [
-    { id: 'recipe-categories', label: 'Recipe Categories', icon: 'label',
-      desc: 'One-of badges that appear above each recipe title.' },
-    { id: 'tags',              label: 'Tags',              icon: 'sell',
-      desc: 'Free-form descriptors. Many per recipe.' },
-    { id: 'kitchen-gear',      label: 'Kitchen Gear',      icon: 'blender',
-      desc: 'Tools used in recipes — pots, pans, spatulas, parchment, anything you reach for.' },
-    { id: 'pantry-categories', label: 'Pantry Categories', icon: 'kitchen',
-      desc: 'Sections for grouping the pantry list.' },
-    { id: 'units',             label: 'Units',             icon: 'straighten',
-      desc: 'Cooking units. Disable built-ins or add custom ones.' },
-    { id: 'cookbooks',         label: 'Cookbooks',         icon: 'auto_stories',
-      desc: 'User-curated collections of recipes.' },
+    { id: 'recipe-categories', label: $_('manage_recipe_cats.title'), icon: 'label',
+      desc: $_('manage_ext.one_badges_appear_above_each') },
+    { id: 'tags',              label: $_('manage_ext.tags_2'),              icon: 'sell',
+      desc: $_('manage_ext.free_form_descriptors_many_per') },
+    { id: 'kitchen-gear',      label: $_('recipe.kitchen_gear'),      icon: 'blender',
+      desc: $_('manage_ext.tools_used_recipes_pots_pans') },
+    { id: 'pantry-categories', label: $_('manage_pantry_cats.title'), icon: 'kitchen',
+      desc: $_('manage_ext.sections_grouping_pantry_list') },
+    { id: 'units',             label: $_('manage_ext.units'),             icon: 'straighten',
+      desc: $_('manage_ext.cooking_units_disable_built_ins') },
+    { id: 'cookbooks',         label: $_('manage_ext.cookbooks'),         icon: 'auto_stories',
+      desc: $_('manage_ext.user_curated_collections_recipes') },
   ];
 
   // Default to the first section if no param. URL stays in sync as the
@@ -98,7 +98,7 @@
   </header>
 
   <div class="manage-body">
-    <nav class="rail" aria-label="Manage sections" bind:this={railEl}
+    <nav class="rail" aria-label={$_('manage_ext.manage_sections')} bind:this={railEl}
       style="--rail-x:{railX}px; --rail-y:{railY}px; --rail-w:{railW}px; --rail-h:{railH}px">
       {#if railReady}<span class="rail-pill" aria-hidden="true"></span>{/if}
       {#each SECTIONS as s (s.id)}
@@ -131,16 +131,16 @@
             <ManagePantryCategories />
           {:else if activeId === 'tags'}
             <ManageTaxonomyList
-              title="Tags"
-              description="Free-form descriptors users add to recipes (vegan, italian, weeknight). Renaming or deleting cascades through every recipe that uses it."
+              title={$_('manage_ext.tags')}
+              description={$_('manage_ext.free_form_descriptors_users_add')}
               loadFn={() => NtApi.getRecipeTags()}
               renameFn={(o, n) => NtApi.renameRecipeTag(o, n)}
               deleteFn={(name) => NtApi.deleteRecipeTag(name)}
             />
           {:else if activeId === 'kitchen-gear'}
             <ManageTaxonomyList
-              title="Kitchen Gear"
-              description="Tools users list on recipes — pans, spatulas, mixers, parchment paper, sheet trays, anything they reach for. Renaming or deleting cascades through every recipe."
+              title={$_('recipe.kitchen_gear')}
+              description={$_('manage_ext.tools_users_list_recipes_pans')}
               loadFn={() => NtApi.getRecipeTools()}
               renameFn={(o, n) => NtApi.renameRecipeTool(o, n)}
               deleteFn={(name) => NtApi.deleteRecipeTool(name)}

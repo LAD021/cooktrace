@@ -1,4 +1,6 @@
 <script>
+  import { _ } from 'svelte-i18n';
+
   /**
    * MarkdownToolbar — formatting buttons that operate on a plain
    * <textarea> and insert markdown syntax around the current selection.
@@ -83,25 +85,25 @@
   function numbered()   { _prefixLines('', true); }
 </script>
 
-<div class="md-toolbar" role="toolbar" aria-label="Formatting">
-  <button type="button" class="md-btn" on:click={bold} title="Bold (**text**)" aria-label="Bold"
+<div class="md-toolbar" role="toolbar" aria-label={$_('markdown_toolbar_ext.formatting')}>
+  <button type="button" class="md-btn" on:click={bold} title={$_('markdown_toolbar_ext.bold_text')} aria-label={$_('markdown_toolbar_ext.bold')}
     on:mousedown|preventDefault>
     <strong>B</strong>
   </button>
-  <button type="button" class="md-btn" on:click={italic} title="Italic (*text*)" aria-label="Italic"
+  <button type="button" class="md-btn" on:click={italic} title={$_('markdown_toolbar_ext.italic_text')} aria-label={$_('markdown_toolbar_ext.italic')}
     on:mousedown|preventDefault>
     <em>I</em>
   </button>
-  <button type="button" class="md-btn" on:click={underline} title="Underline (__text__)" aria-label="Underline"
+  <button type="button" class="md-btn" on:click={underline} title={$_('markdown_toolbar_ext.underline_text')} aria-label={$_('markdown_toolbar_ext.underline')}
     on:mousedown|preventDefault>
     <span style="text-decoration: underline">U</span>
   </button>
   <span class="md-sep" aria-hidden="true"></span>
-  <button type="button" class="md-btn" on:click={bullet} title="Bullet List" aria-label="Bullet list"
+  <button type="button" class="md-btn" on:click={bullet} title={$_('markdown_toolbar_ext.bullet_list')} aria-label={$_('markdown_toolbar_ext.bullet_list_2')}
     on:mousedown|preventDefault>
     <span class="material-symbols-rounded">format_list_bulleted</span>
   </button>
-  <button type="button" class="md-btn" on:click={numbered} title="Numbered List" aria-label="Numbered list"
+  <button type="button" class="md-btn" on:click={numbered} title={$_('markdown_toolbar_ext.numbered_list')} aria-label={$_('markdown_toolbar_ext.numbered_list_2')}
     on:mousedown|preventDefault>
     <span class="material-symbols-rounded">format_list_numbered</span>
   </button>

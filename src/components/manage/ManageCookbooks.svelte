@@ -60,7 +60,7 @@
       categories = cats || [];
       tagOptions = tags || [];
     } catch (e) {
-      showError(e.message || 'Could not load cookbooks');
+      showError(e.message || $_('manage_cookbooks_ext.could_not_load_cookbooks'));
       cookbooks = [];
     } finally { loading = false; }
   }
@@ -93,7 +93,7 @@
       newSmartFavoritesOnly = false;
       showSuccess($_('manage_cookbooks.toast.cookbook_created'));
     } catch (e) {
-      showError(e.message || 'Could not create');
+      showError(e.message || $_('manage_cookbooks_ext.could_not_create'));
     } finally {
       creating = false;
     }
@@ -119,7 +119,7 @@
       cookbooks = cookbooks.map(x => x.id === cb.id ? { ...x, ...updated } : x);
       cancelEdit();
       showSuccess($_('manage_cookbooks.toast.saved'));
-    } catch (e) { showError(e.message || 'Could not save'); }
+    } catch (e) { showError(e.message || $_('recipe_view_ext.could_not_save')); }
   }
 
   async function uploadCover(cb, file) {
@@ -140,7 +140,7 @@
         showSuccess($_('manage_cookbooks.toast.cover_updated'));
       }
     } catch (e) {
-      showError(e.message || 'Could not upload');
+      showError(e.message || $_('manage_cookbooks_ext.could_not_upload'));
     } finally {
       coverUploading = false;
     }
@@ -162,7 +162,7 @@
     [next[idx], next[target]] = [next[target], next[idx]];
     cookbooks = next;
     try { await NtApi.reorderCookbooks(next.map(c => c.id)); }
-    catch (e) { showError(e.message || 'Could not save order'); }
+    catch (e) { showError(e.message || $_('shopping_ext.could_not_save_order')); }
   }
 
   // ── Drag-and-drop reorder ───────────────────────────────────────────
@@ -204,7 +204,7 @@
     next.splice(insertAt, 0, moved);
     cookbooks = next;
     try { await NtApi.reorderCookbooks(next.map(c => c.id)); }
-    catch (e) { showError(e.message || 'Could not save order'); }
+    catch (e) { showError(e.message || $_('shopping_ext.could_not_save_order')); }
   }
   function _onDragEnd() {
     draggingId = null;
@@ -213,8 +213,8 @@
 
   async function remove(cb) {
     const ok = await confirmDialog({
-      title: `Delete "${cb.name}"?`,
-      message: `Removes the cookbook (${cb.recipe_count} recipe${cb.recipe_count === 1 ? '' : 's'} stay in your library).`,
+      title: $_('cookbook_view_ext.delete', { values: { v0: cb.name } }),
+      message: $_('cookbook_view_ext.removes_cookbook_other_stay_library', { values: { v0: cb.recipe_count } }),
       confirmText: 'Delete',
       dangerous: true,
     });
@@ -222,7 +222,7 @@
     try {
       await NtApi.deleteCookbook(cb.id);
       cookbooks = cookbooks.filter(x => x.id !== cb.id);
-    } catch (e) { showError(e.message || 'Could not delete'); }
+    } catch (e) { showError(e.message || $_('recipe_view_ext.could_not_delete')); }
   }
 
   function open(cb) { push(`/cookbooks/${cb.id}`); }
@@ -231,18 +231,18 @@
 <div class="mgr">
   <header class="mgr-head">
     <h2>{$_('manage_cookbooks.title')}</h2>
-    <p class="mgr-desc">User-curated collections of recipes. A recipe can live in multiple cookbooks. Click a cookbook to edit its contents.</p>
+    <p class="mgr-desc">{$_('manage_cookbooks_ext.user_curated_collections_recipes_recipe')}</p>
   </header>
 
   {#if loading}
-    <Spinner block label="Loading…" />
+    <Spinner block label={$_('pantry_editor_ext.loading')} />
   {:else}
     {#if cookbooks.length === 0}
-      <p class="empty">No cookbooks yet. Create one below.</p>
+      <p class="empty">{$_('manage_cookbooks_ext.no_cookbooks_yet_create_one')}</p>
     {:else}
-      <input class="input filter" type="search" placeholder="Filter…" bind:value={filter} />
+      <input class="input filter" type="search" placeholder={$_('manage_cookbooks_ext.filter')} bind:value={filter} />
       {#if filteredEmpty}
-        <p class="empty">No items match "{filter}".</p>
+        <p class="empty">{$_('manage_cookbooks_ext.no_items_match', { values: { v0: filter } })}</p>
       {:else}
       <ul class="row-list">
         {#each filtered as cb (cb.id)}
@@ -257,7 +257,7 @@
             on:dragend={_onDragEnd}>
             {#if editingId === cb.id}
               <button class="cover edit-cover" on:click={() => _coverInputs[cb.id]?.click()}
-                title="Upload cover image">
+                title={$_('manage_cookbooks_ext.upload_cover_image')}>
                 {#if editCover}
                   <img src={resolveAssetUrl(editCover)} alt="" />
                 {:else}
@@ -269,16 +269,16 @@
               </button>
               <div class="edit-form">
                 <input class="input edit-name" bind:value={editName} placeholder={$_('manage_cookbooks.name_ph')} />
-                <input class="input edit-desc" bind:value={editDesc} placeholder="Description (optional)" />
+                <input class="input edit-desc" bind:value={editDesc} placeholder={$_('manage_cookbooks_ext.description_optional')} />
                 <div class="row-actions">
                   {#if editCover}
-                    <button class="btn-icon small" on:click={() => editCover = ''} aria-label="Remove cover" title="Remove cover">
+                    <button class="btn-icon small" on:click={() => editCover = ''} aria-label={$_('manage_cookbooks_ext.remove_cover')} title={$_('manage_cookbooks_ext.remove_cover')}>
                       <span class="material-symbols-rounded">image_not_supported</span>
                     </button>
                   {/if}
                   <button class="btn btn-secondary tiny" on:click={cancelEdit}>{$_('manage_cookbooks.cancel')}</button>
                   <button class="btn btn-primary tiny" on:click={() => saveEdit(cb)} disabled={!editName.trim() || coverUploading}>
-                    {coverUploading ? 'Uploading…' : 'Save'}
+                    {coverUploading ? $_('pantry_editor_ext.uploading') : $_('pantry_editor_ext.save')}
                   </button>
                 </div>
               </div>
@@ -293,28 +293,28 @@
               <div class="meta">
                 <div class="title-row">
                   <button class="title-btn" on:click={() => open(cb)}>{cb.name}</button>
-                  {#if cb.is_smart}<span class="smart-badge" title="Smart cookbook — auto-populated from a filter">{$_('manage_cookbooks.smart_badge')}</span>{/if}
+                  {#if cb.is_smart}<span class="smart-badge" title={$_('manage_cookbooks_ext.smart_cookbook_auto_populated_filter')}>{$_('manage_cookbooks.smart_badge')}</span>{/if}
                 </div>
                 {#if cb.description}<p class="desc">{cb.description}</p>{/if}
-                <span class="count">{cb.recipe_count} {cb.recipe_count === 1 ? 'recipe' : 'recipes'}</span>
+                <span class="count">{cb.recipe_count} {cb.recipe_count === 1 ? $_('recipes_ext.recipe') : $_('recipes_ext.recipes')}</span>
               </div>
               <div class="row-actions">
                 <div class="reorder">
                   <button class="btn-icon small" on:click={() => moveCookbook(cb, 'up')}
-                    aria-label="Move up" title="Move up"
+                    aria-label={$_('manage_cookbooks_ext.move_up')} title={$_('manage_cookbooks_ext.move_up')}
                     disabled={cookbooks[0]?.id === cb.id}>
                     <span class="material-symbols-rounded">keyboard_arrow_up</span>
                   </button>
                   <button class="btn-icon small" on:click={() => moveCookbook(cb, 'down')}
-                    aria-label="Move down" title="Move down"
+                    aria-label={$_('manage_cookbooks_ext.move_down')} title={$_('manage_cookbooks_ext.move_down')}
                     disabled={cookbooks[cookbooks.length - 1]?.id === cb.id}>
                     <span class="material-symbols-rounded">keyboard_arrow_down</span>
                   </button>
                 </div>
-                <button class="btn-icon small" on:click={() => startEdit(cb)} aria-label="Edit" title="Edit">
+                <button class="btn-icon small" on:click={() => startEdit(cb)} aria-label={$_('pantry_view_ext.edit')} title={$_('pantry_view_ext.edit')}>
                   <span class="material-symbols-rounded">edit</span>
                 </button>
-                <button class="btn-icon small danger" on:click={() => remove(cb)} aria-label="Delete" title="Delete">
+                <button class="btn-icon small danger" on:click={() => remove(cb)} aria-label={$_('pantry_view_ext.delete')} title={$_('pantry_view_ext.delete')}>
                   <span class="material-symbols-rounded">delete</span>
                 </button>
               </div>
@@ -326,39 +326,39 @@
     {/if}
 
     <div class="add-row">
-      <input class="input add-name" placeholder="New cookbook name…" bind:value={newName}
+      <input class="input add-name" placeholder={$_('manage_cookbooks_ext.new_cookbook_name')} bind:value={newName}
         on:keydown={(e) => { if (e.key === 'Enter') create(); }} />
-      <input class="input add-desc" placeholder="Description (optional)" bind:value={newDesc} />
-      <label class="smart-toggle" title="Auto-populate from a filter instead of hand-picking recipes">
+      <input class="input add-desc" placeholder={$_('manage_cookbooks_ext.description_optional')} bind:value={newDesc} />
+      <label class="smart-toggle" title={$_('manage_cookbooks_ext.auto_populate_filter_instead_hand')}>
         <input type="checkbox" bind:checked={newSmart} />
         <span>{$_('manage_cookbooks.smart')}</span>
       </label>
       <button class="btn btn-primary" on:click={create} disabled={creating || !newName.trim()}>
-        {creating ? 'Adding…' : 'Add'}
+        {creating ? $_('recipes_ext.adding') : $_('recipes_ext.add')}
       </button>
     </div>
 
     {#if newSmart}
       <div class="smart-filter">
-        <p class="smart-help">Filter is re-evaluated every time someone opens the cookbook, so it stays in sync with your library.</p>
+        <p class="smart-help">{$_('manage_cookbooks_ext.filter_re_evaluated_every_time')}</p>
         <div class="filter-row">
           <span class="filter-label">{$_('manage_cookbooks.category')}</span>
           <select class="input" bind:value={newSmartCategory}>
-            <option value="">— Any —</option>
+            <option value="">{$_('manage_cookbooks_ext.any')}</option>
             {#each categories as c (c.id)}
               <option value={String(c.id)}>{c.name}</option>
             {/each}
           </select>
         </div>
         <div class="filter-row">
-          <span class="filter-label">Tags (all required)</span>
+          <span class="filter-label">{$_('manage_cookbooks_ext.tags_all_required')}</span>
           <Combobox
             mode="chips"
             bind:value={newSmartTags}
             options={tagOptions}
-            placeholder="vegan, weeknight…"
+            placeholder={$_('manage_cookbooks_ext.vegan_weeknight')}
             creatable={true}
-            createLabel="Add tag"
+            createLabel={$_('manage_cookbooks_ext.add_tag')}
           />
         </div>
         <label class="filter-row check-row">

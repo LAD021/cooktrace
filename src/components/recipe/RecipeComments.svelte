@@ -91,7 +91,7 @@
     try {
       comments = await NtApi.getRecipeComments(recipeId);
     } catch (e) {
-      showError(e.message || 'Could not load comments');
+      showError(e.message || $_('recipe_comments_ext.could_not_load_comments'));
       comments = [];
     } finally {
       loading = false;
@@ -109,7 +109,7 @@
       draft = '';
       showAll = true;
     } catch (e) {
-      showError(e.message || 'Could not post comment');
+      showError(e.message || $_('recipe_comments_ext.could_not_post_comment'));
     } finally {
       posting = false;
     }
@@ -124,7 +124,7 @@
       replyDraft = '';
       replyingTo = null;
     } catch (e) {
-      showError(e.message || 'Could not post reply');
+      showError(e.message || $_('recipe_comments_ext.could_not_post_reply'));
     } finally {
       posting = false;
     }
@@ -144,14 +144,14 @@
       cancelEdit();
       showSuccess($_('recipe_comments.toast.comment_updated'));
     } catch (e) {
-      showError(e.message || 'Could not save');
+      showError(e.message || $_('recipe_view_ext.could_not_save'));
     }
   }
 
   async function remove(c) {
     const ok = await confirmDialog({
-      title: 'Delete comment?',
-      message: 'This cannot be undone.',
+      title: $_('recipe_comments_ext.delete_comment'),
+      message: $_('recipes_ext.cannot_undone'),
       confirmText: 'Delete',
       dangerous: true,
     });
@@ -160,7 +160,7 @@
       await NtApi.deleteRecipeComment(recipeId, c.id);
       comments = comments.filter(x => x.id !== c.id);
     } catch (e) {
-      showError(e.message || 'Could not delete');
+      showError(e.message || $_('recipe_view_ext.could_not_delete'));
     }
   }
 
@@ -173,7 +173,7 @@
     // Match the cook-byline + recipe-author convention: prefer the
     // user's full name, fall back to the username (which is the
     // email in most installs).
-    return c.created_by_full_name || c.created_by_username || 'Anonymous';
+    return c.created_by_full_name || c.created_by_username || $_('recipe_comments_ext.anonymous');
   }
   function initial(name) {
     const s = (name || '?').trim();
@@ -197,11 +197,11 @@
     </div>
   {:else}
     {#if comments.length === 0}
-      <p class="empty">No comments yet. {canPost ? 'Be the first.' : 'Sign in to leave one.'}</p>
+      <p class="empty">{$_('recipe_comments_ext.no_comments_yet', { values: { v0: (canPost ? $_('recipe_comments_ext.first') : $_('recipe_comments_ext.sign_leave_one')) } })}</p>
     {:else}
       {#if !showAll && threads.length > COLLAPSED_LIMIT}
         <button class="show-more" on:click={() => showAll = true}>
-          Show all {threads.length} threads
+          {$_('recipe_comments_ext.show_all_threads', { values: { v0: threads.length } })}
         </button>
       {/if}
 
@@ -221,11 +221,11 @@
                 <span class="dot">·</span>
                 <span class="when" title={c.created_at}>{relativeTime(c.created_at)}</span>
                 {#if c.updated_at && c.updated_at !== c.created_at}
-                  <span class="edited" title={`Last edited ${c.updated_at}`}>(edited)</span>
+                  <span class="edited" title={`Last edited ${c.updated_at}`}>{$_('recipe_comments_ext.edited')}</span>
                 {/if}
               </div>
               {#if editingId === c.id}
-                <RichTextEditor bind:value={editDraft} placeholder="Edit your comment…" rows={3} />
+                <RichTextEditor bind:value={editDraft} placeholder={$_('recipe_comments_ext.edit_comment')} rows={3} />
                 <div class="edit-actions">
                   <button class="btn btn-secondary tiny" on:click={cancelEdit}>{$_('recipe_comments.cancel')}</button>
                   <button class="btn btn-primary tiny" on:click={() => saveEdit(c)}
@@ -236,14 +236,14 @@
                 <div class="row-actions">
                   {#if canPost}
                     <button class="btn-link" on:click={() => { replyingTo = c.id; replyDraft = ''; }}>
-                      Reply
+                      {$_('recipe_comments_ext.reply')}
                     </button>
                   {/if}
                   {#if canEdit(c)}
-                    <button class="btn-icon small" on:click={() => startEdit(c)} aria-label="Edit" title="Edit">
+                    <button class="btn-icon small" on:click={() => startEdit(c)} aria-label={$_('pantry_view_ext.edit')} title={$_('pantry_view_ext.edit')}>
                       <span class="material-symbols-rounded">edit</span>
                     </button>
-                    <button class="btn-icon small danger" on:click={() => remove(c)} aria-label="Delete" title="Delete">
+                    <button class="btn-icon small danger" on:click={() => remove(c)} aria-label={$_('pantry_view_ext.delete')} title={$_('pantry_view_ext.delete')}>
                       <span class="material-symbols-rounded">delete</span>
                     </button>
                   {/if}
@@ -267,11 +267,11 @@
                           <span class="dot">·</span>
                           <span class="when" title={r.created_at}>{relativeTime(r.created_at)}</span>
                           {#if r.updated_at && r.updated_at !== r.created_at}
-                            <span class="edited">(edited)</span>
+                            <span class="edited">{$_('recipe_comments_ext.edited')}</span>
                           {/if}
                         </div>
                         {#if editingId === r.id}
-                          <RichTextEditor bind:value={editDraft} placeholder="Edit reply…" rows={2} />
+                          <RichTextEditor bind:value={editDraft} placeholder={$_('recipe_comments_ext.edit_reply')} rows={2} />
                           <div class="edit-actions">
                             <button class="btn btn-secondary tiny" on:click={cancelEdit}>{$_('recipe_comments.cancel')}</button>
                             <button class="btn btn-primary tiny" on:click={() => saveEdit(r)}
@@ -281,10 +281,10 @@
                           <div class="text">{@html sanitizeRichText(r.body)}</div>
                           {#if canEdit(r)}
                             <div class="row-actions">
-                              <button class="btn-icon small" on:click={() => startEdit(r)} aria-label="Edit" title="Edit">
+                              <button class="btn-icon small" on:click={() => startEdit(r)} aria-label={$_('pantry_view_ext.edit')} title={$_('pantry_view_ext.edit')}>
                                 <span class="material-symbols-rounded">edit</span>
                               </button>
-                              <button class="btn-icon small danger" on:click={() => remove(r)} aria-label="Delete" title="Delete">
+                              <button class="btn-icon small danger" on:click={() => remove(r)} aria-label={$_('pantry_view_ext.delete')} title={$_('pantry_view_ext.delete')}>
                                 <span class="material-symbols-rounded">delete</span>
                               </button>
                             </div>
@@ -304,7 +304,7 @@
                     <button class="btn btn-secondary tiny" on:click={() => { replyingTo = null; replyDraft = ''; }}>{$_('recipe_comments.cancel')}</button>
                     <button class="btn btn-primary tiny" on:click={() => submitReply(c.id)}
                       disabled={posting || !replyDraft.trim()}>
-                      {posting ? 'Posting…' : 'Post reply'}
+                      {posting ? $_('recipe_comments_ext.posting') : $_('recipe_comments_ext.post_reply')}
                     </button>
                   </div>
                 </div>
@@ -317,17 +317,17 @@
 
     {#if canPost}
       <div class="composer">
-        <RichTextEditor bind:value={draft} placeholder="Add a comment…" rows={3} />
+        <RichTextEditor bind:value={draft} placeholder={$_('recipe_comments_ext.add_comment')} rows={3} />
         <div class="composer-actions">
-          <span class="hint">Supports bold / italic / lists</span>
+          <span class="hint">{$_('recipe_comments_ext.supports_bold_italic_lists')}</span>
           <button class="btn btn-primary" on:click={submit}
             disabled={posting || !draft.trim()}>
-            {posting ? 'Posting…' : 'Post Comment'}
+            {posting ? $_('recipe_comments_ext.posting') : $_('recipe_comments_ext.post_comment')}
           </button>
         </div>
       </div>
     {:else}
-      <p class="signin-prompt">Sign in to leave a comment.</p>
+      <p class="signin-prompt">{$_('recipe_comments_ext.sign_leave_comment')}</p>
     {/if}
   {/if}
 </div>

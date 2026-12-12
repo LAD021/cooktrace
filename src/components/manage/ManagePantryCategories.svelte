@@ -37,7 +37,7 @@
   async function load() {
     loading = true;
     try { categories = await NtApi.getPantryCategories(); }
-    catch (e) { showError(e.message || 'Could not load pantry categories'); categories = []; }
+    catch (e) { showError(e.message || $_('manage_pantry_categories_ext.could_not_load_pantry_categories')); categories = []; }
     finally { loading = false; }
   }
   onMount(load);
@@ -63,13 +63,13 @@
       categories = categories.map(x => x.id === c.id ? updated : x);
       cancelEdit();
       showSuccess($_('manage_pantry_cats.toast.saved'));
-    } catch (e) { showError(e.message || 'Could not save'); }
+    } catch (e) { showError(e.message || $_('recipe_view_ext.could_not_save')); }
   }
 
   async function remove(c) {
     const ok = await confirmDialog({
-      title: `Delete "${c.name}"?`,
-      message: 'Pantry items in this category lose their category label but stay in your pantry.',
+      title: $_('cookbook_view_ext.delete', { values: { v0: c.name } }),
+      message: $_('manage_pantry_categories_ext.pantry_items_category_lose_their'),
       confirmText: 'Delete',
       dangerous: true,
     });
@@ -77,7 +77,7 @@
     try {
       await NtApi.deletePantryCategory(c.id);
       categories = categories.filter(x => x.id !== c.id);
-    } catch (e) { showError(e.message || 'Could not delete'); }
+    } catch (e) { showError(e.message || $_('recipe_view_ext.could_not_delete')); }
   }
 
   // ── Drag-and-drop reorder ───────────────────────────────────────
@@ -115,7 +115,7 @@
     next.splice(insertAt, 0, moved);
     categories = next;
     try { await NtApi.reorderPantryCategories(next.map(c => c.id)); }
-    catch (err) { showError(err.message || 'Could not save order'); }
+    catch (err) { showError(err.message || $_('shopping_ext.could_not_save_order')); }
   }
   function _onDragEnd() { draggingId = null; dragOverId = null; }
 
@@ -134,7 +134,7 @@
       newIcon = 'kitchen';
       newDefaultAisle = '';
       showSuccess($_('manage_pantry_cats.toast.category_added'));
-    } catch (e) { showError(e.message || 'Could not add'); }
+    } catch (e) { showError(e.message || $_('recipes_ext.could_not_add')); }
     finally { creating = false; }
   }
 </script>
@@ -142,17 +142,17 @@
 <div class="mgr">
   <header class="mgr-head">
     <h2>{$_('manage_pantry_cats.title')}</h2>
-    <p class="mgr-desc">Used to group your pantry items into sections (Spices, Produce, etc.) and to filter the Pantry list. The optional Default Aisle labels items added to the shopping list from this category — leave blank to use the category name.</p>
+    <p class="mgr-desc">{$_('manage_pantry_categories_ext.used_group_pantry_items_into')}</p>
   </header>
 
   {#if loading}
-    <Spinner block label="Loading…" />
+    <Spinner block label={$_('pantry_editor_ext.loading')} />
   {:else if categories.length === 0}
-    <p class="empty">No categories yet. Add one below.</p>
+    <p class="empty">{$_('manage_pantry_categories_ext.no_categories_yet_add_one')}</p>
   {:else}
-    <input class="input filter" type="search" placeholder="Filter…" bind:value={filter} />
+    <input class="input filter" type="search" placeholder={$_('manage_cookbooks_ext.filter')} bind:value={filter} />
     {#if filteredEmpty}
-      <p class="empty">No items match "{filter}".</p>
+      <p class="empty">{$_('manage_cookbooks_ext.no_items_match', { values: { v0: filter } })}</p>
     {:else}
     <ul class="row-list">
       {#each filtered as c (c.id)}
@@ -166,7 +166,7 @@
           on:drop={(e) => _onDrop(c, e)}
           on:dragend={_onDragEnd}>
           {#if editingId === null}
-            <span class="grip" title="Drag to reorder" aria-hidden="true">
+            <span class="grip" title={$_('shopping_ext.drag_reorder')} aria-hidden="true">
               <span class="material-symbols-rounded">drag_indicator</span>
             </span>
           {/if}
@@ -174,7 +174,7 @@
             <div class="edit-form">
               <input class="input name-input" bind:value={editName} placeholder={$_('manage_pantry_cats.name_ph')} />
               <IconPicker bind:value={editIcon} placeholder={$_('manage_pantry_cats.icon_ph')} />
-              <input class="input aisle-input" bind:value={editDefaultAisle} placeholder="Default Aisle (optional)" maxlength="40" />
+              <input class="input aisle-input" bind:value={editDefaultAisle} placeholder={$_('manage_pantry_categories_ext.default_aisle_optional')} maxlength="40" />
               <div class="row-actions">
                 <button class="btn btn-secondary tiny" on:click={cancelEdit}>{$_('manage_pantry_cats.cancel')}</button>
                 <button class="btn btn-primary tiny" on:click={() => saveEdit(c)} disabled={!editName.trim()}>{$_('manage_pantry_cats.save')}</button>
@@ -184,22 +184,22 @@
             <span class="material-symbols-rounded row-icon">{c.icon || 'kitchen'}</span>
             <span class="row-name">{c.name}</span>
             {#if c.default_aisle}
-              <span class="aisle-pill" title="Default shopping list aisle">
+              <span class="aisle-pill" title={$_('manage_pantry_categories_ext.default_shopping_list_aisle')}>
                 <span class="material-symbols-rounded">category</span>{c.default_aisle}
               </span>
             {/if}
             {#if Number.isFinite(c.pantry_count)}
               <span class="usage-pill" class:zero={c.pantry_count === 0}
-                title={c.pantry_count === 0 ? 'No pantry items use this category' : `${c.pantry_count} pantry item${c.pantry_count === 1 ? '' : 's'}`}>
-                {c.pantry_count} {c.pantry_count === 1 ? 'item' : 'items'}
+                title={c.pantry_count === 0 ? $_('manage_pantry_categories_ext.no_pantry_items_use_category') : `${c.pantry_count} pantry item${c.pantry_count === 1 ? '' : 's'}`}>
+                {c.pantry_count} {c.pantry_count === 1 ? $_('manage_pantry_categories_ext.item') : $_('manage_pantry_categories_ext.items')}
               </span>
             {/if}
             <span class="row-meta">/{c.slug}</span>
             <div class="row-actions">
-              <button class="btn-icon small" on:click={() => startEdit(c)} aria-label="Edit" title="Edit">
+              <button class="btn-icon small" on:click={() => startEdit(c)} aria-label={$_('pantry_view_ext.edit')} title={$_('pantry_view_ext.edit')}>
                 <span class="material-symbols-rounded">edit</span>
               </button>
-              <button class="btn-icon small danger" on:click={() => remove(c)} aria-label="Delete" title="Delete">
+              <button class="btn-icon small danger" on:click={() => remove(c)} aria-label={$_('pantry_view_ext.delete')} title={$_('pantry_view_ext.delete')}>
                 <span class="material-symbols-rounded">delete</span>
               </button>
             </div>
@@ -211,12 +211,12 @@
   {/if}
 
   <div class="add-row">
-    <input class="input name-input" placeholder="New category name…" bind:value={newName}
+    <input class="input name-input" placeholder={$_('manage_pantry_categories_ext.new_category_name')} bind:value={newName}
       on:keydown={(e) => { if (e.key === 'Enter') create(); }} />
     <IconPicker bind:value={newIcon} placeholder={$_('manage_pantry_cats.icon_ph')} />
-    <input class="input aisle-input" bind:value={newDefaultAisle} placeholder="Default Aisle (optional)" maxlength="40" />
+    <input class="input aisle-input" bind:value={newDefaultAisle} placeholder={$_('manage_pantry_categories_ext.default_aisle_optional')} maxlength="40" />
     <button class="btn btn-primary" on:click={create} disabled={creating || !newName.trim()}>
-      {creating ? 'Adding…' : 'Add'}
+      {creating ? $_('recipes_ext.adding') : $_('recipes_ext.add')}
     </button>
   </div>
 </div>

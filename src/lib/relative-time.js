@@ -1,3 +1,5 @@
+import { i18nText } from './i18n-text.js';
+
 /**
  * relative-time.js — short, friendly "x ago" / "in x" formatting.
  *
@@ -15,16 +17,16 @@ export function relativeTime(input) {
   const future = diffSec < 0;
   const sec = Math.abs(diffSec);
 
-  if (sec < 45)             return future ? 'In Moments' : 'Just Now';
-  if (sec < 90)             return future ? 'In a Minute' : 'A Minute Ago';
+  if (sec < 45)             return future ? i18nText('relative-time_ext.moments') : i18nText('format_ext.just_now');
+  if (sec < 90)             return future ? i18nText('relative-time_ext.minute') : i18nText('format_ext.minute_ago');
   if (sec < 60 * 45)        return _fmt(Math.round(sec / 60), 'Minute', future);
-  if (sec < 60 * 90)        return future ? 'In an Hour' : 'An Hour Ago';
+  if (sec < 60 * 90)        return future ? i18nText('relative-time_ext.hour') : i18nText('format_ext.hour_ago');
   if (sec < 60 * 60 * 22)   return _fmt(Math.round(sec / 3600), 'Hour', future);
-  if (sec < 60 * 60 * 36)   return future ? 'Tomorrow' : 'Yesterday';
+  if (sec < 60 * 60 * 36)   return future ? i18nText('relative-time_ext.tomorrow') : i18nText('format_ext.yesterday');
   if (sec < 60 * 60 * 24 * 26)  return _fmt(Math.round(sec / 86400), 'Day', future);
-  if (sec < 60 * 60 * 24 * 45)  return future ? 'In a Month' : 'A Month Ago';
+  if (sec < 60 * 60 * 24 * 45)  return future ? i18nText('relative-time_ext.month') : i18nText('relative-time_ext.month_ago');
   if (sec < 60 * 60 * 24 * 320) return _fmt(Math.round(sec / (86400 * 30)), 'Month', future);
-  if (sec < 60 * 60 * 24 * 548) return future ? 'In a Year' : 'A Year Ago';
+  if (sec < 60 * 60 * 24 * 548) return future ? i18nText('relative-time_ext.year') : i18nText('relative-time_ext.year_ago');
   return _fmt(Math.round(sec / (86400 * 365)), 'Year', future);
 }
 

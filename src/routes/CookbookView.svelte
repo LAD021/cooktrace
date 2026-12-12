@@ -64,7 +64,7 @@
     if (allRecipes.length === 0) {
       allRecipesLoading = true;
       try { allRecipes = await NtApi.getRecipes(); }
-      catch (e) { showError(e.message || 'Could not load recipes'); allRecipes = []; }
+      catch (e) { showError(e.message || $_('cookbook_view_ext.could_not_load_recipes')); allRecipes = []; }
       finally { allRecipesLoading = false; }
     }
   }
@@ -90,11 +90,11 @@
     if (addSelected.size === 0) { closeAddDialog(); return; }
     try {
       const res = await NtApi.addRecipesToCookbook(id, [...addSelected]);
-      showSuccess(`Added ${res.added} recipe${res.added === 1 ? '' : 's'}`);
+      showSuccess($_('cookbook_view_ext.added_other', { values: { v0: res.added } }));
       closeAddDialog();
       await load();
     } catch (e) {
-      showError(e.message || 'Could not add');
+      showError(e.message || $_('recipes_ext.could_not_add'));
     }
   }
 
@@ -155,7 +155,7 @@
     const next = e.detail.items.filter(r => !r?.isDndShadowItem);
     cookbook = { ...cookbook, recipes: next };
     try { await NtApi.reorderCookbookRecipes(cookbook.id, next.map(x => x.id)); }
-    catch (e2) { showError(e2.message || 'Could not save order'); }
+    catch (e2) { showError(e2.message || $_('shopping_ext.could_not_save_order')); }
   }
 
   // Wraps svelte-dnd-action's own `dragHandle` action so it can be
@@ -211,18 +211,18 @@
         cookbook = { ...cookbook, recipes: cookbook.recipes.filter(x => x.id !== moveDialogRecipe.id) };
       }
       const targetName = allCookbooks.find(c => c.id === targetId)?.name || 'cookbook';
-      showSuccess(moveAction === 'move' ? `Moved to "${targetName}"` : `Copied to "${targetName}"`);
+      showSuccess(moveAction === 'move' ? $_('cookbook_view_ext.moved', { values: { v0: targetName } }) : $_('cookbook_view_ext.copied', { values: { v0: targetName } }));
       closeMoveDialog();
     } catch (e) {
-      showError(e.message || 'Could not save');
+      showError(e.message || $_('recipe_view_ext.could_not_save'));
     }
   }
   $: moveTargets = (allCookbooks || []).filter(c => c.id !== id && !c.is_smart);
 
   async function removeRecipe(r) {
     const ok = await confirmDialog({
-      title: `Remove "${r.name}" from cookbook?`,
-      message: 'The recipe stays in your library.',
+      title: $_('cookbook_view_ext.remove_cookbook_2', { values: { v0: r.name } }),
+      message: $_('cookbook_view_ext.recipe_stays_library'),
       confirmText: 'Remove',
     });
     if (!ok) return;
@@ -230,15 +230,15 @@
       await NtApi.removeRecipeFromCookbook(id, r.id);
       cookbook = { ...cookbook, recipes: cookbook.recipes.filter(x => x.id !== r.id) };
     } catch (e) {
-      showError(e.message || 'Could not remove');
+      showError(e.message || $_('cookbook_view_ext.could_not_remove'));
     }
   }
 
   async function deleteCookbook() {
     if (!cookbook) return;
     const ok = await confirmDialog({
-      title: `Delete "${cookbook.name}"?`,
-      message: `Removes the cookbook (${cookbook.recipes.length} recipe${cookbook.recipes.length === 1 ? '' : 's'} stay in your library).`,
+      title: $_('cookbook_view_ext.delete', { values: { v0: cookbook.name } }),
+      message: $_('cookbook_view_ext.removes_cookbook_other_stay_library', { values: { v0: cookbook.recipes.length } }),
       confirmText: 'Delete',
       dangerous: true,
     });
@@ -248,7 +248,7 @@
       showSuccess($_('cookbook_view_ct.toast.cookbook_deleted'));
       push('/recipes?view=cookbooks');
     } catch (e) {
-      showError(e.message || 'Could not delete');
+      showError(e.message || $_('recipe_view_ext.could_not_delete'));
     }
   }
 
@@ -276,9 +276,9 @@
       const updated = await NtApi.updateCookbook(cookbook.id, { cover_image_url: coverDraft || null });
       cookbook = { ...cookbook, cover_image_url: updated.cover_image_url };
       coverSheetOpen = false;
-      showSuccess('Cover updated');
+      showSuccess($_('manage_cookbooks.toast.cover_updated'));
     } catch (e) {
-      showError(e.message || 'Could not update cover');
+      showError(e.message || $_('cookbook_view_ext.could_not_update_cover'));
     }
   }
 
@@ -290,23 +290,23 @@
 
 <div class="page-shell editor-page">
   <header class="editor-header">
-    <button class="btn-icon" on:click={() => push('/recipes?view=cookbooks')} aria-label="Back" title="Back">
+    <button class="btn-icon" on:click={() => push('/recipes?view=cookbooks')} aria-label={$_('pantry_editor_ext.back')} title={$_('pantry_editor_ext.back')}>
       <span class="material-symbols-rounded">arrow_back</span>
     </button>
-    <h2 class="editor-title">{cookbook?.name || 'Cookbook'}</h2>
+    <h2 class="editor-title">{cookbook?.name || $_('cookbook_view_ext.cookbook')}</h2>
     {#if cookbook}
       {#if cookbook.shared_with_me}
-        <span class="shared-chip" title={cookbook.shared_by ? `Shared by ${cookbook.shared_by}${cookbook.via_kitchen_name ? ' via ' + cookbook.via_kitchen_name : ''}` : 'Shared with you — read only'}>
+        <span class="shared-chip" title={cookbook.shared_by ? `Shared by ${cookbook.shared_by}${cookbook.via_kitchen_name ? ' via ' + cookbook.via_kitchen_name : ''}` : $_('recipe_view_ext.shared_you_read_only')}>
           <span class="material-symbols-rounded">lock</span>
           <span class="shared-chip-label">{$_('cookbook_view_ct.shared_chip')}</span>
         </span>
       {:else}
         {#if !cookbook.is_smart}
-          <button class="btn-icon" on:click={openAddDialog} aria-label="Add recipes" title="Add recipes">
+          <button class="btn-icon" on:click={openAddDialog} aria-label={$_('cookbook_view_ext.add_recipes')} title={$_('cookbook_view_ext.add_recipes')}>
             <span class="material-symbols-rounded">add</span>
           </button>
         {/if}
-        <button class="btn-icon danger" on:click={deleteCookbook} aria-label="Delete" title="Delete cookbook">
+        <button class="btn-icon danger" on:click={deleteCookbook} aria-label={$_('pantry_view_ext.delete')} title={$_('cookbook_view_ext.delete_cookbook')}>
           <span class="material-symbols-rounded">delete</span>
         </button>
       {/if}
@@ -328,7 +328,7 @@
       <header class="cb-hero">
         {#if cbEditable}
           <button class="cb-cover cb-cover-editable" on:click={openCoverSheet}
-            aria-label="Set cookbook cover" title="Set cookbook cover">
+            aria-label={$_('cookbook_view_ext.set_cookbook_cover')} title={$_('cookbook_view_ext.set_cookbook_cover')}>
             {#if cookbook.cover_image_url}
               <img src={resolveAssetUrl(cookbook.cover_image_url)} alt="" />
             {:else}
@@ -350,13 +350,13 @@
         <div class="cb-meta">
           <div class="cb-name-row">
             <h1 class="cb-name">{cookbook.name}</h1>
-            {#if cookbook.is_smart}<span class="smart-badge" title="Auto-populated from a saved filter">{$_('cookbook_view_ct.smart_badge')}</span>{/if}
+            {#if cookbook.is_smart}<span class="smart-badge" title={$_('cookbook_view_ext.auto_populated_saved_filter')}>{$_('cookbook_view_ct.smart_badge')}</span>{/if}
           </div>
           {#if cookbook.description}
             <p class="cb-desc">{cookbook.description}</p>
           {/if}
           <span class="cb-count">
-            {cookbook.recipes.length} {cookbook.recipes.length === 1 ? 'recipe' : 'recipes'}
+            {cookbook.recipes.length} {cookbook.recipes.length === 1 ? $_('recipes_ext.recipe') : $_('recipes_ext.recipes')}
             {#if cookbook.is_smart && cookbook.smart_filter}
               {@const f = cookbook.smart_filter}
               {@const bits = []}
@@ -372,12 +372,12 @@
       {#if cookbook.recipes.length === 0}
         <div class="state empty">
           <span class="material-symbols-rounded empty-icon">{cookbook.is_smart ? 'filter_alt' : 'menu_book'}</span>
-          <h2>{cookbook.is_smart ? 'No Recipes Match the Filter' : 'No Recipes Yet'}</h2>
+          <h2>{cookbook.is_smart ? $_('cookbook_view_ext.no_recipes_match_filter') : $_('routes.recipes.empty_title')}</h2>
           <p>
             {#if cookbook.is_smart}
-              Edit the filter in Manage &rarr; Cookbooks, or add tags / categories to your existing recipes.
+              {$_('cookbook_view_ext.edit_filter_manage_cookbooks_add')}
             {:else}
-              Add recipes from your library to start building this cookbook.
+              {$_('cookbook_view_ext.add_recipes_library_start_building')}
             {/if}
           </p>
           {#if !cookbook.is_smart}
@@ -394,18 +394,18 @@
           <div class="cb-search-row">
             <div class="cb-search">
               <span class="material-symbols-rounded">search</span>
-              <input type="search" placeholder="Search this cookbook…" bind:value={cbQuery} />
+              <input type="search" placeholder={$_('cookbook_view_ext.search_cookbook')} bind:value={cbQuery} />
               {#if cbQuery}
-                <button class="cb-search-clear" on:click={() => cbQuery = ''} aria-label="Clear search">
+                <button class="cb-search-clear" on:click={() => cbQuery = ''} aria-label={$_('cook_diary_ext.clear_search')}>
                   <span class="material-symbols-rounded">close</span>
                 </button>
               {/if}
             </div>
             {#if !cookbook.is_smart}
-              <select class="cb-sort" bind:value={cbSort} title="Sort">
-                <option value="manual">Manual Order</option>
+              <select class="cb-sort" bind:value={cbSort} title={$_('cookbook_view_ext.sort')}>
+                <option value="manual">{$_('cookbook_view_ext.manual_order')}</option>
                 <option value="alpha">A → Z</option>
-                <option value="fav">Favorites First</option>
+                <option value="fav">{$_('cookbook_view_ext.favorites_first')}</option>
               </select>
             {/if}
           </div>
@@ -414,8 +414,8 @@
         {#if cbFilterActive && displayRecipes.length === 0}
           <div class="state empty">
             <span class="material-symbols-rounded empty-icon">search_off</span>
-            <h2>No recipes match "{cbQuery}"</h2>
-            <button class="btn btn-secondary" on:click={() => { cbQuery = ''; cbSort = 'manual'; }}>Clear search</button>
+            <h2>{$_('cookbook_view_ext.no_recipes_match', { values: { v0: cbQuery } })}</h2>
+            <button class="btn btn-secondary" on:click={() => { cbQuery = ''; cbSort = 'manual'; }}>{$_('cook_diary_ext.clear_search')}</button>
           </div>
         {:else}
         <div class="grid"
@@ -432,13 +432,13 @@
                    know what's here + a hint about how to unlock it,
                    but don't navigate anywhere. -->
               <div class="card recipe-card locked-card"
-                title="This recipe isn't shared with you individually. Ask the cookbook owner to share the recipe or add it to a Kitchen you're both in.">
+                title={$_('cookbook_view_ext.recipe_isn_t_shared_you')}>
                 <div class="card-image">
                   <span class="material-symbols-rounded card-image-fallback">lock</span>
                 </div>
                 <div class="card-body">
                   <h3 class="card-name">{r.name}</h3>
-                  <p class="card-desc locked-hint">Not shared with you — ask the cookbook owner to share it.</p>
+                  <p class="card-desc locked-hint">{$_('cookbook_view_ext.not_shared_you_ask_cookbook')}</p>
                 </div>
               </div>
             {:else}
@@ -454,7 +454,7 @@
                     <span class="material-symbols-rounded card-image-fallback">restaurant</span>
                   {/if}
                   {#if r.favorite}
-                    <span class="card-fav material-symbols-rounded" title="Favorite">favorite</span>
+                    <span class="card-fav material-symbols-rounded" title={$_('recipes_ext.favorite')}>favorite</span>
                   {/if}
                 </div>
                 <div class="card-body">
@@ -506,11 +506,11 @@
               </div>
               {#if cbEditable}
                 <button class="remove-btn" on:click={() => removeRecipe(r)}
-                  aria-label={`Remove ${r.name}`} title="Remove from cookbook">
+                  aria-label={`Remove ${r.name}`} title={$_('cookbook_view_ext.remove_cookbook')}>
                   <span class="material-symbols-rounded">close</span>
                 </button>
                 <button class="move-btn" on:click={() => openMoveDialog(r)}
-                  aria-label={`Move or copy ${r.name}`} title="Move / copy to another cookbook">
+                  aria-label={`Move or copy ${r.name}`} title={$_('cookbook_view_ext.move_copy_another_cookbook')}>
                   <span class="material-symbols-rounded">drive_file_move</span>
                 </button>
               {/if}
@@ -529,13 +529,13 @@
   <div use:portal class="modal-backdrop" on:click={closeCoverSheet} use:closeOnBack={closeCoverSheet}>
     <div class="modal" on:click|stopPropagation style="max-width:420px">
       <header class="modal-head">
-        <h3>Cookbook Cover</h3>
-        <button class="btn-icon" on:click={closeCoverSheet} aria-label="Close" title="Close">
+        <h3>{$_('cookbook_view_ext.cookbook_cover')}</h3>
+        <button class="btn-icon" on:click={closeCoverSheet} aria-label={$_('cook_diary_ext.close')} title={$_('cook_diary_ext.close')}>
           <span class="material-symbols-rounded">close</span>
         </button>
       </header>
       <div class="modal-body">
-        <ImagePicker bind:value={coverDraft} aspect="1 / 1" placeholder="Add a Cover Image" />
+        <ImagePicker bind:value={coverDraft} aspect="1 / 1" placeholder={$_('cookbook_view_ext.add_cover_image')} />
       </div>
       <footer class="modal-actions">
         <button class="btn btn-primary" on:click={saveCover}>{$_('recipe_editor_ct.done')}</button>
@@ -549,12 +549,12 @@
     <div class="modal" on:click|stopPropagation style="max-width:420px">
       <header class="modal-head">
         <h3>{$_('cookbook_view_ct.move_or_copy')}</h3>
-        <button class="btn-icon" on:click={closeMoveDialog} aria-label="Close" title="Close">
+        <button class="btn-icon" on:click={closeMoveDialog} aria-label={$_('cook_diary_ext.close')} title={$_('cook_diary_ext.close')}>
           <span class="material-symbols-rounded">close</span>
         </button>
       </header>
       <div style="padding: 12px 16px 0; color: var(--text-3); font-size: 13px;">
-        "{moveDialogRecipe.name}" → another cookbook
+        {$_('cookbook_view_ext.another_cookbook', { values: { v0: moveDialogRecipe.name } })}
       </div>
       <div style="padding: 12px 16px;">
         <div class="seg-radio">
@@ -569,14 +569,14 @@
           </label>
         </div>
         <select class="input" style="width: 100%; margin-top: 12px;" bind:value={moveTargetId}>
-          <option value="">— Pick a cookbook —</option>
+          <option value="">{$_('cookbook_view_ext.pick_cookbook')}</option>
           {#each moveTargets as c (c.id)}
             <option value={String(c.id)}>{c.name}</option>
           {/each}
         </select>
         {#if moveTargets.length === 0}
           <p style="color: var(--text-3); font-size: 12px; margin-top: 8px;">
-            No other regular cookbooks to move into. Smart cookbooks are auto-populated.
+            {$_('cookbook_view_ext.no_other_regular_cookbooks_move')}
           </p>
         {/if}
       </div>
@@ -584,7 +584,7 @@
         <button class="btn btn-secondary" on:click={closeMoveDialog}>{$_('cookbook_view_ct.cancel')}</button>
         <button class="btn btn-primary" on:click={confirmMove}
           disabled={!moveTargetId}>
-          {moveAction === 'move' ? 'Move' : 'Copy'}
+          {moveAction === 'move' ? $_('cookbook_view_ext.move') : $_('recipes_ext.copy')}
         </button>
       </footer>
     </div>
@@ -596,18 +596,18 @@
     <div class="modal" on:click|stopPropagation>
       <header class="modal-head">
         <h3>{$_('cookbook_view_ct.add_recipes')}</h3>
-        <button class="btn-icon" on:click={closeAddDialog} aria-label="Close" title="Close">
+        <button class="btn-icon" on:click={closeAddDialog} aria-label={$_('cook_diary_ext.close')} title={$_('cook_diary_ext.close')}>
           <span class="material-symbols-rounded">close</span>
         </button>
       </header>
       <div class="modal-search">
-        <input class="input" type="search" placeholder="Search your library…" bind:value={addQuery} autofocus />
+        <input class="input" type="search" placeholder={$_('cookbook_view_ext.search_library')} bind:value={addQuery} autofocus />
       </div>
       <div class="modal-list">
         {#if allRecipesLoading}
-          <Spinner block label="Loading…" />
+          <Spinner block label={$_('pantry_editor_ext.loading')} />
         {:else if addCandidates.length === 0}
-          <p class="empty">{allRecipes.length === 0 ? 'No recipes in your library yet.' : 'No more recipes to add.'}</p>
+          <p class="empty">{allRecipes.length === 0 ? $_('cookbook_view_ext.no_recipes_library_yet') : $_('cookbook_view_ext.no_more_recipes_add')}</p>
         {:else}
           {#each addCandidates as r (r.id)}
             <label class="add-row" class:on={addSelected.has(r.id)}>
@@ -629,7 +629,7 @@
         <button class="btn btn-secondary" on:click={closeAddDialog}>{$_('cookbook_view_ct.cancel')}</button>
         <button class="btn btn-primary" on:click={confirmAddRecipes}
           disabled={addSelected.size === 0}>
-          Add {addSelected.size > 0 ? addSelected.size : ''}
+          {$_('cookbook_view_ext.add', { values: { v0: addSelected.size > 0 ? addSelected.size : '' } })}
         </button>
       </footer>
     </div>

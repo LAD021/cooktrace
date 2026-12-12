@@ -185,7 +185,7 @@ Rules:
       const MAX_BYTES = 20 * 1024 * 1024;
       if (pdfFile.size > MAX_BYTES) {
         phase = 'error';
-        errorMessage = `PDF is too large for inline AI vision (${(pdfFile.size / 1024 / 1024).toFixed(1)} MB, cap 20 MB).`;
+        errorMessage = $_('cookbook_import_dialog_ext.pdf_too_large_inline_ai', { values: { v0: (pdfFile.size / 1024 / 1024).toFixed(1) } });
         return;
       }
       let base64;
@@ -204,7 +204,7 @@ Rules:
         };
       } else {
         phase = 'error';
-        errorMessage = 'Scanned cookbook import needs the Claude or Gemini provider.';
+        errorMessage = $_('cookbook_import_dialog_ext.scanned_cookbook_import_needs_claude');
         return;
       }
     } else {
@@ -232,17 +232,17 @@ Rules:
       phase = 'done';
       progressLine = '';
       if (createdRecipes.length === 0) {
-        errorMessage = 'Trace did not identify any recipes in this document. Try Bulk Import with the PDF split into smaller files, or verify the document actually contains recipes.';
+        errorMessage = $_('cookbook_import_dialog_ext.trace_did_not_identify_any');
         phase = 'error';
       } else {
-        showSuccess(`Imported ${createdRecipes.length} recipe${createdRecipes.length === 1 ? '' : 's'} from the cookbook`);
+        showSuccess($_('cookbook_import_dialog_ext.imported_other_cookbook', { values: { v0: createdRecipes.length } }));
       }
     } catch (e) {
       // If we collected SOME recipes before the error, surface the partial success.
       if (createdRecipes.length > 0) {
         phase = 'done';
         progressLine = '';
-        errorMessage = `Trace stopped after ${createdRecipes.length} recipe${createdRecipes.length === 1 ? '' : 's'}: ${e.message || 'AI error'}`;
+        errorMessage = $_('cookbook_import_dialog_ext.trace_stopped_after_other', { values: { v0: createdRecipes.length, v1: e.message || $_('cookbook_import_dialog_ext.ai_error') } });
       } else {
         phase = 'error';
         errorMessage = e.message || 'Cookbook extraction failed.';
@@ -265,7 +265,7 @@ Rules:
     <div class="modal" on:click|stopPropagation>
       <header class="head">
         <h3>{$_('cookbook_import_dialog.title')}</h3>
-        <button class="btn-icon" on:click={close} aria-label="Close" title="Close">
+        <button class="btn-icon" on:click={close} aria-label={$_('cook_diary_ext.close')} title={$_('cook_diary_ext.close')}>
           <span class="material-symbols-rounded">close</span>
         </button>
       </header>
@@ -274,9 +274,9 @@ Rules:
         <div class="state info">
           <span class="material-symbols-rounded">{envLocked ? 'lock' : 'smart_toy'}</span>
           {#if envLocked}
-            <p>Cookbook import isn't available when the AI provider is configured via environment variables — the server proxy doesn't relay tool calls. Ask the admin to switch to the user-key flow.</p>
+            <p>{$_('cookbook_import_dialog_ext.cookbook_import_isn_t_available')}</p>
           {:else}
-            <p>Cookbook import needs Trace AI. Enable it in <a href="#/settings/ai" on:click|preventDefault={() => { close(); push('/settings/ai'); }}>Settings → Trace Assistant</a> first, or use Bulk Import for already-split recipe files.</p>
+            <p>{$_('cookbook_import_dialog_ext.cookbook_import_needs_trace_ai')} <a href="#/settings/ai" on:click|preventDefault={() => { close(); push('/settings/ai'); }}>{$_('cookbook_import_dialog_ext.settings_trace_assistant')}</a> {$_('cookbook_import_dialog_ext.first_use_bulk_import_already')}</p>
           {/if}
         </div>
         <footer class="actions">
@@ -285,11 +285,7 @@ Rules:
 
       {:else if phase === 'pick'}
         <p class="hint">
-          Drop a PDF cookbook here. Trace AI will read the whole document and
-          identify each recipe in it, saving one entry per recipe to your
-          library. This is the right path for digital cookbooks (multi-recipe
-          PDFs). For a single-recipe file or a folder of files use
-          Import from File or Bulk Import instead.
+          {$_('cookbook_import_dialog_ext.drop_pdf_cookbook_here_trace')}
         </p>
         {#if pdfFile}
           <div class="text-file-card">
@@ -298,7 +294,7 @@ Rules:
               <div class="file-name">{pdfFile.name}</div>
               <div class="file-size">{Math.round(pdfFile.size / 1024)} KB</div>
             </div>
-            <button class="btn-icon" on:click={_clearPick} aria-label="Pick a different file">
+            <button class="btn-icon" on:click={_clearPick} aria-label={$_('cookbook_import_dialog_ext.pick_different_file')}>
               <span class="material-symbols-rounded">close</span>
             </button>
           </div>
@@ -306,7 +302,7 @@ Rules:
           <button class="picker" on:click={_pickFile}>
             <span class="material-symbols-rounded">menu_book</span>
             <span>{$_('cookbook_import_dialog.pick_cookbook_pdf')}</span>
-            <span class="picker-sub">Multi-recipe PDF document</span>
+            <span class="picker-sub">{$_('cookbook_import_dialog_ext.multi_recipe_pdf_document')}</span>
           </button>
         {/if}
         <input type="file" accept="application/pdf,.pdf"
@@ -315,49 +311,42 @@ Rules:
           <button class="btn btn-secondary" on:click={close}>{$_('cookbook_import_dialog.cancel')}</button>
           <button class="btn btn-primary" on:click={prepare} disabled={!pdfFile}>
             <span class="material-symbols-rounded">arrow_forward</span>
-            Next
+            {$_('recipe_view_ext.next')}
           </button>
         </footer>
 
       {:else if phase === 'preparing' || phase === 'extracting'}
         <div class="state busy">
           <span class="material-symbols-rounded spin">progress_activity</span>
-          <p class="progress">{progressLine || 'Working…'}</p>
+          <p class="progress">{progressLine || $_('bulk_file_import_dialog_ext.working')}</p>
           {#if phase === 'extracting' && createdRecipes.length > 0}
-            <p class="muted">{createdRecipes.length} recipe{createdRecipes.length === 1 ? '' : 's'} saved so far. Don't close the dialog.</p>
+            <p class="muted">{$_('cookbook_import_dialog_ext.other_saved_so_far_don', { values: { v0: createdRecipes.length } })}</p>
           {/if}
         </div>
 
       {:else if phase === 'ready'}
         {#if preview.scanned}
           <p class="hint">
-            This is a scanned cookbook (no text layer). Trace AI will read
-            the page images directly using your configured {$aiProvider === 'claude' ? 'Claude' : 'Gemini'}
-            provider{#if preview.pages}, across {preview.pages} page{preview.pages === 1 ? '' : 's'}{/if}.
-            Scanned PDFs use significantly more AI tokens than text PDFs and
-            may take several minutes for large books.
+            {$_('cookbook_import_dialog_ext.scanned_cookbook_no_text_layer', { values: { v0: ($aiProvider === 'claude' ? $_('cookbook_import_dialog_ext.claude') : $_('cookbook_import_dialog_ext.gemini')) } })}{#if preview.pages}{$_('cookbook_import_dialog_ext.across_other', { values: { v0: preview.pages } })}{/if}{$_('cookbook_import_dialog_ext.scanned_pdfs_use_significantly_more')}
           </p>
         {:else}
           <p class="hint">
-            Extracted {(preview.text.length / 1024).toFixed(1)} KB of text
-            {#if preview.pages} from {preview.pages} page{preview.pages === 1 ? '' : 's'}{/if}.
-            Trace will read this and try to identify every recipe. Long
-            documents may take a minute or two and use a corresponding
-            chunk of your AI provider's budget.
+            {$_('cookbook_import_dialog_ext.extracted_kb_text', { values: { v0: (preview.text.length / 1024).toFixed(1) } })}
+            {#if preview.pages} {$_('cookbook_import_dialog_ext.other', { values: { v0: preview.pages } })}{/if}{$_('cookbook_import_dialog_ext.trace_read_try_identify_every')}
           </p>
         {/if}
         <footer class="actions">
           <button class="btn btn-secondary" on:click={close}>{$_('cookbook_import_dialog.cancel')}</button>
           <button class="btn btn-primary" on:click={extractRecipes}>
             <span class="material-symbols-rounded">auto_awesome</span>
-            Extract Recipes
+            {$_('cookbook_import_dialog_ext.extract_recipes')}
           </button>
         </footer>
 
       {:else if phase === 'done'}
         <div class="state done">
           <span class="material-symbols-rounded done-icon">check_circle</span>
-          <h4>Imported {createdRecipes.length} recipe{createdRecipes.length === 1 ? '' : 's'}</h4>
+          <h4>{$_('bulk_file_import_dialog_ext.imported_other', { values: { v0: createdRecipes.length } })}</h4>
           {#if errorMessage}
             <p class="muted">{errorMessage}</p>
           {/if}
@@ -374,7 +363,7 @@ Rules:
         <footer class="actions">
           <button class="btn btn-primary" on:click={() => { open = false; dispatch('close'); push('/recipes'); }}>
             <span class="material-symbols-rounded">open_in_new</span>
-            Open Recipes
+            {$_('bulk_file_import_dialog_ext.open_recipes')}
           </button>
         </footer>
 

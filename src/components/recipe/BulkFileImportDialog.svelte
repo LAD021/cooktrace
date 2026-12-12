@@ -119,7 +119,7 @@
   async function _upload(fileList) {
     if (!fileList || !fileList.length) return;
     phase = 'uploading';
-    progressLabel = `Uploading ${fileList.length} file${fileList.length === 1 ? '' : 's'}…`;
+    progressLabel = $_('bulk_file_import_dialog_ext.uploading_other', { values: { v0: fileList.length } });
     errorMessage = '';
 
     const form = new FormData();
@@ -180,7 +180,7 @@
   async function _tryWithAi(item) {
     if (!scanResult?.cacheUuid) return;
     aiBusyId = item.id;
-    progressLabel = `Trace is re-reading "${_displayName(item)}"…`;
+    progressLabel = $_('bulk_file_import_dialog_ext.trace_re_reading', { values: { v0: _displayName(item) } });
 
     let textPayload;
     try {
@@ -192,7 +192,7 @@
       textPayload = data;
     } catch (e) {
       aiBusyId = null;
-      showError(e.message || 'Could not load text for AI fallback.');
+      showError(e.message || $_('bulk_file_import_dialog_ext.could_not_load_text_ai'));
       return;
     }
 
@@ -234,7 +234,7 @@ ${textPayload.text}
       });
     } catch (e) {
       aiBusyId = null;
-      showError(e.message || 'AI re-parse failed.');
+      showError(e.message || $_('bulk_file_import_dialog_ext.ai_re_parse_failed'));
       return;
     }
 
@@ -254,7 +254,7 @@ ${textPayload.text}
       const next = new Set(selected);
       next.delete(item.id);
       selected = next;
-      showSuccess(`Saved "${aiSaved.name}" via Trace AI`);
+      showSuccess($_('bulk_file_import_dialog_ext.saved_via_trace_ai', { values: { v0: aiSaved.name } }));
     } else {
       showError($_('bulk_import_dialog.toast.no_ai_saved'));
     }
@@ -267,7 +267,7 @@ ${textPayload.text}
       return;
     }
     phase = 'saving';
-    progressLabel = `Saving ${selected.size} recipe${selected.size === 1 ? '' : 's'}…`;
+    progressLabel = $_('bulk_file_import_dialog_ext.saving_other', { values: { v0: selected.size } });
     try {
       const res = await fetch('/api/recipes/bulk-commit', {
         method: 'POST',
@@ -294,12 +294,12 @@ ${textPayload.text}
   }
 
   function _displayName(item) {
-    return item.name || item.filename || 'Untitled';
+    return item.name || item.filename || $_('bulk_file_import_dialog_ext.untitled');
   }
   function _confidenceLabel(c) {
-    if (c >= confidenceThreshold) return 'Clean';
-    if (c >= 0.4) return 'Partial';
-    return 'Best effort';
+    if (c >= confidenceThreshold) return $_('bulk_file_import_dialog_ext.clean_2');
+    if (c >= 0.4) return $_('bulk_file_import_dialog_ext.partial_2');
+    return $_('bulk_file_import_dialog_ext.best_effort');
   }
   function _confidenceClass(c) {
     if (c >= confidenceThreshold) return 'high';
@@ -318,18 +318,14 @@ ${textPayload.text}
     <div class="modal" on:click|stopPropagation>
       <header class="head">
         <h3>{$_('bulk_import_dialog.title')}</h3>
-        <button class="btn-icon" on:click={close} aria-label="Close" title="Close">
+        <button class="btn-icon" on:click={close} aria-label={$_('cook_diary_ext.close')} title={$_('cook_diary_ext.close')}>
           <span class="material-symbols-rounded">close</span>
         </button>
       </header>
 
       {#if phase === 'pick'}
         <p class="hint">
-          Drop a folder, a stack of recipe files (PDF / RTF / TXT / MD),
-          or a ZIP of them. Each entry runs through the built-in parser;
-          weak parses get a "Try with AI" button if Trace is enabled.
-          Original files are not retained: only the parsed previews live
-          in a temporary cache that's cleared on commit or cancel.
+          {$_('bulk_file_import_dialog_ext.drop_folder_stack_recipe_files')}
         </p>
         <div class="dropzone {dragOver ? 'over' : ''}"
           on:dragover={_onDragOver}
@@ -338,12 +334,12 @@ ${textPayload.text}
           on:click={_pickFiles}>
           <span class="material-symbols-rounded">cloud_upload</span>
           <p class="dz-title">{$_('bulk_import_dialog.dz_title')}</p>
-          <p class="dz-sub">PDF, RTF, TXT, MD, or a ZIP of any of these</p>
+          <p class="dz-sub">{$_('bulk_file_import_dialog_ext.pdf_rtf_txt_md_zip')}</p>
         </div>
         <div class="picker-aux">
           <button class="btn btn-secondary" on:click={_pickFolder}>
             <span class="material-symbols-rounded">folder_open</span>
-            Pick a Folder
+            {$_('bulk_file_import_dialog_ext.pick_folder')}
           </button>
         </div>
         <input type="file" multiple
@@ -358,16 +354,16 @@ ${textPayload.text}
       {:else if phase === 'uploading' || phase === 'saving'}
         <div class="state busy">
           <span class="material-symbols-rounded spin">progress_activity</span>
-          <p class="progress">{progressLabel || 'Working…'}</p>
+          <p class="progress">{progressLabel || $_('bulk_file_import_dialog_ext.working')}</p>
         </div>
 
       {:else if phase === 'scanned'}
         <div class="scan-summary">
           <div class="summary-row">
-            <span class="summary-stat clean">{cleanCount} clean</span>
-            <span class="summary-stat partial">{items.length - cleanCount - errorCount} partial</span>
-            {#if errorCount}<span class="summary-stat error">{errorCount} skipped</span>{/if}
-            <span class="summary-meta">{selected.size} selected</span>
+            <span class="summary-stat clean">{$_('bulk_file_import_dialog_ext.clean', { values: { v0: cleanCount } })}</span>
+            <span class="summary-stat partial">{$_('bulk_file_import_dialog_ext.partial', { values: { v0: items.length - cleanCount - errorCount } })}</span>
+            {#if errorCount}<span class="summary-stat error">{$_('bulk_file_import_dialog_ext.skipped', { values: { v0: errorCount } })}</span>{/if}
+            <span class="summary-meta">{$_('bulk_file_import_dialog_ext.selected', { values: { v0: selected.size } })}</span>
           </div>
           <div class="summary-actions">
             <button class="link-btn" on:click={_selectAll}>{$_('bulk_import_dialog.select_all')}</button>
@@ -396,7 +392,7 @@ ${textPayload.text}
                   {:else}
                     <span class="confidence-pill {_confidenceClass(item.confidence)}">{_confidenceLabel(item.confidence)} ({Math.round(item.confidence * 100)}%)</span>
                     <span class="row-msg">
-                      {item.ingredientCount}&nbsp;ing &middot; {item.stepCount}&nbsp;steps
+                      {$_('bulk_file_import_dialog_ext.ing_steps', { values: { v0: item.ingredientCount, v1: item.stepCount } })}
                     </span>
                   {/if}
                 </div>
@@ -410,7 +406,7 @@ ${textPayload.text}
                     <span class="material-symbols-rounded spin">progress_activity</span>
                   {:else}
                     <span class="material-symbols-rounded">smart_toy</span>
-                    Try AI
+                    {$_('bulk_file_import_dialog_ext.try_ai')}
                   {/if}
                 </button>
               {/if}
@@ -421,24 +417,24 @@ ${textPayload.text}
           <button class="btn btn-secondary" on:click={close}>{$_('bulk_import_dialog.cancel')}</button>
           <button class="btn btn-primary" on:click={commit} disabled={selected.size === 0}>
             <span class="material-symbols-rounded">save</span>
-            Save {selected.size || ''} Recipe{selected.size === 1 ? '' : 's'}
+            {$_('bulk_file_import_dialog_ext.save_recipe', { values: { v0: selected.size || '', v1: selected.size === 1 ? '' : 's' } })}
           </button>
         </footer>
 
       {:else if phase === 'done'}
         <div class="state done">
           <span class="material-symbols-rounded done-icon">check_circle</span>
-          <h4>Imported {savedRecipes.length} recipe{savedRecipes.length === 1 ? '' : 's'}</h4>
+          <h4>{$_('bulk_file_import_dialog_ext.imported_other', { values: { v0: savedRecipes.length } })}</h4>
           {#if saveFailures.length}
-            <p class="muted">{saveFailures.length} entr{saveFailures.length === 1 ? 'y' : 'ies'} could not be saved. Re-upload the affected files if you need them.</p>
+            <p class="muted">{$_('bulk_file_import_dialog_ext.entr_could_not_saved_re', { values: { v0: saveFailures.length, v1: (saveFailures.length === 1 ? $_('bulk_file_import_dialog_ext.y') : $_('bulk_file_import_dialog_ext.ies')) } })}</p>
           {:else}
-            <p>Saved to your library. Cache cleared.</p>
+            <p>{$_('bulk_file_import_dialog_ext.saved_library_cache_cleared')}</p>
           {/if}
         </div>
         <footer class="actions">
           <button class="btn btn-primary" on:click={() => { open = false; dispatch('close'); push('/recipes'); }}>
             <span class="material-symbols-rounded">open_in_new</span>
-            Open Recipes
+            {$_('bulk_file_import_dialog_ext.open_recipes')}
           </button>
         </footer>
 

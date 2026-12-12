@@ -207,7 +207,7 @@ Rules:
         progressLine = '';
       } else {
         phase = 'error';
-        errorMessage = 'Trace finished but did not save a recipe. Try a clearer source or import via chat.';
+        errorMessage = $_('file_import_dialog_ext.trace_finished_but_did_not');
       }
     } catch (e) {
       phase = 'error';
@@ -218,7 +218,7 @@ Rules:
   async function importImage() {
     if (!rawImage) return;
     const userMsg = _buildImageMessage($aiProvider, 'Please import this recipe.', rawImage);
-    await _runAi({ userMsg, label: 'Trace is reading the photo…' });
+    await _runAi({ userMsg, label: $_('file_import_dialog_ext.trace_reading_photo') });
   }
 
   // ── Text path (server-side heuristic, optional AI fallback) ──────────────
@@ -306,7 +306,7 @@ Rules:
     const MAX_BYTES = 20 * 1024 * 1024;
     if (scannedPdfFile.size > MAX_BYTES) {
       phase = 'error';
-      errorMessage = `PDF is too large for inline AI vision (${(scannedPdfFile.size / 1024 / 1024).toFixed(1)} MB, cap 20 MB). Try splitting the PDF or using Photo Import per page.`;
+      errorMessage = $_('file_import_dialog_ext.pdf_too_large_inline_ai', { values: { v0: (scannedPdfFile.size / 1024 / 1024).toFixed(1) } });
       return;
     }
     let base64;
@@ -315,10 +315,10 @@ Rules:
     const userMsg = _buildPdfMessage(provider, 'Please import this recipe from the attached PDF.', base64);
     if (!userMsg) {
       phase = 'error';
-      errorMessage = 'AI Vision PDF needs the Claude or Gemini provider. Switch in Settings → Trace Assistant.';
+      errorMessage = $_('file_import_dialog_ext.ai_vision_pdf_needs_claude');
       return;
     }
-    await _runAi({ userMsg, label: 'Trace is reading the PDF…' });
+    await _runAi({ userMsg, label: $_('file_import_dialog_ext.trace_reading_pdf') });
   }
 
   async function saveHeuristic() {
@@ -362,7 +362,7 @@ ${parseResult.text}
 ----- END RECIPE TEXT -----`,
     };
     // Gemini takes a flat string here; Claude / OpenAI accept the same shape.
-    await _runAi({ userMsg, label: 'Trace is reading the recipe…' });
+    await _runAi({ userMsg, label: $_('file_import_dialog_ext.trace_reading_recipe') });
   }
 
   // ── Confirmation actions ─────────────────────────────────────────────────
@@ -374,7 +374,7 @@ ${parseResult.text}
 
   function openCreated() {
     if (!createdRecipe) return;
-    showSuccess(`Imported "${createdRecipe.name}"`);
+    showSuccess($_('file_import_dialog_ext.imported', { values: { v0: createdRecipe.name } }));
     close();
     push(`/recipes/${createdRecipe.id}`);
   }
@@ -397,21 +397,19 @@ ${parseResult.text}
     <div class="modal" on:click|stopPropagation>
       <header class="head">
         <h3>{$_('file_import_dialog.title')}</h3>
-        <button class="btn-icon" on:click={close} aria-label="Close" title="Close">
+        <button class="btn-icon" on:click={close} aria-label={$_('cook_diary_ext.close')} title={$_('cook_diary_ext.close')}>
           <span class="material-symbols-rounded">close</span>
         </button>
       </header>
 
       {#if phase === 'pick'}
         <p class="hint">
-          Pick an image of a recipe page, or a PDF, RTF, TXT, or MD file.
-          Photos go straight to Trace AI. Text-based files run through a
-          built-in parser first, with AI as a fallback for tricky inputs.
+          {$_('file_import_dialog_ext.pick_image_recipe_page_pdf')}
         </p>
         {#if preview}
           <div class="preview-wrap">
             <img class="preview" src={preview} alt="" />
-            <button class="preview-clear" on:click={_clearPick} aria-label="Pick a different file">
+            <button class="preview-clear" on:click={_clearPick} aria-label={$_('cookbook_import_dialog_ext.pick_different_file')}>
               <span class="material-symbols-rounded">close</span>
             </button>
           </div>
@@ -422,7 +420,7 @@ ${parseResult.text}
               <div class="file-name">{textFile.name}</div>
               <div class="file-size">{Math.round(textFile.size / 1024)} KB</div>
             </div>
-            <button class="btn-icon" on:click={_clearPick} aria-label="Pick a different file">
+            <button class="btn-icon" on:click={_clearPick} aria-label={$_('cookbook_import_dialog_ext.pick_different_file')}>
               <span class="material-symbols-rounded">close</span>
             </button>
           </div>
@@ -431,7 +429,7 @@ ${parseResult.text}
             <button class="picker" on:click={_pickFile}>
               <span class="material-symbols-rounded">upload_file</span>
               <span>{$_('file_import_dialog.pick_a_file')}</span>
-              <span class="picker-sub">Image, PDF, RTF, TXT, or MD</span>
+              <span class="picker-sub">{$_('file_import_dialog_ext.image_pdf_rtf_txt_md')}</span>
             </button>
             <button class="picker picker-camera" on:click={_openCamera}>
               <span class="material-symbols-rounded">photo_camera</span>
@@ -449,7 +447,7 @@ ${parseResult.text}
           <button class="btn btn-secondary" on:click={close}>{$_('file_import_dialog.cancel')}</button>
           <button class="btn btn-primary" on:click={importIt} disabled={!rawImage && !textFile}>
             <span class="material-symbols-rounded">auto_awesome</span>
-            Import
+            {$_('recipes_ext.import')}
           </button>
         </footer>
 
@@ -457,24 +455,21 @@ ${parseResult.text}
         <div class="state busy">
           {#if preview}<img class="preview busy" src={preview} alt="" />{/if}
           <span class="material-symbols-rounded spin">progress_activity</span>
-          <p class="progress">{progressLine || 'Working…'}</p>
+          <p class="progress">{progressLine || $_('bulk_file_import_dialog_ext.working')}</p>
         </div>
 
       {:else if phase === 'scanned-pdf'}
         <div class="state info">
           <span class="material-symbols-rounded">picture_as_pdf</span>
           <p>
-            This PDF has no text layer (it's a scan or image-only PDF).
-            Trace AI can read the page images directly using your
-            configured {$aiProvider === 'claude' ? 'Claude' : 'Gemini'}
-            provider. This uses more AI tokens than text PDFs.
+            {$_('file_import_dialog_ext.pdf_has_no_text_layer', { values: { v0: ($aiProvider === 'claude' ? $_('cookbook_import_dialog_ext.claude') : $_('cookbook_import_dialog_ext.gemini')) } })}
           </p>
         </div>
         <footer class="actions">
           <button class="btn btn-secondary" on:click={close}>{$_('file_import_dialog.cancel')}</button>
           <button class="btn btn-primary" on:click={importScannedPdf}>
             <span class="material-symbols-rounded">auto_awesome</span>
-            Read with AI Vision
+            {$_('file_import_dialog_ext.read_ai_vision')}
           </button>
         </footer>
 
@@ -485,26 +480,25 @@ ${parseResult.text}
               {confidenceLabel} ({confidencePct}%)
             </span>
             {#if parseResult?.pages}
-              <span class="pages-meta">{parseResult.pages} page{parseResult.pages === 1 ? '' : 's'}</span>
+              <span class="pages-meta">{$_('file_import_dialog_ext.other', { values: { v0: parseResult.pages } })}</span>
             {/if}
           </div>
-          <h4 class="parsed-title">{parsedRecipe?.name || 'Untitled'}</h4>
+          <h4 class="parsed-title">{parsedRecipe?.name || $_('file_import_dialog_ext.untitled')}</h4>
           <div class="parsed-meta">
-            {#if parsedRecipe?.servings}<span>Serves {parsedRecipe.servings}</span>{/if}
-            {#if parsedRecipe?.prep_minutes}<span>Prep {formatDuration(parsedRecipe.prep_minutes)}</span>{/if}
-            {#if parsedRecipe?.cook_minutes}<span>Cook {formatDuration(parsedRecipe.cook_minutes)}</span>{/if}
-            {#if parsedRecipe?.rest_minutes}<span>Rest {formatDuration(parsedRecipe.rest_minutes)}</span>{/if}
+            {#if parsedRecipe?.servings}<span>{$_('file_import_dialog_ext.serves', { values: { v0: parsedRecipe.servings } })}</span>{/if}
+            {#if parsedRecipe?.prep_minutes}<span>{$_('file_import_dialog_ext.prep', { values: { v0: formatDuration(parsedRecipe.prep_minutes) } })}</span>{/if}
+            {#if parsedRecipe?.cook_minutes}<span>{$_('file_import_dialog_ext.cook', { values: { v0: formatDuration(parsedRecipe.cook_minutes) } })}</span>{/if}
+            {#if parsedRecipe?.rest_minutes}<span>{$_('file_import_dialog_ext.rest', { values: { v0: formatDuration(parsedRecipe.rest_minutes) } })}</span>{/if}
           </div>
           <div class="parsed-summary">
-            <span>{parsedRecipe?.ingredients?.length || 0} ingredient{(parsedRecipe?.ingredients?.length || 0) === 1 ? '' : 's'}</span>
+            <span>{$_('file_import_dialog_ext.other_2', { values: { v0: parsedRecipe?.ingredients?.length || 0 } })}</span>
             <span>&middot;</span>
-            <span>{parsedRecipe?.steps?.length || 0} step{(parsedRecipe?.steps?.length || 0) === 1 ? '' : 's'}</span>
+            <span>{$_('file_import_dialog_ext.other_3', { values: { v0: parsedRecipe?.steps?.length || 0 } })}</span>
           </div>
           {#if confidence < confidenceThreshold}
             <p class="hint review-hint">
-              The built-in parser wasn't sure about the structure. You can
-              save the best-effort result and clean it up in the editor, or
-              {#if $aiEnabled && !envLocked}try Trace AI for a cleaner parse.{:else}enable Trace AI in Settings for a smarter fallback.{/if}
+              {$_('file_import_dialog_ext.built_parser_wasn_t_sure')}
+              {#if $aiEnabled && !envLocked}{$_('file_import_dialog_ext.try_trace_ai_cleaner_parse')}{:else}{$_('file_import_dialog_ext.enable_trace_ai_settings_smarter')}{/if}
             </p>
           {/if}
         </div>
@@ -513,26 +507,26 @@ ${parseResult.text}
           {#if confidence < confidenceThreshold && $aiEnabled && !envLocked}
             <button class="btn btn-secondary" on:click={retryWithAi}>
               <span class="material-symbols-rounded">smart_toy</span>
-              Try with AI
+              {$_('file_import_dialog_ext.try_ai')}
             </button>
           {/if}
           <button class="btn btn-primary" on:click={saveHeuristic}>
             <span class="material-symbols-rounded">save</span>
-            {confidence >= confidenceThreshold ? 'Save Recipe' : 'Save Anyway'}
+            {confidence >= confidenceThreshold ? $_('file_import_dialog_ext.save_recipe') : $_('file_import_dialog_ext.save_anyway')}
           </button>
         </footer>
 
       {:else if phase === 'done'}
         <div class="state done">
           <span class="material-symbols-rounded done-icon">check_circle</span>
-          <h4>Imported "{createdRecipe?.name || 'Recipe'}"</h4>
-          <p>Saved to your library. Open it to review and edit.</p>
+          <h4>{$_('file_import_dialog_ext.imported', { values: { v0: createdRecipe?.name || $_('cook_diary_ext.recipe') } })}</h4>
+          <p>{$_('file_import_dialog_ext.saved_library_open_review_edit')}</p>
         </div>
         <footer class="actions">
           <button class="btn btn-secondary" on:click={close}>{$_('file_import_dialog.done')}</button>
           <button class="btn btn-primary" on:click={openCreated}>
             <span class="material-symbols-rounded">open_in_new</span>
-            Open Recipe
+            {$_('diary_entry.actions.open_recipe')}
           </button>
         </footer>
 

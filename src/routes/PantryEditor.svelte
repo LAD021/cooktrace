@@ -75,9 +75,9 @@
     const dens = lookupCommonDensity(item.name);
     if (dens) {
       item.g_per_cup = dens;
-      showSuccess(`Set ${dens} g/cup for ${item.name}`);
+      showSuccess($_('pantry_editor_ext.set_g_cup', { values: { v0: dens, v1: item.name } }));
     } else {
-      showError(`No built-in density for "${item.name}". Ask Trace: "set the density of ${item.name}".`);
+      showError($_('pantry_editor_ext.no_built_density_ask_trace', { values: { v0: item.name, v1: item.name } }));
     }
   }
 
@@ -124,7 +124,7 @@
       comboCategoryRef?.acceptCreated(c.name);
       categoryNewOpen = false;
     } catch (err) {
-      showError(err.message || 'Could not create category');
+      showError(err.message || $_('pantry_editor_ext.could_not_create_category'));
     }
   }
 
@@ -180,7 +180,7 @@
       downloadSuccess = true;
       setTimeout(() => downloadSuccess = false, 2000);
     } catch (e) {
-      showError(e.message || 'OFF lookup failed');
+      showError(e.message || $_('pantry_editor.errors.off_lookup_failed'));
     } finally {
       downloading = false;
     }
@@ -251,7 +251,7 @@
         } catch { offVerified = false; }
       }, 3000);
     } catch (e) {
-      showError(e.message || 'Share to OFF failed');
+      showError(e.message || $_('pantry_editor_ext.share_off_failed'));
     } finally {
       contributing = false;
     }
@@ -338,7 +338,7 @@
       };
       _lastServingSize = Number(item.serving_size) || null;
     } catch (e) {
-      showError(e.message || 'Could not load pantry item');
+      showError(e.message || $_('pantry_editor_ext.could_not_load_pantry_item'));
       pop();
     } finally {
       loading = false;
@@ -384,7 +384,7 @@
       }
       pop();
     } catch (e) {
-      showError(e.message || 'Save failed');
+      showError(e.message || $_('pantry_editor.errors.save_failed'));
     } finally {
       saving = false;
     }
@@ -393,8 +393,8 @@
   async function deleteItem() {
     if (!isEdit) return;
     const ok = await confirmDialog({
-      title: 'Remove from pantry?',
-      message: `"${item.name}" will be removed. Recipes referencing it stay; this just drops it from your pantry.`,
+      title: $_('pantry_ext.remove_pantry'),
+      message: $_('pantry_editor_ext.removed_recipes_referencing_stay_just', { values: { v0: item.name } }),
       confirmText: 'Remove',
       dangerous: true,
     });
@@ -404,7 +404,7 @@
       showSuccess($_('pantry_editor_ct.toast.removed'));
       pop();
     } catch (e) {
-      showError(e.message || 'Delete failed');
+      showError(e.message || $_('cook_diary_ext.delete_failed'));
     }
   }
 
@@ -438,12 +438,12 @@
 
 <div class="page-shell editor-page">
   <header class="editor-header">
-    <button class="btn-icon" on:click={pop} aria-label="Back" title="Back">
+    <button class="btn-icon" on:click={pop} aria-label={$_('pantry_editor_ext.back')} title={$_('pantry_editor_ext.back')}>
       <span class="material-symbols-rounded">arrow_back</span>
     </button>
-    <h2 class="editor-title">{isEdit ? 'Edit Pantry Item' : 'Add Pantry Item'}</h2>
+    <h2 class="editor-title">{isEdit ? $_('pantry_editor.title_edit') : $_('pantry_editor.title_add')}</h2>
     <button class="btn btn-primary editor-save" on:click={save} disabled={saving || imgUploading}>
-      {imgUploading ? 'Uploading…' : saving ? 'Saving…' : 'Save'}
+      {imgUploading ? $_('pantry_editor_ext.uploading') : saving ? $_('cook_diary_ext.saving') : $_('pantry_editor_ext.save')}
     </button>
   </header>
 
@@ -468,12 +468,12 @@
       <div class="card editor-card">
         <div class="editor-card-title">{$_('pantry_editor_ct.basic_info')}</div>
         <div class="form-group">
-          <label class="form-label">Name *</label>
-          <input class="input" type="text" placeholder="All-purpose flour" bind:value={item.name} />
+          <label class="form-label">{$_('pantry_editor_ext.name')}</label>
+          <input class="input" type="text" placeholder={$_('pantry_editor.fields.name_placeholder')} bind:value={item.name} />
         </div>
         <div class="form-group">
           <label class="form-label">{$_('pantry_editor_ct.brand')}</label>
-          <input class="input" type="text" placeholder="e.g. King Arthur" bind:value={item.brand} />
+          <input class="input" type="text" placeholder={$_('pantry_editor.fields.brand_placeholder')} bind:value={item.brand} />
         </div>
         <div class="form-row" style="align-items:flex-end">
           <div class="form-group" style="flex:1">
@@ -487,9 +487,9 @@
           </div>
           <button type="button" class="btn-icon link-btn" class:linked
             title={linked
-              ? 'Linked: changing serving size scales every nutrient proportionally'
-              : 'Unlinked: nutrient values stay put when you change serving size'}
-            aria-label="Toggle proportional scaling"
+              ? $_('pantry_editor.linked.linked')
+              : $_('pantry_editor.linked.unlinked')}
+            aria-label={$_('pantry_editor_ext.toggle_proportional_scaling')}
             on:click={() => linked = !linked}>
             <span class="material-symbols-rounded" style="font-size:20px">{linked ? 'link' : 'link_off'}</span>
           </button>
@@ -503,17 +503,17 @@
         <div class="form-row" style="align-items:flex-end">
           <div class="form-group" style="flex:1">
             <label class="form-label">
-              Density <span class="field-hint">(g per cup, optional)</span>
+              {$_('pantry_editor_ext.density')} <span class="field-hint">{$_('pantry_editor_ext.g_per_cup_optional')}</span>
             </label>
-            <input class="input" type="number" min="0" step="1" placeholder="e.g. 120 for flour"
+            <input class="input" type="number" min="0" step="1" placeholder={$_('pantry_editor_ext.e_g_flour')}
               bind:value={item.g_per_cup} />
           </div>
           <button type="button" class="btn btn-secondary" style="height:38px"
             on:click={lookupDensity}
             disabled={!item.name?.trim()}
-            title="Fill from the built-in density table">
+            title={$_('pantry_editor_ext.fill_built_density_table')}>
             <span class="material-symbols-rounded" style="font-size:16px;vertical-align:middle;margin-right:3px">auto_awesome</span>
-            Look it up
+            {$_('pantry_editor_ext.look_up')}
           </button>
         </div>
         <div class="form-group">
@@ -521,7 +521,7 @@
           <div class="barcode-input-wrap">
             <input class="input barcode-input" type="text" inputmode="numeric"
               placeholder={$_('pantry_editor_ct.optional_ph')} bind:value={item.barcode} />
-            <button type="button" class="barcode-scan-inline" aria-label="Scan barcode" title="Scan barcode"
+            <button type="button" class="barcode-scan-inline" aria-label={$_('pantry_ext.scan_barcode')} title={$_('pantry_ext.scan_barcode')}
               on:click={() => editorScannerOpen = true}>
               <span class="material-symbols-rounded">barcode_scanner</span>
             </button>
@@ -530,17 +530,17 @@
             <div class="form-row" style="gap:8px;margin-top:8px">
               <button class="btn btn-secondary" style="flex:1"
                 on:click={shareOrViewOnOFF} disabled={contributing}
-                title={offProductExists ? 'Open this product on Open Food Facts' : !item.name ? 'Name required' : 'Submit this item to OFF (requires OFF account in Settings)'}>
+                title={offProductExists ? $_('pantry_editor_ext.open_product_open_food_facts') : !item.name ? $_('diary.activity.errors.name_required') : $_('pantry_editor_ext.submit_item_off_requires_off')}>
                 <span class="material-symbols-rounded" style="font-size:15px;vertical-align:middle;margin-right:4px">
                   {offProductExists ? 'open_in_new' : 'upload'}
                 </span>
-                {contributing ? 'Uploading…' : offSuccess ? 'Submitted!' : offProductExists ? 'View on OFF' : 'Share to OFF'}
+                {contributing ? $_('pantry_editor_ext.uploading') : offSuccess ? $_('pantry_editor_ext.submitted') : offProductExists ? $_('pantry_editor_ext.view_off') : $_('pantry_editor.actions.share_to_off')}
               </button>
               <button class="btn btn-secondary" style="flex:1" on:click={downloadFromOFF}
                 disabled={downloading}
-                title="Pull data from Open Food Facts">
+                title={$_('pantry_editor_ext.pull_data_open_food_facts')}>
                 <span class="material-symbols-rounded" style="font-size:15px;vertical-align:middle;margin-right:4px">download</span>
-                {downloading ? 'Loading…' : downloadSuccess ? 'Updated!' : 'Refresh from OFF'}
+                {downloading ? $_('pantry_editor_ext.loading') : downloadSuccess ? $_('pantry_editor_ext.updated') : $_('pantry_editor.actions.refresh_off')}
               </button>
             </div>
             {#if offSuccess}
@@ -548,17 +548,17 @@
                 {#if offVerified === null}
                   <span class="off-verify-checking">
                     <span class="material-symbols-rounded" style="font-size:14px;vertical-align:middle">hourglass_top</span>
-                    Verifying on Open Food Facts…
+                    {$_('pantry_editor_ext.verifying_open_food_facts')}
                   </span>
                 {:else if offVerified}
                   <span class="off-verify-ok">
                     <span class="material-symbols-rounded" style="font-size:14px;vertical-align:middle">check_circle</span>
-                    Confirmed live on Open Food Facts
+                    {$_('pantry_editor_ext.confirmed_live_open_food_facts')}
                   </span>
                 {:else}
                   <span class="off-verify-pending">
                     <span class="material-symbols-rounded" style="font-size:14px;vertical-align:middle">schedule</span>
-                    Submitted, may take a few minutes to appear
+                    {$_('pantry_editor_ext.submitted_may_take_few_minutes')}
                   </span>
                 {/if}
               </div>
@@ -595,23 +595,23 @@
           mode="single"
           value={categoryName}
           options={pantryCategories.map(c => ({ name: c.name, icon: c.icon, color: c.color }))}
-          placeholder="Pick or create a category…"
+          placeholder={$_('pantry_editor_ext.pick_create_category')}
           creatable={true}
-          createLabel="Create category"
+          createLabel={$_('pantry_editor_ext.create_category')}
           on:select={onPantryCategorySelect}
           on:create={openNewPantryCategoryDialog}
           on:change={(e) => {
             if (!e.detail) { item.category_id = null; item.category = ''; item = item; }
           }}
         />
-        <p class="field-hint" style="margin-top:6px">Manage the full list in Manage &rarr; Pantry Categories.</p>
+        <p class="field-hint" style="margin-top:6px">{$_('pantry_editor_ext.manage_full_list_manage_pantry')}</p>
       </div>
 
       <!-- Notes — kept above Nutrition so the field order matches NT
            FoodEditor (Photo / Basic info / Categories / Notes / Nutrition). -->
       <div class="card editor-card">
         <div class="editor-card-title">{$_('pantry_editor_ct.notes')}</div>
-        <textarea class="input textarea" rows="3" placeholder="Where you keep it, expiration, anything else…"
+        <textarea class="input textarea" rows="3" placeholder={$_('pantry_editor.fields.notes_placeholder')}
           bind:value={item.notes}></textarea>
       </div>
 
@@ -619,7 +619,7 @@
            entered in Basic info above. Sodium ↔ salt auto-derives. -->
       <div class="card editor-card">
         <div class="editor-card-title">{$_('pantry_editor_ct.nutrition')}</div>
-        <p class="card-hint">Values are per the Serving size set in Basic info. Filling these in unlocks recipe nutrition auto-calc, but they're useful on their own too.</p>
+        <p class="card-hint">{$_('pantry_editor_ext.values_per_serving_size_set')}</p>
         {#each visibleNutriments as n (n.id)}
           {@const derived = (n.id === 'sodium' || n.id === 'salt') && isDerived(item.nutrition, n.id)}
           <div class="form-group" class:nutrient-sub={n.subOf}>
@@ -628,8 +628,8 @@
               {#if derived}
                 <span class="material-symbols-rounded derived-badge"
                   title={n.id === 'sodium'
-                    ? 'Auto-calculated from salt (× 400 mg/g)'
-                    : 'Auto-calculated from sodium (÷ 400)'}>calculate</span>
+                    ? $_('pantry_editor_ext.auto_calculated_salt_mg_g')
+                    : $_('pantry_editor_ext.auto_calculated_sodium')}>calculate</span>
               {/if}
             </label>
             <input class="input"
@@ -640,7 +640,7 @@
           </div>
         {/each}
         <button class="btn btn-ghost w-full" on:click={() => showAllNutrients = !showAllNutrients}>
-          {showAllNutrients ? 'Show Less' : 'Show All Nutrients'}
+          {showAllNutrients ? $_('pantry_editor.actions.show_less') : $_('pantry_editor.actions.show_all_nutrients')}
         </button>
       </div>
 
@@ -649,7 +649,7 @@
           <div class="editor-card-title danger">{$_('pantry_editor_ct.danger_zone')}</div>
           <button class="btn btn-secondary danger-btn" on:click={deleteItem}>
             <span class="material-symbols-rounded">delete</span>
-            Remove from Pantry
+            {$_('pantry_editor.actions.remove')}
           </button>
         </div>
       {/if}

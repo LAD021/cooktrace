@@ -877,7 +877,7 @@ When you write to the user's data, summarise what you did briefly and concretely
             showError($_('trace_ai_ct.toast.mic_denied'));
           }
         } else if (e.error !== 'aborted') {
-          showError(`Voice error: ${e.error || 'unknown'}`);
+          showError($_('trace_ext.voice_error', { values: { v0: e.error || 'unknown' } }));
         }
       };
       rec.onend = () => {
@@ -890,7 +890,7 @@ When you write to the user's data, summarise what you did briefly and concretely
     } catch (e) {
       recording = false;
       _smartLogActive = false;
-      showError(`Could not start mic: ${e.message || ''}`);
+      showError($_('trace_ext.could_not_start_mic', { values: { v0: e.message || '' } }));
     }
   }
   function _stopVoice() {
@@ -1008,8 +1008,8 @@ When you write to the user's data, summarise what you did briefly and concretely
     on:keydown={e => e.key === 'Enter' && onFabClick()}
     role="button"
     tabindex="0"
-    aria-label={_fabRecording ? 'Recording — release to send' : (panelOpen ? `Close ${assistantName}` : `Open ${assistantName}`)}
-    title={_fabRecording ? 'Recording…' : (panelOpen ? `Hide ${assistantName}` : `Hold to Smart Log, tap to chat`)}
+    aria-label={_fabRecording ? $_('trace_ext.recording_release_send') : (panelOpen ? `Close ${assistantName}` : `Open ${assistantName}`)}
+    title={_fabRecording ? $_('trace_ext.recording') : (panelOpen ? `Hide ${assistantName}` : `Hold to Smart Log, tap to chat`)}
   >
     {#if _fabRecording}
       <span class="material-symbols-rounded fab-mic">mic</span>
@@ -1032,9 +1032,9 @@ When you write to the user's data, summarise what you did briefly and concretely
       style={fabPos ? `left:${fabPos.x + 32}px; top:${fabPos.y - 44}px; right:auto; transform:translateX(-50%);` : ''}
     >
       {#if _fabCancelPreview}
-        ✕ Release to Cancel
+        {$_('trace_ext.release_cancel')}
       {:else}
-        ● Listening… Release to Send
+        {$_('trace_ext.listening_release_send')}
       {/if}
     </div>
   {/if}
@@ -1050,7 +1050,7 @@ When you write to the user's data, summarise what you did briefly and concretely
       on:keydown={() => {}}
       role="button"
       tabindex="-1"
-      aria-label="Close chat"
+      aria-label={$_('trace_ext.close_chat')}
     ></div>
 
     <div class="panel" use:portal
@@ -1071,10 +1071,10 @@ When you write to the user's data, summarise what you did briefly and concretely
           <!-- Clear chat is always visible (NT parity). Tapping with
                no messages is a no-op; the consistent affordance is
                worth the small footprint. -->
-          <button class="btn-icon" on:click={clearChat} aria-label="Clear Chat" title="Clear Chat">
+          <button class="btn-icon" on:click={clearChat} aria-label={$_('trace_ext.clear_chat')} title={$_('trace_ext.clear_chat')}>
             <span class="material-symbols-rounded">delete_sweep</span>
           </button>
-          <button class="btn-icon" on:click={() => panelOpen = false} aria-label="Close" title="Close">
+          <button class="btn-icon" on:click={() => panelOpen = false} aria-label={$_('cook_diary_ext.close')} title={$_('cook_diary_ext.close')}>
             <span class="material-symbols-rounded">close</span>
           </button>
         </div>
@@ -1139,7 +1139,7 @@ When you write to the user's data, summarise what you did briefly and concretely
       {#if attachedImage}
         <div class="image-preview">
           <img src={attachedImage.preview} alt="" />
-          <button class="image-clear" on:click={_clearImage} aria-label="Remove image">
+          <button class="image-clear" on:click={_clearImage} aria-label={$_('image_picker_ext.remove_image')}>
             <span class="material-symbols-rounded">close</span>
           </button>
         </div>
@@ -1163,7 +1163,7 @@ When you write to the user's data, summarise what you did briefly and concretely
         ></textarea>
         <button class="send-btn" on:click={send}
           disabled={busy || (!input.trim() && !attachedImage)}
-          aria-label="Send">
+          aria-label={$_('trace_ext.send')}>
           <span class="material-symbols-rounded">arrow_upward</span>
         </button>
       </footer>

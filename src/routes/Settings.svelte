@@ -480,7 +480,7 @@
     <span class="material-symbols-rounded chevron">expand_more</span>
   </button>
 
-  <p class="settings-group-label">Data &amp; Tracking</p>
+  <p class="settings-group-label">{$_('settings_ext.data_tracking')}</p>
   <button class="section-toggle" class:hidden={!sectionVisible(settingsQuery, 'nutrition')} class:active={currentSection === 'nutrition'} aria-current={currentSection === 'nutrition' ? 'page' : undefined} on:click={() => toggleSection('nutrition')}>
     <span class="material-symbols-rounded si">nutrition</span>
     <span>{$_('settings.nutrition.section')}</span>
@@ -499,7 +499,7 @@
     <span class="material-symbols-rounded chevron">expand_more</span>
   </button>
 
-  <p class="settings-group-label">App</p>
+  <p class="settings-group-label">{$_('settings_ext.app')}</p>
   {#if isNative}
     <button class="section-toggle" class:hidden={!sectionVisible(settingsQuery, 'serverconn')} class:active={currentSection === 'serverconn'} aria-current={currentSection === 'serverconn' ? 'page' : undefined} on:click={() => toggleSection('serverconn')}>
       <span class="material-symbols-rounded si">cloud_sync</span>
@@ -613,11 +613,11 @@
          back to the index with the query active (mobile). -->
     <div class="settings-search-bar">
       <span class="material-symbols-rounded settings-search-icon">search</span>
-      <input class="settings-search-input" type="search" placeholder="Search settings…"
+      <input class="settings-search-input" type="search" placeholder={$_('settings_ext.search_settings')}
         bind:value={settingsSearch}
         on:input={_onSearchInput} />
       {#if settingsSearch}
-        <button class="settings-search-clear btn-icon" on:click={() => settingsSearch = ''} title="Clear search">
+        <button class="settings-search-clear btn-icon" on:click={() => settingsSearch = ''} title={$_('cook_diary_ext.clear_search')}>
           <span class="material-symbols-rounded" style="font-size:18px">close</span>
         </button>
       {/if}
@@ -644,10 +644,10 @@
         {#if _railNoMatches}
           <div class="settings-nav-empty">
             <span class="material-symbols-rounded">search_off</span>
-            <p>No sections match "{settingsSearch}"</p>
+            <p>{$_('settings_ext.no_sections_match', { values: { v0: settingsSearch } })}</p>
             <button type="button" class="settings-nav-clear"
               on:click={() => settingsSearch = ''}>
-              Clear search
+              {$_('cook_diary_ext.clear_search')}
             </button>
           </div>
         {/if}
@@ -680,7 +680,7 @@
               {#if sectionVisible(settingsQuery, 'profile')}
                 {@const _u = $currentUser || {}}
                 {@const _full = (_u.full_name || '').trim()}
-                {@const _displayName = (_full && _full !== 'Local User' ? _full : '') || (_u.username || '').trim() || 'My Profile'}
+                {@const _displayName = (_full && _full !== 'Local User' ? _full : '') || (_u.username || '').trim() || $_('settings.profile_hero.label_fallback')}
                 {@const _hasName = _displayName !== 'My Profile'}
                 {@const _initial = (_displayName[0] || '?').toUpperCase()}
                 <button class="profile-hero" on:click={() => push('/profile')}>
@@ -717,7 +717,7 @@
             {#if sectionVisible(settingsQuery, 'profile')}
               {@const _u = $currentUser || {}}
               {@const _full = (_u.full_name || '').trim()}
-              {@const _displayName = (_full && _full !== 'Local User' ? _full : '') || (_u.username || '').trim() || 'My Profile'}
+              {@const _displayName = (_full && _full !== 'Local User' ? _full : '') || (_u.username || '').trim() || $_('settings.profile_hero.label_fallback')}
               {@const _hasName = _displayName !== 'My Profile'}
               {@const _initial = (_displayName[0] || '?').toUpperCase()}
               <button class="profile-hero profile-hero-expander" on:click={_toggleProfileHero}
@@ -764,7 +764,7 @@
      SettingsAppearance's Custom swatch (which calls openColorPicker()
      from the shared store) can trigger it without needing the sliders
      re-mounted per section. -->
-<Sheet bind:open={$colorPickerOpen} title="Custom Color">
+<Sheet bind:open={$colorPickerOpen} title={$_('settings_ext.custom_color')}>
   <div class="cp-body">
     <!-- Live preview -->
     <div class="cp-preview" style="background:{customColorHex}">
@@ -772,7 +772,7 @@
     </div>
 
     <div class="cp-slider-group">
-      <label class="form-label">Hue</label>
+      <label class="form-label">{$_('settings_ext.hue')}</label>
       <div class="cp-slider-wrap">
         <input type="range" class="cp-slider cp-hue" min="0" max="360"
           bind:value={cpHue} on:input={cpUpdateFromSliders} />
