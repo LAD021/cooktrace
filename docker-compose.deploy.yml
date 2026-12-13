@@ -1,0 +1,12 @@
+services:
+  cooktrace:
+    image: ghcr.io/lad021/cooktrace:${TAG:-latest}
+    container_name: cooktrace
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - /home/ubuntu/cooktrace/data/db:/data/db
+      - /home/ubuntu/cooktrace/data/uploads:/data/uploads
+    ports:
+      - "3003:3001"
