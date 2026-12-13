@@ -9,4 +9,4 @@ services:
       - /home/ubuntu/cooktrace/data/db:/data/db
       - /home/ubuntu/cooktrace/data/uploads:/data/uploads
     ports:
-      - "3003:3001"
+      - "3003:3003"
